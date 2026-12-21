@@ -1,0 +1,44 @@
+baseURL = 'https://example.invalid/'
+title = 'Balevikit temaverksted'
+theme = 'balevikit-designsystemet'
+themesDir = '../..'
+defaultContentLanguage = 'nb'
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  design_profile = 'kunde'
+
+[security.exec]
+  allow = ['^(dart-)?sass(-embedded)?$', '^go$', '^git$', '^npx$', '^node$', '^postcss$', '^tailwindcss$']
+
+[build.buildStats]
+  enable = true
+[[build.cachebusters]]
+  source = 'assets/notwatching/hugo_stats\.json'
+  target = 'css'
+[[build.cachebusters]]
+  source = 'layouts/.*'
+  target = 'css'
+[[module.mounts]]
+  source = 'assets'
+  target = 'assets'
+[[module.mounts]]
+  source = 'node_modules/@digdir/designsystemet-css/dist/src/index.css'
+  target = 'assets/css/digdir.css'
+[[module.mounts]]
+  source = 'hugo_stats.json'
+  target = 'assets/notwatching/hugo_stats.json'
+  disableWatch = true
+
+[[menus.main]]
+name = 'Komponenter'
+pageRef = '/komponenter'
+weight = 1
+[[menus.main]]
+name = 'Bilder'
+pageRef = '/bilder'
+weight = 2
+[[menus.main]]
+name = 'Patterns'
+pageRef = '/patterns'
+weight = 3

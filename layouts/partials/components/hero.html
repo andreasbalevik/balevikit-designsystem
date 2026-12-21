@@ -1,5 +1,9 @@
 {{/* Shared hero. See README for parameters and examples. */}}
 
+{{ if in (slice "text" "split" "background" "overlay") (.variant | default "") }}
+  {{ partial "components/hero/intro.html" . }}
+{{ else }}
+
 {{ $page := .page }}
 {{ $src := .src }}
 {{ $alt := .alt | default "" }}
@@ -135,3 +139,4 @@
         </div>
     </div>
 </div>
+{{ end }}

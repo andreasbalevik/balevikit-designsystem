@@ -1,5 +1,6 @@
 @layer theme, base, ds, components, utilities;
 @import "tailwindcss";
+@import "./custom.css";
 @plugin "@tailwindcss/typography";
 @source "hugo_stats.json";
 
@@ -29,9 +30,16 @@
 
 /* Site-specific theme tokens belong in assets/css/custom.css. */
 @theme {
+  --radius-sm: var(--ds-border-radius-sm);
+  --radius-md: var(--ds-border-radius-md);
+  --radius-lg: var(--ds-border-radius-lg);
+  --radius-xl: var(--ds-border-radius-xl);
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: var(--font-sans);
-  --font-heading: var(--font-sans);
+  /* Font family comes from the generated Digdir profile
+     (typography.fontFamily in designsystemet.config.json). The site
+     self-hosts that font; Inter is only the fallback stack. */
+  --font-body: var(--ds-font-family), var(--font-sans);
+  --font-heading: var(--ds-font-family), var(--font-sans);
   --color-dominant: var(--ds-color-neutral-background-default);
   --color-on-dominant: var(--ds-color-neutral-text-default);
   --color-surface: var(--ds-color-support-surface-tinted);
@@ -71,8 +79,8 @@
 
 @layer base {
   html {
-    /* Relative root preserves browser font preferences and scales rem layout. */
-    font-size: 112.5%;
+    /* Browser default root (100%) on purpose: Digdir type and size tokens
+       are rem values designed for a 16px root, see DESIGN.md/Typography. */
     font-feature-settings: 'cv05' 1;
     scroll-behavior: smooth;
     background-color: theme(colors.gray.50);
@@ -83,23 +91,38 @@
   body {
     font-family: var(--font-body);
     color: var(--color-ink);
-    @apply text-base font-normal;
+    /* Digdir paragraph "md" text style, from generated profile tokens. */
+    font-size: var(--ds-body-md-font-size);
+    line-height: var(--ds-body-md-line-height);
+    letter-spacing: var(--ds-body-md-letter-spacing);
+    font-weight: var(--ds-body-md-font-weight);
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    font-weight: 600;
     color: inherit;
-    text-wrap: balance;
+    /* Prefer author-supplied soft hyphens, then break oversized words. */
+    overflow-wrap: anywhere;
+    hyphens: manual;
     scroll-margin-top: 6rem;
   }
 
-  h1 { @apply text-4xl; }
-  h2 { @apply text-3xl; }
-  h3 { @apply text-2xl; }
-  h4 { @apply text-xl; }
-  h5 { @apply text-lg; }
-  h6 { @apply text-base; }
+  /* Bare headings carry the Digdir heading scale, so Markdown prose and
+     layout headings share one source: the generated profile tokens.
+     h1=2xl, h2=xl, h3=lg, h4=md, h5=sm, h6=xs — the same scale
+     ds-heading applies with data-size. */
+  h1 { font-size: var(--ds-heading-2xl-font-size); line-height: var(--ds-heading-2xl-line-height); letter-spacing: var(--ds-heading-2xl-letter-spacing); font-weight: var(--ds-heading-2xl-font-weight); }
+  h2 { font-size: var(--ds-heading-xl-font-size); line-height: var(--ds-heading-xl-line-height); letter-spacing: var(--ds-heading-xl-letter-spacing); font-weight: var(--ds-heading-xl-font-weight); }
+  h3 { font-size: var(--ds-heading-lg-font-size); line-height: var(--ds-heading-lg-line-height); letter-spacing: var(--ds-heading-lg-letter-spacing); font-weight: var(--ds-heading-lg-font-weight); }
+  h4 { font-size: var(--ds-heading-md-font-size); line-height: var(--ds-heading-md-line-height); letter-spacing: var(--ds-heading-md-letter-spacing); font-weight: var(--ds-heading-md-font-weight); }
+  h5 { font-size: var(--ds-heading-sm-font-size); line-height: var(--ds-heading-sm-line-height); letter-spacing: var(--ds-heading-sm-letter-spacing); font-weight: var(--ds-heading-sm-font-weight); }
+  h6 { font-size: var(--ds-heading-xs-font-size); line-height: var(--ds-heading-xs-line-height); letter-spacing: var(--ds-heading-xs-letter-spacing); font-weight: var(--ds-heading-xs-font-weight); }
+
+  /* One token step down on narrow screens. */
+  @media (max-width: 30rem) {
+    h1 { font-size: var(--ds-heading-xl-font-size); line-height: var(--ds-heading-xl-line-height); letter-spacing: var(--ds-heading-xl-letter-spacing); font-weight: var(--ds-heading-xl-font-weight); }
+    h2 { font-size: var(--ds-heading-lg-font-size); line-height: var(--ds-heading-lg-line-height); letter-spacing: var(--ds-heading-lg-letter-spacing); font-weight: var(--ds-heading-lg-font-weight); }
+  }
 
   p {
     text-wrap: pretty;
@@ -111,18 +134,57 @@
   }
 }
 
+/* The banner fills the available width, independently of the source ratio. */
+.image-banner {
+  display: block;
+  width: 100%;
+  height: 338px;
+  object-fit: cover;
+}
+
+@media (min-width: 769px) {
+  .image-banner { height: 352px; }
+}
+
+@media (min-width: 1025px) {
+  .image-banner { height: 448px; }
+}
+
+/* Keep the fade above the copy even when text wraps or grows. */
+.hero-tall {
+  --hero-space: clamp(10rem, 28vw, 24rem);
+}
+
+.hero-photo {
+  opacity: 0.26;
+}
+
+.hero-photo-tall {
+  opacity: 1;
+  mask-image: linear-gradient(to bottom, black calc(var(--hero-space) * 0.38), rgb(0 0 0 / 26%) var(--hero-space), transparent);
+}
+
 /* ─── Prose (tailwindcss/typography) ─────────────────────────────────────────
-   All prose typography lives here, using standard Tailwind modifiers. Use:
-     <div class="prose max-w-none">{{ .Content }}</div>
+   Markdown typography on the Digdir token scale (see base headings above).
+   Use: <div class="prose max-w-none">{{ .Content }}</div>
    Container controls width — never combine with max-w-prose.
    ─────────────────────────────────────────────────────────────────────────── */
 
 /* Extend the plugin utility so explicit text/prose-* utilities can override
    these defaults. Unlayered CSS would silently defeat site-level choices. */
 @utility prose {
-  @apply text-base font-normal prose-headings:font-semibold prose-strong:font-semibold;
-  @apply prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl prose-h4:text-xl;
-  @apply prose-h5:text-lg prose-h6:text-base;
+  /* Same Digdir token scale as the base elements above and ds-paragraph. */
+  font-size: var(--ds-body-md-font-size);
+  line-height: var(--ds-body-md-line-height);
+  letter-spacing: var(--ds-body-md-letter-spacing);
+  font-weight: var(--ds-body-md-font-weight);
+  @apply prose-strong:font-semibold;
+  @apply prose-h1:font-[var(--ds-heading-2xl-font-weight)] prose-h1:leading-[var(--ds-heading-2xl-line-height)] prose-h1:tracking-[var(--ds-heading-2xl-letter-spacing)];
+  @apply prose-h2:font-[var(--ds-heading-xl-font-weight)] prose-h2:leading-[var(--ds-heading-xl-line-height)] prose-h2:tracking-[var(--ds-heading-xl-letter-spacing)];
+  @apply prose-h3:font-[var(--ds-heading-lg-font-weight)] prose-h3:leading-[var(--ds-heading-lg-line-height)] prose-h3:tracking-[var(--ds-heading-lg-letter-spacing)];
+  @apply prose-h4:font-[var(--ds-heading-md-font-weight)] prose-h4:leading-[var(--ds-heading-md-line-height)] prose-h4:tracking-[var(--ds-heading-md-letter-spacing)];
+  @apply prose-h5:font-[var(--ds-heading-sm-font-weight)] prose-h5:leading-[var(--ds-heading-sm-line-height)] prose-h5:tracking-[var(--ds-heading-sm-letter-spacing)];
+  @apply prose-h6:font-[var(--ds-heading-xs-font-weight)] prose-h6:leading-[var(--ds-heading-xs-line-height)] prose-h6:tracking-[var(--ds-heading-xs-letter-spacing)];
 
   /* Color palette */
   &:where(:not(.prose-invert)) {
@@ -253,6 +315,22 @@ dialog::backdrop {
 [data-carousel-gallery][data-enhanced] [data-carousel-item] {
   position: absolute;
   inset: 0;
+}
+
+/* Navigation cards share the foreground of their light or dark section. */
+.ds-card[data-navigation] {
+  --dsc-card-background: transparent;
+  color: inherit;
+  --dsc-card-border-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.ds-card[data-navigation] > .ds-card__block {
+  padding-inline-end: calc(var(--dsc-card-padding) + 2.5rem);
+}
+
+.ds-card:is([data-navigation], [data-metadata]):is(:hover, :focus-within) {
+  border-color: currentColor;
+  box-shadow: 4px 4px 0 currentColor;
 }
 
 @import "./custom.css";

@@ -1,0 +1,13 @@
+{{ partial "patterns/render.html" (dict
+  "pattern" "lenker" "page" .
+  "groups" (slice
+    (dict "title" "Før turen" "items" (slice
+      (dict "label" "Utstyr til fototuren" "url" "/fototur/#for-turen")
+      (dict "label" "Sjekk av sykkelen" "url" "/sykkelverksted/#gjennomgang")
+    ))
+    (dict "title" "Underveis" "items" (slice
+      (dict "label" "Finn motivet" "url" "/fototur/#utsnitt")
+      (dict "label" "Prøv tre utsnitt" "url" "/fototur/#oppgave")
+    ))
+  )
+) }}

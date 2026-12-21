@@ -78,7 +78,7 @@
     {{- if $img -}}
       {{- $socialImageAlt = .alt | default "" -}}
       {{- if reflect.IsImageResourceProcessable $img -}}
-        {{- $img = $img.Fill "1200x630 q85 webp" -}}
+        {{- $img = $img.Fill "1200x630 Smart q85 webp" -}}
       {{- end -}}
       {{- $socialImage = $img.Permalink -}}
       {{- $socialImageType = printf "%s" $img.MediaType -}}
@@ -101,7 +101,7 @@
     {{- if $img -}}
       {{- $socialImageAlt = $pageBilete.alt | default "" -}}
       {{- if reflect.IsImageResourceProcessable $img -}}
-        {{- $img = $img.Fill "1200x630 q85 webp" -}}
+        {{- $img = $img.Fill "1200x630 Smart q85 webp" -}}
       {{- end -}}
       {{- $socialImage = $img.Permalink -}}
       {{- $socialImageType = printf "%s" $img.MediaType -}}
@@ -121,7 +121,7 @@
     {{- $img := resources.GetMatch . -}}
     {{- if $img -}}
       {{- if reflect.IsImageResourceProcessable $img -}}
-        {{- $img = $img.Fill "1200x630 q85 webp" -}}
+        {{- $img = $img.Fill "1200x630 Smart q85 webp" -}}
       {{- end -}}
       {{- $socialImage = $img.Permalink -}}
       {{- $socialImageType = printf "%s" $img.MediaType -}}

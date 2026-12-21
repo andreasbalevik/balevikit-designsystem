@@ -1,0 +1,7 @@
+{{ if not .items }}{{ errorf "steps: items are required" }}{{ end }}
+<ol class="max-w-2xl list-decimal space-y-4 pl-6 wrap-anywhere">
+  {{ range .items }}
+    {{ if not . }}{{ errorf "steps: each step needs text" }}{{ end }}
+    <li class="pl-2">{{ . }}</li>
+  {{ end }}
+</ol>

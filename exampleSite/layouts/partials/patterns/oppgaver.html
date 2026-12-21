@@ -1,0 +1,12 @@
+{{ partial "patterns/render.html" (dict
+  "pattern" "oppgaver" "page" .
+  "id" "sykkelhjelp" "title" "Hva trenger sykkelen?"
+  "items" (slice
+    (dict "title" "Sjekk sykkelen" "icon" "check-badge" "url" "/sykkelverksted/#gjennomgang"
+      "description" "Sykkelen har stått i boden hele vinteren.")
+    (dict "title" "Finn feilen" "icon" "cog-6-tooth" "url" "/sykkelverksted/#reparasjon"
+      "description" "Du hører en ulyd når du tråkker.")
+    (dict "title" "Få hjelp med elsykkel" "icon" "question-mark-circle" "url" "/sykkelverksted/#elsykkel"
+      "description" "Motoren kobler ut i motbakker.")
+  )
+) }}

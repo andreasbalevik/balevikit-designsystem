@@ -1,0 +1,10 @@
+{{ partial "patterns/render.html" (dict
+  "pattern" "snarveier" "page" .
+  "title" "Snarveier"
+  "items" (slice
+    (dict "navigation" true "title" "Se hva vi kan lage"
+      "description" "Finn materialer og største mål på emner." "url" "/industri/#kapasitet")
+    (dict "navigation" true "title" "Be om pris"
+      "description" "Send oss mål og ønsket antall." "url" "/industri/#kontakt")
+  )
+) }}

@@ -1,0 +1,11 @@
+{{ partial "patterns/render.html" (dict
+  "pattern" "malgrupper" "page" .
+  "dark" true
+  "eyebrow" "Velkommen til verkstedet"
+  "title" "Hvem kan vi hjelpe?"
+  "audiences" (slice
+    (dict "title" "Privatperson" "description" "Få din egen sykkel klar for våren." "url" "/sykkelverksted/")
+    (dict "title" "Bedrift" "description" "Bestill reservedeler til maskiner og utstyr." "url" "/industri/")
+    (dict "title" "Sykkelklubb" "description" "Avtal en felles sjekk av klubbens sykler." "url" "/sykkelverksted/#verkstedkontakt")
+  )
+) }}

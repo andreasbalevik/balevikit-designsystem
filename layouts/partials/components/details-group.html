@@ -1,0 +1,10 @@
+{{ if not .items }}{{ errorf "details-group: items are required" }}{{ end }}
+<div class="max-w-2xl wrap-anywhere">
+  {{ range .items }}
+    {{ if or (not .question) (not .answer) }}{{ errorf "details-group: each item needs question and answer" }}{{ end }}
+    <details class="ds-details">
+      <summary>{{ .question }}</summary>
+      <div><p class="ds-paragraph">{{ .answer }}</p></div>
+    </details>
+  {{ end }}
+</div>

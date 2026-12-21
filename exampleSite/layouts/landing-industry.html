@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ partial "components/hero.html" (dict
+  "page" . "variant" "text" "dark" true "description" .Description
+  "primary" (dict "label" "Be om pris" "url" "#kontakt")
+  "secondary" (dict "label" "Se hva vi kan lage" "url" "#kapasitet")
+) }}
+{{ partial "patterns/fakta.html" . }}
+{{ partial "patterns/steg.html" . }}
+{{ partial "patterns/historie.html" . }}
+<div id="kontroll">{{ partial "patterns/kontroll.html" . }}</div>
+<div class="bg-surface text-on-surface">
+  {{ partial "patterns/svar.html" . }}
+</div>
+<section id="kontakt" class="container grid gap-8 md:grid-cols-2">
+  <div>
+    <h2>Be om pris</h2>
+    <p class="mt-4 max-w-2xl">Oppgi antall og ønsket leveringstid. Legg ved bilder eller tegninger når e-postprogrammet åpner.</p>
+    <p class="ds-paragraph mt-4" data-size="sm">Dette er en eksempelside. Adressen kan ikke motta e-post.</p>
+  </div>
+  <div class="min-w-0">{{ partial "components/contact-email.html" (dict "email" "verksted@example.invalid" "subject" "Forespørsel om reservedeler") }}</div>
+</section>
+{{ end }}

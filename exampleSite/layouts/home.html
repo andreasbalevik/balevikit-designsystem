@@ -1,0 +1,40 @@
+{{ define "main" }}
+{{ partial "components/hero.html" (dict
+  "page" . "variant" "split" "description" .Description
+  "src" "images/example1.jpg" "alt" "Elva slynger seg mellom skogkledde åser"
+  "primary" (dict "label" "Se komponentene" "url" "/komponenter/")
+  "secondary" (dict "label" "Utforsk eksemplene" "url" "#landingssider")
+) }}
+
+{{ partial "components/card-section.html" (dict
+  "id" "landingssider" "title" "Tre måter å bygge en landingsside på"
+  "items" (slice
+    (dict "title" "Fototur langs elva" "url" "/fototur/" "icon" "photo"
+      "description" "Et stort bilde setter scenen. Lenger ned finner du ut hva du trenger til turen.")
+    (dict "title" "Sykkelverksted" "url" "/sykkelverksted/" "icon" "cog-6-tooth"
+      "description" "Velg hva sykkelen trenger hjelp med, og beskriv problemet for verkstedet.")
+    (dict "title" "Industriverksted" "url" "/industri/" "icon" "check-badge"
+      "description" "Sjekk kapasiteten, se hvordan en reservedel blir til og be om pris.")
+  )
+) }}
+
+{{ partial "components/text-image.html" (dict
+  "page" . "title" "Hva skjer når bildet blir smalere?"
+  "description" "I et bredt bilde ser du hele elveløpet. I et tett utsnitt kommer krusningene i vannet fram. Sammenlign utsnittene før du velger bilde til en forside eller et kort."
+  "src" "images/photo-walk/water-detail.jpg" "alt" "Detalj av vannet i elva"
+  "imageSide" "left" "tinted" true
+  "primary" (dict "label" "Sammenlign bildeutsnitt" "url" "/bilder/")
+) }}
+
+{{ partial "components/text-section.html" (dict
+  "id" "om-verkstedet" "variant" "columns" "title" "Én profil for hele nettstedet"
+  "description" "Fargene og skrifttypen i temaverkstedet kommer fra en felles profil i Designsystemet. Når du endrer profilen, følger både knappene, kortene og resten av sidene med."
+) }}
+
+{{ partial "components/cta.html" (dict
+  "id" "velg-oppgave" "title" "Prøv komponentene selv"
+  "description" "Bruk Tab for å følge lenkene, eller prøv å lage et e-postutkast med testdata."
+  "primary" (dict "label" "Prøv kontaktskjemaet" "url" "/komponenter/#kontakt")
+  "secondary" (dict "label" "Se feil og fokus" "url" "/komponenter/#tilstander")
+) }}
+{{ end }}

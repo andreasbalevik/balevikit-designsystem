@@ -1,0 +1,42 @@
+{{ $title := .title }}
+{{ with .page }}{{ $title = $title | default .Title }}{{ end }}
+{{ if not $title }}{{ errorf "hero: title or page is required" }}{{ end }}
+{{ if and .audiences (ne .variant "text") }}{{ errorf "hero: audiences requires the text variant" }}{{ end }}
+{{ $split := eq .variant "split" }}
+{{ $background := eq .variant "background" }}
+{{ $overlay := eq .variant "overlay" }}
+{{ $dark := or $overlay (and (not $background) .dark) }}
+{{ if and (or $split $background $overlay) (not .src) }}{{ errorf "hero: %s requires src" .variant }}{{ end }}
+{{ $image := dict "page" .page "src" .src "anchor" .anchor
+  "loading" (.loading | default "eager") "fetchpriority" (.fetchpriority | default "high") }}
+<header{{ with .id }} id="{{ . }}"{{ end }}
+  {{ if $dark }}data-color-scheme="dark" data-color="primary"{{ end }}
+  class="relative isolate {{ if $overlay }}[&_.ds-button[data-variant=secondary]:not(:hover)]:bg-[var(--ds-color-primary-surface-tinted)]{{ end }} {{ if and $overlay .tall }}hero-tall{{ end }} {{ if $dark }}bg-[var(--ds-color-primary-surface-tinted)] text-[color:var(--ds-color-primary-text-default)]{{ else if $background }}bg-secondary{{ else }}bg-surface text-on-surface{{ end }}">
+  {{ if or $background $overlay }}
+    <div class="absolute inset-0 -z-10 [&>picture]:block [&>picture]:h-full {{ if $overlay }}hero-photo{{ if .tall }} hero-photo-tall{{ end }}{{ end }}">
+      {{ partial "components/images/image.html" (merge $image (dict "preset" "hero" "alt" "" "imgClass" "block h-full w-full object-cover")) }}
+    </div>
+  {{ end }}
+  <div class="container {{ if $split }}grid items-center gap-8 lg:grid-cols-2 lg:gap-12{{ else if and $overlay .tall }}pt-[var(--hero-space)]!{{ else if $dark }}md:py-24!{{ end }}">
+    <div class="min-w-0 {{ if $.center }}mx-auto text-center{{ end }} {{ if $background }}max-w-xl rounded-lg bg-dominant p-6 text-on-dominant md:p-10{{ else }}max-w-3xl{{ end }}">
+      {{ with .eyebrow }}<p class="ds-paragraph mb-2 wrap-anywhere" data-size="lg">{{ . }}</p>{{ end }}
+      {{ if .sectionHeading }}
+        <h2 class="ds-heading wrap-anywhere text-balance" data-size="lg">{{ $title }}</h2>
+      {{ else }}
+        <h1 class="ds-heading wrap-anywhere text-balance" data-size="xl">{{ $title }}</h1>
+      {{ end }}
+      {{ with .description }}<p class="ds-paragraph mt-4 max-w-2xl text-pretty {{ if $.center }}mx-auto{{ end }}" data-size="lg">{{ . }}</p>{{ end }}
+      {{ partial "components/section-actions.html" . }}
+    </div>
+    {{ with .audiences }}
+      <div class="mt-8 grid gap-6 {{ partial "components/item-grid.html" . }}">
+        {{ range . }}
+          {{ partial "components/card.html" (dict "navigation" true "title" .title "description" .description "url" .url "headingLevel" (cond ($.sectionHeading | default false) 3 2)) }}
+        {{ end }}
+      </div>
+    {{ end }}
+    {{ if $split }}
+      {{ partial "components/images/image.html" (merge $image (dict "preset" "column" "alt" (.alt | default "") "sizes" "(min-width:1280px) 584px, (min-width:1024px) 50vw, 100vw" "imgClass" "block w-full h-auto rounded-lg")) }}
+    {{ end }}
+  </div>
+</header>

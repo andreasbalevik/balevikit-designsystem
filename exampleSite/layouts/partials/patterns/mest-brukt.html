@@ -1,0 +1,10 @@
+{{ partial "patterns/render.html" (dict
+  "pattern" "mest-brukt" "page" .
+  "title" "Mest brukte tjenester"
+  "items" (slice
+    (dict "label" "Sjekk av sykkelen" "url" "/sykkelverksted/#gjennomgang")
+    (dict "label" "Reparasjon" "url" "/sykkelverksted/#reparasjon")
+    (dict "label" "Hjelp med elsykkel" "url" "/sykkelverksted/#elsykkel")
+    (dict "label" "Kontakt verkstedet" "url" "/sykkelverksted/#verkstedkontakt")
+  )
+) }}

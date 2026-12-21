@@ -1,0 +1,19 @@
+{{ if or (not .title) (not .description) (not .src) }}{{ errorf "text-image: title, description and src are required" }}{{ end }}
+{{ $portrait := .portrait | default false }}
+{{ $side := .imageSide | default "right" }}
+{{ if not (in (slice "left" "right") $side) }}{{ errorf "text-image: imageSide must be left or right" }}{{ end }}
+<section{{ with .id }} id="{{ . }}"{{ end }} class="{{ if .tinted }}bg-surface text-on-surface{{ end }}">
+  <div class="container grid items-center gap-8 {{ if not .tinted }}border-t border-current/15 {{ end }}{{ if $portrait }}max-w-4xl! text-center md:text-left {{ if eq $side "left" }}md:grid-cols-[10rem_1fr]{{ else }}md:grid-cols-[1fr_10rem]{{ end }}{{ else }}md:grid-cols-2{{ end }} lg:gap-12">
+    <div>
+      <h2 class="ds-heading wrap-anywhere text-balance" data-size="lg">{{ .title }}</h2>
+      <p class="ds-paragraph mt-4 text-pretty">{{ .description }}</p>
+      {{ partial "components/section-actions.html" . }}
+    </div>
+    <div class="{{ if $portrait }}order-first mx-auto {{ if eq $side "right" }}md:order-last{{ end }}{{ else if eq $side "left" }}md:order-first{{ end }}">
+      {{ partial "components/images/image.html" (dict "page" .page "src" .src "alt" (.alt | default "") "anchor" .anchor
+        "preset" (cond $portrait "square" "column")
+        "sizes" (cond $portrait "160px" "(min-width:1280px) 584px, (min-width:768px) 50vw, 100vw")
+        "imgClass" (cond $portrait "block h-auto w-40 max-w-full rounded-full" "block h-auto w-full rounded-lg")) }}
+    </div>
+  </div>
+</section>

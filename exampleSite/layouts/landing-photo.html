@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{ partial "components/photo-opening.html" (dict "page" . "src" "images/example1.jpg" "alt" "Elva slynger seg gjennom dalen mellom skogkledde åser") }}
+<header class="container">
+  <div class="max-w-2xl">
+    <h1>{{ .Title }}</h1>
+    <p class="ds-paragraph mt-4 text-lg">{{ .Description }}</p>
+    <div class="mt-6">
+      {{ partial "components/action-link.html" (dict "label" "Se hva du trenger" "url" "#for-turen") }}
+    </div>
+  </div>
+</header>
+
+<section class="bg-surface text-on-surface" aria-labelledby="utsnitt">
+  <div class="container grid items-center gap-8 md:grid-cols-2">
+    <div>
+      <h2 id="utsnitt">Begynn med det du legger merke til</h2>
+      <p class="ds-paragraph mt-4">Se hvor lyset treffer elva. Flytt deg noen skritt og se hva som skjer med forgrunnen. På turen bruker vi samme motiv til å prøve både et bredt bilde og et nært utsnitt.</p>
+    </div>
+    {{ partial "components/images/image.html" (dict "page" . "src" "images/photo-walk/water-detail.jpg" "alt" "Nærbilde av vannet i elva" "preset" "column" "sizes" "(min-width:768px) 50vw, 100vw" "imgClass" "block h-auto w-full rounded-lg" "loading" "lazy") }}
+  </div>
+</section>
+
+<section id="for-turen" class="container" aria-labelledby="for-turen-tittel">
+  <div class="max-w-2xl">
+    <h2 id="for-turen-tittel">Før du går</h2>
+    <dl class="mt-6 grid gap-6 sm:grid-cols-3">
+      <div><dt class="font-semibold">Tid</dt><dd class="mt-1">Sett av en halvtime.</dd></div>
+      <div><dt class="font-semibold">Utstyr</dt><dd class="mt-1">Mobiltelefon og sko som tåler våt sti.</dd></div>
+      <div><dt class="font-semibold">Nivå</dt><dd class="mt-1">For deg som vil øve på å ta naturbilder.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="bg-secondary text-on-secondary" aria-labelledby="oppgave">
+  <div class="container">
+    <div class="max-w-2xl">
+      <h2 id="oppgave">Prøv ett motiv på tre måter</h2>
+      <ol class="mt-5 list-decimal space-y-3 pl-6">
+        <li>Ta et bredt bilde der elva leder blikket inn i landskapet.</li>
+        <li>Gå nærmere og la vannet fylle bildet.</li>
+        <li>Sammenlign bildene. Hvilket viser best det du la merke til?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+{{ end }}

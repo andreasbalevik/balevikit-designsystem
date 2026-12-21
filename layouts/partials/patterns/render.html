@@ -1,0 +1,62 @@
+{{/* Only call known components. Keep page context for bundle images. */}}
+{{ $name := .pattern }}
+{{ if and (ne $name "lenker") (not .title) }}
+  {{ errorf "Pattern %v requires title" $name }}
+{{ end }}
+{{ if in (slice "budskap" "malgrupper") $name }}
+  {{ if and (eq $name "malgrupper") (not .audiences) }}{{ errorf "malgrupper requires audiences" }}{{ end }}
+  {{ partial "components/hero.html" (merge . (dict "variant" "text" "sectionHeading" true)) }}
+{{ else if eq $name "oppgaver" }}
+  {{ partial "components/task-links.html" (merge . (dict "heading" .title)) }}
+{{ else if in (slice "valg" "snarveier" "utvalg") $name }}
+  {{ partial "components/card-section.html" . }}
+{{ else if eq $name "bilde" }}
+  {{ partial "components/text-image.html" (merge . (dict "imageSide" (or .imageside .imageSide "right"))) }}
+{{ else if in (slice "handling" "sentrert") $name }}
+  {{ partial "components/cta.html" . }}
+{{ else if eq $name "lenker" }}
+  {{ if not .groups }}{{ errorf "lenker requires groups" }}{{ end }}
+  <section{{ with .id }} id="{{ . }}"{{ end }} class="container grid gap-8 md:grid-cols-2">
+    {{ range .groups }}
+      {{ if not .title }}{{ errorf "lenker: each group requires title" }}{{ end }}
+      <div>
+        <h2 class="ds-heading mb-4 wrap-anywhere text-balance" data-size="md">{{ .title }}</h2>
+        {{ partial "components/link-list.html" . }}
+      </div>
+    {{ end }}
+  </section>
+{{ else }}
+  {{ $split := in (slice "steg" "svar" "historie") $name }}
+  <section{{ with .id }} id="{{ . }}"{{ end }} class="{{ if and (eq $name "fakta") (not .quiet) }}bg-surface text-on-surface{{ else if eq $name "historie" }}bg-secondary text-on-secondary{{ end }}">
+    <div class="container {{ if .quiet }}border-t border-current/20 py-8!{{ else if in (slice "steg" "svar") $name }}border-t border-current/15{{ end }} {{ if $split }}grid gap-6 md:grid-cols-[1fr_2fr]{{ end }}">
+      <h2 class="ds-heading wrap-anywhere text-balance {{ if not $split }}mb-5{{ end }}" data-size="{{ if .quiet }}md{{ else }}lg{{ end }}">{{ .title }}</h2>
+      {{ if eq $name "fakta" }}
+        {{ with .description }}<p class="ds-paragraph mb-6 max-w-2xl">{{ . }}</p>{{ end }}
+        {{ partial "components/facts.html" . }}
+        {{ with .link }}
+          {{ if not (and .url .label) }}{{ errorf "fakta: link requires label and url" }}{{ end }}
+          <a class="ds-link mt-6 inline-block" href="{{ partial "layout/link.html" .url }}">{{ .label }}</a>
+        {{ end }}
+      {{ else if eq $name "steg" }}
+        {{ partial "components/steps.html" . }}
+      {{ else if eq $name "svar" }}
+        {{ partial "components/details-group.html" . }}
+      {{ else if eq $name "aktuelt" }}
+        {{ partial "components/content-list.html" . }}
+      {{ else if eq $name "mest-brukt" }}
+        {{ partial "components/link-list.html" (merge . (dict "featured" true)) }}
+      {{ else if eq $name "historie" }}
+        {{ if not .items }}{{ errorf "historie requires paragraphs in items" }}{{ end }}
+        <div class="max-w-2xl space-y-4">{{ range .items }}<p>{{ . }}</p>{{ end }}</div>
+      {{ else if eq $name "kontroll" }}
+        {{ if not (and .description .notice) }}{{ errorf "kontroll requires description and notice" }}{{ end }}
+        <div class="max-w-2xl">
+          <p class="mb-6">{{ .description }}</p>
+          {{ partial "components/notice.html" (dict "text" .notice) }}
+        </div>
+      {{ else }}
+        {{ errorf "Unknown pattern %v on %s" $name .page.RelPermalink }}
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

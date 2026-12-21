@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/@digdir/designsystemet/dist/config.schema.json",
+  "output": [
+    {
+      "type": "css",
+      "dir": "assets/css/profiles"
+    }
+  ],
+  "themes": {
+    "kunde": {
+      "colors": {
+        "primary": "#265b57",
+        "neutral": "#293230",
+        "support": "#a09174"
+      },
+      "typography": {
+        "fontFamily": "Inter"
+      },
+      "borderRadius": 6
+    },
+    "verksted": {
+      "colors": {
+        "primary": "#A43815",
+        "neutral": "#302923",
+        "support": "#BD9865"
+      },
+      "typography": {
+        "fontFamily": "Inter"
+      },
+      "borderRadius": 1
+    }
+  }
+}

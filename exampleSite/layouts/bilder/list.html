@@ -1,0 +1,200 @@
+{{ define "main" }}
+{{ $demo := .Params.demo }}
+{{ $alt := i18n "demo-image" }}
+
+<div id="banner-example">
+  {{ partial "components/photo-opening.html" (dict "page" . "src" "images/example1.jpg") }}
+</div>
+
+<div class="bg-dominant text-on-dominant">
+  <div class="container">
+    <h1 class="ds-heading mt-0 mb-4 text-balance text-center" data-size="2xl">{{ .Title }}</h1>
+    <p class="ds-paragraph mx-auto max-w-2xl text-center text-pretty" data-size="lg">{{ .Description }}</p>
+  </div>
+</div>
+
+<section aria-label="{{ $demo.presets_title }}" class="bg-surface text-on-surface">
+  <div class="container">
+    <header class="text-center">
+      <h2 class="ds-heading mt-0 mb-0 text-balance break-words" data-size="xl">{{ $demo.presets_title }}</h2>
+      <p class="ds-paragraph mx-auto mt-4 max-w-2xl text-pretty md:mt-5" data-size="lg">{{ $demo.presets_lead }}</p>
+    </header>
+    <div class="mt-8 grid items-start gap-8 md:grid-cols-2">
+      {{ range slice
+        (dict "preset" "banner" "title" "Banner" "caption" "Bildet øverst på siden fyller skjermbredden. Midten av motivet er alltid synlig.")
+        (dict "preset" "full" "title" "Full" "caption" "Vis hele bildet i de opprinnelige proporsjonene, også i en smal spalte.")
+        (dict "preset" "square" "title" "Square" "caption" "Et kvadratisk utsnitt passer til portretter og bilder som skal stå på rekke.")
+        (dict "preset" "thumbnail" "title" "Thumbnail" "caption" "En liten forhåndsvisning i formatet 3:2, opptil 720 piksler bred.")
+      }}
+        <figure id="{{ .preset }}-format">
+          <figcaption class="mb-5">
+            <h3>{{ .title }}</h3>
+            <p class="ds-paragraph mt-2">{{ .caption }}</p>
+          </figcaption>
+          {{ if eq .preset "banner" }}
+            <dl class="mb-5 divide-y divide-current/20">
+              <div class="flex justify-between gap-2 py-3"><dt>Til og med 768 px</dt><dd>338 px høy</dd></div>
+              <div class="flex justify-between gap-2 py-3"><dt>769–1024 px</dt><dd>352 px høy</dd></div>
+              <div class="flex justify-between gap-2 py-3"><dt>Fra 1025 px</dt><dd>448 px høy</dd></div>
+            </dl>
+            <a class="ds-link" href="#banner-example">Se banneret øverst</a>
+          {{ else }}
+            <div id="{{ .preset }}-example" class="{{ if eq .preset "thumbnail" }}max-w-xs{{ end }}">
+              {{ partial "components/images/image.html" (dict "src" "images/example1.jpg" "alt" $alt "preset" .preset
+                "sizes" (cond (eq .preset "thumbnail") "min(320px, 100vw)" "(min-width:1280px) 592px, (min-width:768px) 50vw, 100vw")
+                "imgClass" "block w-full h-auto rounded-lg") }}
+            </div>
+          {{ end }}
+        </figure>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<details class="ds-details mx-auto max-w-[1280px]">
+  <summary>Flere eksempler på utsnitt, bredder, galleri og alternativtekst</summary>
+  <div>
+<section aria-label="{{ $demo.custom_title }}">
+  <div class="container">
+    <header class="text-center">
+      <h2 class="ds-heading mt-0 mb-0 text-balance break-words" data-size="xl">{{ $demo.custom_title }}</h2>
+      <p class="ds-paragraph mx-auto mt-4 max-w-2xl text-pretty md:mt-5" data-size="lg">{{ $demo.custom_lead }}</p>
+    </header>
+    <div class="mt-8 grid items-start gap-8 lg:grid-cols-3">
+      <figure id="custom-wide-example" class="ds-card min-w-0 scroll-mt-24 lg:col-span-2" data-color="neutral">
+        <div class="ds-card__block">
+          {{ partial "components/images/image.html" (dict
+            "src" "images/example1.jpg"
+            "alt" $alt
+            "ratio" "21/9"
+            "imgClass" "w-full h-auto object-cover"
+          ) }}
+        </div>
+        <div class="ds-card__block">
+          <figcaption><p class="ds-paragraph" data-size="sm">{{ $demo.custom_wide_caption }}</p></figcaption>
+        </div>
+      </figure>
+      <figure id="custom-tall-example" class="ds-card w-full max-w-xs scroll-mt-24" data-color="neutral">
+        <div class="ds-card__block">
+          {{ partial "components/images/image.html" (dict
+            "src" "images/example1.jpg"
+            "alt" $alt
+            "ratio" "2/3"
+            "imgClass" "w-full h-auto object-cover"
+          ) }}
+        </div>
+        <div class="ds-card__block">
+          <figcaption><p class="ds-paragraph" data-size="sm">{{ $demo.custom_tall_caption }}</p></figcaption>
+        </div>
+      </figure>
+      <figure id="custom-top-example" class="ds-card w-full max-w-xs scroll-mt-24" data-color="neutral">
+        <div class="ds-card__block">
+          {{ partial "components/images/image.html" (dict
+            "src" "images/example1.jpg"
+            "alt" $alt
+            "ratio" "2/3"
+            "anchor" "Top"
+            "imgClass" "w-full h-auto object-cover"
+          ) }}
+        </div>
+        <div class="ds-card__block">
+          <figcaption><p class="ds-paragraph" data-size="sm">{{ $demo.custom_top_caption }}</p></figcaption>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section aria-label="{{ $demo.widths_title }}" class="bg-surface text-on-surface">
+  <div class="container">
+    <header class="text-center">
+      <h2 class="ds-heading mt-0 mb-0 text-balance break-words" data-size="xl">{{ $demo.widths_title }}</h2>
+      <p class="ds-paragraph mx-auto mt-4 max-w-2xl text-pretty md:mt-5" data-size="lg">{{ $demo.widths_lead }}</p>
+    </header>
+    <div class="mt-8 grid gap-8">
+      <figure class="min-w-0 border border-dashed border-on-surface/40 p-3">
+        {{/* One column in a plain grid: the figure spans the whole container. The
+             dashed frame is the point here, so this stays a plain figure. */}}
+        {{ partial "components/images/image.html" (dict "src" "images/example1.jpg" "alt" $alt "preset" "full" "sizes" "100vw" "imgClass" "w-full h-auto object-cover") }}
+        <figcaption class="mt-3"><p class="ds-paragraph" data-size="sm">{{ $demo.width_full_caption }}</p></figcaption>
+      </figure>
+      <div class="grid gap-8 md:grid-cols-2">
+        <figure class="min-w-0 border border-dashed border-on-surface/40 p-3">
+          {{/* One of two columns from md, stacked to full width below it. */}}
+          {{ partial "components/images/image.html" (dict "src" "images/example1.jpg" "alt" $alt "preset" "full" "sizes" "(min-width:768px) 50vw, 100vw" "imgClass" "w-full h-auto object-cover") }}
+          <figcaption class="mt-3"><p class="ds-paragraph" data-size="sm">{{ $demo.width_half_caption }}</p></figcaption>
+        </figure>
+        <figure class="min-w-0 self-start border border-dashed border-on-surface/40 p-3">
+          <div class="w-1/3">
+            {{/* w-1/3 inside the half column: a sixth of the container from md,
+                 a third of it while the grid is still one column. */}}
+            {{ partial "components/images/image.html" (dict "src" "images/example1.jpg" "alt" $alt "preset" "full" "sizes" "(min-width:768px) 16vw, 33vw" "imgClass" "w-full h-auto object-cover") }}
+          </div>
+          <figcaption class="mt-3"><p class="ds-paragraph" data-size="sm">{{ $demo.width_third_caption }}</p></figcaption>
+        </figure>
+      </div>
+      <figure class="min-w-0 max-w-md border border-dashed border-on-surface/40 p-3">
+        {{/* max-w-md is 28rem. */}}
+        {{ partial "components/images/image.html" (dict "src" "images/example1.jpg" "alt" $alt "preset" "full" "sizes" "(min-width: 550px) 504px, 100vw" "imgClass" "w-full h-auto object-cover") }}
+        <figcaption class="mt-3"><p class="ds-paragraph" data-size="sm">{{ $demo.width_narrow_caption }}</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section aria-label="{{ i18n "gallery" }}">
+  <div class="container">
+    <header class="text-center">
+      <h2 class="ds-heading mt-0 mb-0 text-balance" data-size="xl">{{ i18n "gallery" }}</h2>
+      <p class="ds-paragraph mx-auto mt-4 max-w-2xl text-pretty md:mt-5" data-size="lg">{{ $demo.carousel_lead }}</p>
+    </header>
+    <div class="mt-8 mx-auto max-w-3xl">
+      {{ partial "components/images/carousel.html" (dict
+        "preset" "card"
+        "images" (slice
+          (dict "src" "images/example1.jpg" "alt" $alt)
+          (dict "src" "images/photo-walk/river-portrait.jpg" "alt" $alt)
+          (dict "src" "images/photo-walk/water-detail.jpg" "alt" $alt)
+        )
+      ) }}
+    </div>
+  </div>
+</section>
+
+<section aria-label="{{ $demo.alt_title }}" class="bg-surface text-on-surface">
+  <div class="container">
+    <header class="text-center">
+      <h2 class="ds-heading mt-0 mb-0 text-balance break-words" data-size="xl">{{ $demo.alt_title }}</h2>
+      <p class="ds-paragraph mx-auto mt-4 max-w-2xl text-pretty md:mt-5" data-size="lg">{{ $demo.alt_lead }}</p>
+    </header>
+    <div class="mx-auto mt-8 grid max-w-4xl gap-8 md:grid-cols-2">
+      <figure class="ds-card min-w-0" data-color="neutral">
+        <div class="ds-card__block">
+          {{ partial "components/images/image.html" (dict "src" "images/example1.jpg" "alt" $alt "preset" "thumbnail" "loading" "eager" "fetchpriority" "high" "imgClass" "w-full h-auto object-cover") }}
+        </div>
+        <div class="ds-card__block">
+          <figcaption><p class="ds-paragraph" data-size="sm">{{ $demo.alt_eager_caption }}</p></figcaption>
+        </div>
+      </figure>
+      <figure class="ds-card min-w-0" data-color="neutral">
+        <div class="ds-card__block">
+          {{ partial "components/images/image.html" (dict "src" "images/example1.jpg" "alt" "" "preset" "square" "imgClass" "w-full h-auto object-cover") }}
+        </div>
+        <div class="ds-card__block">
+          <figcaption><p class="ds-paragraph" data-size="sm">{{ $demo.alt_decorative_caption }}</p></figcaption>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+  </div>
+</details>
+<div class="bg-secondary text-on-secondary">
+  <div class="container text-center">
+    {{ with site.GetPage "/komponenter" }}
+      <a class="ds-link" href="{{ .RelPermalink }}">{{ i18n "demo-components-link" }}</a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

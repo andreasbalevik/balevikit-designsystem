@@ -1,0 +1,10 @@
+{{ if or .primary .secondary }}
+  <div class="mt-6 flex flex-wrap gap-4 {{ if .center }}justify-center{{ else if .portrait }}justify-center md:justify-start{{ end }}">
+    {{ range $variant := slice "primary" "secondary" }}
+      {{ with index $ $variant }}
+        {{ if or (not .url) (not .label) }}{{ errorf "section-actions: %s requires url and label" $variant }}{{ end }}
+        {{ partial "components/action-link.html" (merge . (dict "variant" $variant)) }}
+      {{ end }}
+    {{ end }}
+  </div>
+{{ end }}

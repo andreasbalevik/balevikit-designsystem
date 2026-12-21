@@ -1,0 +1,11 @@
+{{ partial "patterns/render.html" (dict
+  "pattern" "svar" "page" .
+  "id" "sporsmal"
+  "title" "Før du ber om pris"
+  "items" (slice
+    (dict "question" "Hva om jeg mangler tegning?"
+      "answer" "Ta med den gamle delen. Vi kan måle den opp på verkstedet.")
+    (dict "question" "Kan jeg bestille bare én del?"
+      "answer" "Ja, vi tar både enkeltoppdrag og små serier.")
+  )
+) }}

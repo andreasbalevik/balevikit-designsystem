@@ -1,0 +1,8 @@
+{{ partial "patterns/render.html" (dict
+  "pattern" "valg" "page" .
+  "title" "Hvilken tur passer deg?"
+  "items" (slice
+    (dict "title" "Kort fototur" "description" "30 minutter til fots. Bruk mobilen til å finne et motiv langs elva." "url" "/fototur/")
+    (dict "title" "Fotoøvelse på stedet" "description" "10 minutter uten å gå. Bruk mobilen til å utforske ett motiv." "url" "/fototur/#oppgave")
+  )
+) }}

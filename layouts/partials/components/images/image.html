@@ -1,41 +1,50 @@
 {{/*
-    Universal Image Partial with Preset System
+    Responsive image with Hugo smart crop.
 
-    Usage with preset:
+    Fixed-ratio derivatives are cropped with Hugo's "Smart" anchor, which moves the
+    crop window to the most salient part of the photo (subject, faces, detail)
+    instead of the geometric centre. A square or a portrait crop of a
+    landscape photo therefore keeps the subject rather than empty sky. Pass
+    "anchor" only when Smart is wrong for the image, e.g. "Top" for a
+    screenshot whose content starts at the top edge.
+
+    Usage with a preset:
     {{ partial "components/images/image.html" (dict
       "src" .src
       "alt" .alt
       "preset" "hero"
     ) }}
 
-    Usage with custom crops (desktop/tablet/mobile dimensions):
+    Usage with a custom ratio (any single ratio, all viewports):
     {{ partial "components/images/image.html" (dict
       "src" .src
       "alt" .alt
-      "crops" (dict
-        "desktop" (dict "width" 1600 "height" 700)
-        "tablet" (dict "width" 1200 "height" 800)
-        "mobile" (dict "width" 800 "height" 600)
-      )
+      "ratio" "16/9"
+      "anchor" "Top"
+      "sizes" "(min-width: 768px) 50vw, 100vw"
     ) }}
 
-    Presets are lists of tiers, one per Tailwind breakpoint. Each tier carries
-    its own minimum width, crop ratio, width ladder and sizes attribute:
+    Presets have a width ladder, sizes string and optional crop ratio.
+    Full keeps the source proportions. Banner uses the same files with
+    centred CSS cover positioning, unless a directional anchor is set. Only "hero"
+    changes ratio per breakpoint (8:5 below 768 px, 3:2 from 768 px, 16:9
+    from 1024 px), because the hero box itself changes shape there; it is
+    served through <source media> tiers. Other fixed crops keep one ratio
+    at all widths — its box does not change shape — and lets the browser pick
+    the width step from the composite sizes string. "ratio" overrides the
+    preset ratio as a single tier and replaces the old desktop/tablet/mobile
+    "crops" dict, whose tiers almost always shared one ratio anyway.
 
-      tier   min    hero                          card
-      base     0    8:5     640, 1280      100vw    720:520   480, 960         100vw
-      md     768    3:2     1024, 1536     100vw    720:520   480, 720, 1080   50vw
-      lg    1024    16:9    1280, 1920, 2560 100vw  720:520   480, 720, 1080, 1440   33vw
-
-    "banner" keeps a 5:1 crop at every viewport width for a shallow,
-    full-width image above the page title.
-
-    "column" mirrors card's ladder at a 3:2 ratio with sizes 100vw / 50vw /
-    42vw for images sitting in a content column (5/12 wide at lg). Override
-    "sizes" for other spans (58vw for 7/12, a px cap for narrow centered
-    columns). "square" (1:1, 400/600/1200, 600px) and "thumbnail" (3:2, 320/480/720,
-    720px) have a single base tier. Adding sm (640), xl (1280) or 2xl (1536)
-    later means adding a tier dict; the rendering code stays the same.
+      preset     ratio    widths                 sizes
+      hero       tiers    640–2560               100vw
+      banner     cover      480–2560               100vw
+      full       original 480–2560              100vw
+      card       720:520  480, 720, 960, 1080, 1440
+                 "(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"
+      column     3:2      (card ladder)
+                 "(min-width:1024px) 42vw, (min-width:768px) 50vw, 100vw"
+      square     1:1      400, 600, 1200         600px
+      thumbnail  3:2      320, 480, 720          720px
 
     Parameters:
     - "src"          : image path, looked up in assets and then in the page's
@@ -43,27 +52,24 @@
     - "alt"          : always emitted. Empty is only for genuinely decorative or
                        redundant images, never a substitute for a description
     - "page"         : optional page context for page-bundle resources
-    - "preset"       : one of "hero", "banner", "card", "column", "square", "thumbnail"
-    - "crops"        : custom desktop/tablet/mobile dimensions, overrides the
-                       preset. They become three tiers (min 1024/768/0) with
-                       their own ratio each, the three widths form the ladder
-                       and sizes becomes 100vw
+    - "preset"       : "hero" | "banner" | "full" | "card" | "column" | "square" |
+                       "thumbnail". Default "card"
+    - "ratio"        : custom ratio as "W/H", e.g. "16/9" or "2/3". Overrides
+                       the preset ratio in a single tier
+    - "anchor"       : crop anchor for Fill. Default "Smart"; "Top" keeps the
+                       top edge (screenshots), "Center" the geometric centre
     - "sizes"        : a sizes string that overrides the preset in every tier,
                        e.g. "100vw" for a card that spans the full width
     - "imgClass"     : override CSS classes on the <img> element
                        Default: "w-full h-auto object-cover"
-    - "anchor"       : crop anchor for Fill, e.g. "Top". Default: centered
     - "loading"      : "eager" | "lazy". Default: eager for hero, else lazy
     - "fetchpriority": "high" | "auto" | "low". Default: high for hero, else auto
 
     Variant policy:
-    - One <source> pair (WebP, then JPEG) per tier above base, widest tier
-      first, with "media" from the tier's min width. The base tier has no media
-      and also supplies the <img> fallback and its srcset.
-    - A different ratio per tier only shifts the visible crop where the image
-      fills a fixed box with object-cover (hero), so there is no layout shift.
-      Presets whose box height comes from the <img> attributes (card) keep one
-      ratio across all tiers and vary only sizes.
+    - One <source> pair (WebP, then JPEG) per hero tier above base, widest
+      tier first, with "media" from the tier's min width. The base tier has
+      no media and also supplies the <img> fallback and its srcset. Single-
+      ratio presets emit only the base pair.
     - The <img> width/height come from the base tier's largest step, which is
       what a phone actually gets; the browser reserves the box from it.
     - Widths are served with w descriptors plus sizes, so the browser picks a
@@ -72,13 +78,16 @@
     - One quality per step, chosen by the width after capping in fill-size.html
       and not by position in the ladder: under 640 px gets 75, under 1280 px
       gets 80, the rest gets 85. "thumbnail" stays at 82 for every step. Steps
-      that collapse to the same dimension then share one quality, so Hugo
-      caches one file.
+      that collapse to the same dimension then share one quality and one file,
+      and are emitted once.
     - components/images/utils/fill-size.html caps each derivative at the source
       size, so a small CMS upload is never upscaled into a larger, equally soft
       file.
 */}}
 
+{{ $defaultWidths := slice 480 800 1200 1600 2000 2560 }}
+{{/* An absent ratio keeps the original composition. CSS crops only the banner. */}}
+{{ $original := dict "tiers" (slice (dict "min" 0 "widths" $defaultWidths "sizes" "100vw")) }}
 {{ $presets := dict
   "hero" (dict
     "tiers" (slice
@@ -87,23 +96,16 @@
       (dict "min" 1024 "ratio" (div 16.0 9.0) "widths" (slice 1280 1920 2560) "sizes" "100vw")
     )
   )
-  "banner" (dict
-    "tiers" (slice
-      (dict "min" 0 "ratio" 5.0 "widths" (slice 480 800 1200 1600 2000 2560) "sizes" "100vw")
-    )
-  )
+  "banner" $original
+  "full" $original
   "card" (dict
     "tiers" (slice
-      (dict "min" 0 "ratio" (div 720.0 520.0) "widths" (slice 480 960) "sizes" "100vw")
-      (dict "min" 768 "ratio" (div 720.0 520.0) "widths" (slice 480 720 1080) "sizes" "50vw")
-      (dict "min" 1024 "ratio" (div 720.0 520.0) "widths" (slice 480 720 1080 1440) "sizes" "33vw")
+      (dict "min" 0 "ratio" (div 720.0 520.0) "widths" (slice 480 720 960 1080 1440) "sizes" "(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw")
     )
   )
   "column" (dict
     "tiers" (slice
-      (dict "min" 0 "ratio" (div 3.0 2.0) "widths" (slice 480 960) "sizes" "100vw")
-      (dict "min" 768 "ratio" (div 3.0 2.0) "widths" (slice 480 720 1080) "sizes" "50vw")
-      (dict "min" 1024 "ratio" (div 3.0 2.0) "widths" (slice 480 720 1080 1440) "sizes" "42vw")
+      (dict "min" 0 "ratio" (div 3.0 2.0) "widths" (slice 480 720 960 1080 1440) "sizes" "(min-width:1024px) 42vw, (min-width:768px) 50vw, 100vw")
     )
   )
   "square" (dict
@@ -118,7 +120,12 @@
   )
 }}
 
+{{ if isset . "crops" }}
+  {{ errorf "components/images/image.html: \"crops\" is removed; pass one \"ratio\" such as \"16/9\" instead (add \"anchor\" \"Top\" for screenshots)" }}
+{{ end }}
+
 {{/* Preset, or the card preset when nothing usable is passed */}}
+{{ $hasPreset := isset . "preset" }}
 {{ $preset := .preset | default "card" }}
 {{ $spec := index $presets $preset | default (index $presets "card") }}
 {{ $tiers := $spec.tiers }}
@@ -127,24 +134,34 @@
 {{ $sizesOverride := "" }}
 {{ with .sizes }}
   {{ if reflect.IsMap . }}
-    {{ errorf "components/images/image.html: \"sizes\" is a string now; pass custom dimensions as \"crops\"" }}
+    {{ errorf "components/images/image.html: \"sizes\" is a string; pass a custom ratio as \"ratio\"" }}
   {{ else }}
     {{ $sizesOverride = . }}
   {{ end }}
 {{ end }}
 
-{{/* Custom dimensions override the preset: three tiers, one ratio each */}}
-{{ with .crops }}
-  {{ $crops := . }}
-  {{ if or (not $crops.desktop) (not $crops.tablet) (not $crops.mobile) }}
-    {{ errorf "components/images/image.html: \"crops\" needs desktop, tablet and mobile" }}
+{{/* One custom ratio overrides the preset ratio as a single tier. Widths come
+     from the preset when one was named, else the default ladder. */}}
+{{ with .ratio }}
+  {{ $parts := split . "/" }}
+  {{ if ne (len $parts) 2 }}
+    {{ errorf "components/images/image.html: \"ratio\" must look like \"16/9\", got %q" . }}
+  {{ else }}
+    {{ $p0 := index $parts 0 }}
+    {{ $p1 := index $parts 1 }}
+    {{ $numeric := and (eq (len (findRE "^[0-9]+(\\.[0-9]+)?$" $p0)) 1) (eq (len (findRE "^[0-9]+(\\.[0-9]+)?$" $p1)) 1) }}
+    {{ if not $numeric }}
+      {{ errorf "components/images/image.html: \"ratio\" must look like \"16/9\", got %q" . }}
+    {{ else if or (le (float $p0) 0.0) (le (float $p1) 0.0) }}
+      {{ errorf "components/images/image.html: \"ratio\" parts must be positive, got %q" . }}
+    {{ else }}
+      {{ $widths := $defaultWidths }}
+      {{ if $hasPreset }}{{ $widths = (index $tiers 0).widths }}{{ end }}
+      {{ $tierSizes := (index $tiers 0).sizes }}
+      {{ if not $hasPreset }}{{ $tierSizes = "100vw" }}{{ end }}
+      {{ $tiers = slice (dict "min" 0 "ratio" (div (float $p0) (float $p1)) "widths" $widths "sizes" $tierSizes) }}
+    {{ end }}
   {{ end }}
-  {{ $customWidths := sort (slice $crops.desktop.width $crops.tablet.width $crops.mobile.width) }}
-  {{ $tiers = slice
-    (dict "min" 0 "ratio" (div (float $crops.mobile.width) (float $crops.mobile.height)) "widths" $customWidths "sizes" "100vw")
-    (dict "min" 768 "ratio" (div (float $crops.tablet.width) (float $crops.tablet.height)) "widths" $customWidths "sizes" "100vw")
-    (dict "min" 1024 "ratio" (div (float $crops.desktop.width) (float $crops.desktop.height)) "widths" $customWidths "sizes" "100vw")
-  }}
 {{ end }}
 
 {{/* Loading hints: preset-based defaults, overridable per call */}}
@@ -152,10 +169,19 @@
 {{ $fetchpriority := .fetchpriority | default (cond (eq .preset "hero") "high" "auto") }}
 {{ $alt := .alt | default "" }}
 {{ $imgClass := .imgClass | default "w-full h-auto object-cover" }}
+{{ if and (eq $preset "banner") (not .ratio) }}
+  {{ $positions := dict "Top" "object-top" "Bottom" "object-bottom" "Left" "object-left" "Right" "object-right"
+    "TopLeft" "object-top-left" "TopRight" "object-top-right" "BottomLeft" "object-bottom-left" "BottomRight" "object-bottom-right" }}
+  {{ $position := index $positions (.anchor | default "Center") | default "object-center" }}
+  {{ $imgClass = printf "image-banner %s %s" $position (.imgClass | default "") }}
+{{ end }}
 
-{{/* Optional crop anchor, e.g. "Top". Empty keeps the previous spec string. */}}
-{{ $anchor := "" }}
-{{ if .anchor }}{{ $anchor = printf " %s" .anchor }}{{ end }}
+{{/* Smart crop by default; an explicit anchor keeps edge-anchored subjects
+     (a screenshot's top, a portrait's head) where the author put them. */}}
+{{ $anchor := .anchor | default "Smart" }}
+{{ if not (in (slice "Center" "Top" "Bottom" "Left" "Right" "TopLeft" "TopRight" "BottomLeft" "BottomRight" "Smart") $anchor) }}
+  {{ errorf "components/images/image.html: unknown \"anchor\" %q (Hugo Fill anchors, default \"Smart\")" $anchor }}
+{{ end }}
 
 {{/* Process image. contrast = 0 turns the filter off; isset keeps an explicit
      0 instead of falling back to the default. */}}
@@ -178,22 +204,45 @@
   {{ $ratio := $tier.ratio }}
   {{ $widths := $tier.widths }}
   {{ $tierSizes := $sizesOverride | default $tier.sizes }}
+  {{ if and (eq $preset "banner") (not $ratio) (not $sizesOverride) }}
+    {{/* A centred cover crop can render wider than the viewport. */}}
+    {{ $aspect := div (float $image.Width) $image.Height }}
+    {{ $tierSizes = printf "(min-width:1025px) max(100vw, %.0fpx), (min-width:769px) max(100vw, %.0fpx), max(100vw, %.0fpx)" (mul $aspect 448) (mul $aspect 352) (mul $aspect 338) }}
+  {{ end }}
   {{ $webpSet := slice }}
   {{ $jpegSet := slice }}
   {{ $leadJpeg := false }}
-  {{ range $width := $widths }}
-    {{ $height := int (math.Round (div (float $width) $ratio)) }}
-    {{ $crop := partial "components/images/utils/fill-size.html" (dict "image" $image "width" $width "height" $height) }}
-    {{/* Quality keys on the capped width, so steps that collapse to the same
-         dimension in fill-size.html also share one quality and one file. */}}
-    {{ $quality := 80 }}
-    {{ if lt $crop.width 640 }}{{ $quality = 75 }}{{ else if ge $crop.width 1280 }}{{ $quality = 85 }}{{ end }}
-    {{ if $isThumbnail }}{{ $quality = 82 }}{{ end }}
-    {{ $webp := $image.Fill (printf "%dx%d%s q%d webp" $crop.width $crop.height $anchor $quality) }}
-    {{ $jpeg := $image.Fill (printf "%dx%d%s q%d jpeg" $crop.width $crop.height $anchor $quality) }}
-    {{ $webpSet = $webpSet | append (printf "%s %dw" $webp.RelPermalink $webp.Width) }}
-    {{ $jpegSet = $jpegSet | append (printf "%s %dw" $jpeg.RelPermalink $jpeg.Width) }}
-    {{ $leadJpeg = $jpeg }}
+  {{ $seenWidths := slice }}
+  {{ range $requested := $widths }}
+    {{ $width := $requested }}
+    {{ $resize := "" }}
+    {{ if $ratio }}
+      {{ $height := int (math.Round (div (float $width) $ratio)) }}
+      {{ $crop := partial "components/images/utils/fill-size.html" (dict "image" $image "width" $width "height" $height) }}
+      {{ $width = $crop.width }}
+      {{ $resize = printf "%dx%d %s" $width $crop.height $anchor }}
+    {{ else }}
+      {{ $width = math.Min $width $image.Width | int }}
+      {{ $resize = printf "%dx" $width }}
+    {{ end }}
+    {{ if not (in $seenWidths $width) }}
+      {{ $seenWidths = $seenWidths | append $width }}
+      {{ $quality := 80 }}
+      {{ if lt $width 640 }}{{ $quality = 75 }}{{ else if ge $width 1280 }}{{ $quality = 85 }}{{ end }}
+      {{ if $isThumbnail }}{{ $quality = 82 }}{{ end }}
+      {{ $webp := false }}
+      {{ $jpeg := false }}
+      {{ if $ratio }}
+        {{ $webp = $image.Fill (printf "%s q%d webp" $resize $quality) }}
+        {{ $jpeg = $image.Fill (printf "%s q%d jpeg" $resize $quality) }}
+      {{ else }}
+        {{ $webp = $image.Resize (printf "%s q%d webp" $resize $quality) }}
+        {{ $jpeg = $image.Resize (printf "%s q%d jpeg" $resize $quality) }}
+      {{ end }}
+      {{ $webpSet = $webpSet | append (printf "%s %dw" $webp.RelPermalink $webp.Width) }}
+      {{ $jpegSet = $jpegSet | append (printf "%s %dw" $jpeg.RelPermalink $jpeg.Width) }}
+      {{ $leadJpeg = $jpeg }}
+    {{ end }}
   {{ end }}
   {{ $built = $built | append (dict
     "min" $tier.min

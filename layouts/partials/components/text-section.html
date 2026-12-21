@@ -1,0 +1,9 @@
+{{ $variant := .variant | default "left" }}
+{{ if not (in (slice "left" "center" "columns") $variant) }}{{ errorf "text-section: unknown variant %q" $variant }}{{ end }}
+{{ if or (not .title) (not .description) }}{{ errorf "text-section: title and description are required" }}{{ end }}
+<section{{ with .id }} id="{{ . }}"{{ end }} class="container">
+  <div class="{{ if eq $variant "columns" }}grid gap-4 md:grid-cols-2 md:gap-8{{ else }}max-w-2xl {{ if eq $variant "center" }}mx-auto text-center{{ end }}{{ end }}">
+    <h2 class="ds-heading wrap-anywhere text-balance" data-size="lg">{{ .title }}</h2>
+    <p class="ds-paragraph text-pretty {{ if ne $variant "columns" }}mt-4{{ end }}">{{ .description }}</p>
+  </div>
+</section>

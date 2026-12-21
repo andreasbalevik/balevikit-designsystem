@@ -1,0 +1,11 @@
+{{ if not .items }}{{ errorf "link-list: items are required" }}{{ end }}
+<ul role="list" class="list-none {{ if .featured }}space-y-5{{ else }}space-y-2{{ end }} p-0 wrap-anywhere">
+  {{ range .items }}
+    {{ if or (not .label) (not .url) }}{{ errorf "link-list: each item needs label and url" }}{{ end }}
+    <li>
+      <a class="ds-link inline-block py-1" href="{{ partial "layout/link.html" .url }}">
+        {{ .label }}{{ if $.featured }}&nbsp;{{ partial "components/icon.html" (dict "name" "arrow-right" "class" "ml-1 inline-block size-5 align-middle") }}{{ end }}
+      </a>
+    </li>
+  {{ end }}
+</ul>

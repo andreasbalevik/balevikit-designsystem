@@ -1,0 +1,10 @@
+{{ partial "patterns/render.html" (dict
+  "pattern" "fakta" "page" .
+  "id" "kapasitet"
+  "title" "Dette kan vi maskinere"
+  "items" (slice
+      (dict "label" "Materialer" "value" "Stål, messing og aluminium")
+      (dict "label" "Dreiing" "value" "Diameter opptil 400 mm")
+      (dict "label" "Fresing" "value" "Emner opptil 800 × 500 mm")
+    )
+) }}

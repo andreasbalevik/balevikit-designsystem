@@ -1,0 +1,183 @@
+{{ define "main" }}
+{{ partial "components/photo-opening.html" (dict "page" . "src" "images/example1.jpg") }}
+<header class="container">
+  <div class="max-w-2xl">
+    <h1 class="max-[22rem]:text-[length:var(--ds-heading-lg-font-size)]">{{ .Title }}</h1>
+    <p class="mt-4 text-lg text-pretty">Se hvilke byggeklosser temaet har, og prøv dem med tastatur og skjema.</p>
+    <nav aria-label="På denne siden" class="mt-6 flex flex-wrap gap-4">
+      <a class="ds-link" href="#flater">Fargeflater</a>
+      <a class="ds-link" href="#hero">Hero</a>
+      <a class="ds-link" href="#seksjoner">Sideseksjoner</a>
+      <a class="ds-link" href="#handlinger">Handlinger</a>
+      <a class="ds-link" href="#melding">Informasjon</a>
+      <a class="ds-link" href="#tilstander">Feil og fokus</a>
+      <a class="ds-link" href="#kort">Kort</a>
+      <a class="ds-link" href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+{{ $tour := dict "label" "Se fototuren" "url" "/fototur/" }}
+{{ $photos := dict "label" "Se bildeutsnitt" "url" "/bilder/" }}
+<section id="flater" class="container pt-0!" aria-labelledby="flater-tittel">
+  <h2 id="flater-tittel">Lyse og mørke flater</h2>
+  <p class="ds-paragraph mt-4 max-w-2xl">Sammenlign samme lenke og knapp på to bakgrunner. Bruk Tab for å se hvordan tastaturfokuset følger fargene.</p>
+  <div class="mt-8 grid gap-6 md:grid-cols-2">
+    {{ range $dark := slice false true }}
+      <div {{ if $dark }}data-color-scheme="dark" data-color="primary"{{ end }}
+        class="flex flex-col items-start gap-5 rounded-lg p-6 lg:p-9 {{ if $dark }}bg-[var(--ds-color-primary-surface-tinted)] text-[color:var(--ds-color-primary-text-default)]{{ else }}bg-surface text-on-surface{{ end }}">
+        <h3>{{ if $dark }}Mørk flate{{ else }}Lys flate{{ end }}</h3>
+        <p class="ds-paragraph">{{ if $dark }}En mørk bakgrunn fremhever et viktig valg. En lys knapp skiller seg ut mot det grønne.{{ else }}En lys bakgrunn skiller en seksjon fra resten av siden. Den mørke knappen viser veien videre.{{ end }}</p>
+        <a href="/bilder/" class="ds-link mt-auto">Se bildeutsnitt</a>
+        {{ partial "components/action-link.html" (dict "label" "Se kortene" "url" "#kort") }}
+      </div>
+    {{ end }}
+  </div>
+</section>
+
+<section id="hero" class="container pt-0!" aria-labelledby="hero-tittel">
+  <h2 id="hero-tittel">Hero i flere varianter</h2>
+  <p class="ds-paragraph mt-4 mb-8 max-w-2xl">Se hvordan bakgrunnen og plasseringen av teksten endrer åpningen på en side. Alle eksemplene bruker samme komponent.</p>
+  {{ $base := dict "page" . "sectionHeading" true "loading" "lazy" "fetchpriority" "auto" }}
+  {{ $photo := merge $base (dict "src" "images/example1.jpg" "alt" "Elva slynger seg mellom skogkledde åser") }}
+  <div class="space-y-8">
+    {{ partial "components/hero.html" (merge $photo (dict
+      "variant" "split" "title" "Bilde ved siden av teksten"
+      "description" "På forsiden står bildet ved siden av teksten på en lys sandfarget flate. På mobil kommer teksten først."
+      "primary" (dict "label" "Se forsiden" "url" "/") "secondary" $photos
+    )) }}
+    {{ partial "components/hero.html" (merge $base (dict
+      "variant" "text" "dark" true "title" "Ensfarget bakgrunn"
+      "description" "Når budskapet står godt alene, kan en farge fra profilen fylle hele bredden."
+      "primary" $tour "secondary" $photos
+    )) }}
+    {{ partial "components/hero.html" (merge $photo (dict
+      "variant" "overlay" "title" "Tekst midt på bildet"
+      "description" "Et jevnt mørkt lag demper lyse partier i bildet. Teksten får like mye plass over og under."
+    )) }}
+    {{ partial "components/hero.html" (merge $photo (dict
+      "variant" "overlay" "tall" true "title" "Mer plass til motivet"
+      "description" "Her ligger teksten nederst, slik at du ser åsene og den lyse himmelen over elva."
+      "primary" $tour
+    )) }}
+    {{ partial "components/hero.html" (merge $photo (dict
+      "variant" "background" "title" "Tekst på eget felt"
+      "description" "Et lyst felt gjør teksten lett å lese også når bildet har mange detaljer."
+      "primary" $photos
+    )) }}
+  </div>
+</section>
+
+<section id="seksjoner" class="container pt-0! max-sm:[&_.ds-details>div]:-mx-5 max-sm:[&_h2]:text-[length:var(--ds-heading-md-font-size)]" aria-labelledby="seksjoner-tittel">
+  <h2 id="seksjoner-tittel">Sideseksjoner</h2>
+  <p class="ds-paragraph mt-3 mb-6">Åpne en seksjon for å se variantene, eller se dem sammen med en <a class="ds-link" href="#hero">hero</a> på <a class="ds-link" href="/">forsiden</a>.</p>
+  <details class="ds-details">
+    <summary>Tekst og bilde til venstre eller høyre</summary>
+    <div>
+      {{ partial "components/text-image.html" (dict
+        "page" . "title" "Bilde til venstre" "imageSide" "left"
+        "src" "images/example1.jpg" "alt" "Elva i dalen"
+        "description" "Vis hele landskapet og gi leseren en vei videre til turbeskrivelsen." "primary" $tour
+      ) }}
+      {{ partial "components/text-image.html" (dict
+        "page" . "title" "Bilde til høyre" "tinted" true
+        "src" "images/photo-walk/water-detail.jpg" "alt" "Vann i bevegelse"
+        "description" "Et nærbilde kan vise en detalj som er vanskelig å få øye på i landskapet. Her står teksten uten knapp."
+      ) }}
+    </div>
+  </details>
+  <details class="ds-details">
+    <summary>Tekstseksjon med tre oppsett</summary>
+    <div>
+      {{ partial "components/text-section.html" (dict "title" "Venstrestilt tekst" "description" "Bruk en smal tekstspalte når du vil forklare én ting om gangen.") }}
+      {{ partial "components/text-section.html" (dict "variant" "center" "title" "Sentrert tekst" "description" "Et kort budskap kan stå alene midt på siden.") }}
+      {{ partial "components/text-section.html" (dict "variant" "columns" "title" "To kolonner" "description" "Overskriften står ved siden av teksten når det er plass. På mobil kommer den først.") }}
+    </div>
+  </details>
+  <details class="ds-details">
+    <summary>Kortseksjon med bilde, ikon eller bare tekst</summary>
+    <div>
+      {{ partial "components/card-section.html" (dict "page" . "title" "Utforsk eksemplene" "items" (slice
+        (dict "title" "Fototur" "src" "images/example1.jpg" "alt" "" "url" "/fototur/" "description" "Se hvordan et bilde åpner en aktivitetsside.")
+        (dict "title" "Verksted" "icon" "cog-6-tooth" "url" "/sykkelverksted/" "description" "Velg en tjeneste og finn kontaktinformasjon.")
+        (dict "title" "Bildeutsnitt" "url" "/bilder/" "description" "Sammenlign formater og utsnitt.")
+      )) }}
+    </div>
+  </details>
+  <details class="ds-details">
+    <summary>Handlingsseksjon med én eller to knapper</summary>
+    <div class="space-y-6">
+      {{ partial "components/cta.html" (dict "title" "Klar for tur?" "primary" $tour) }}
+      {{ partial "components/cta.html" (dict "title" "Vil du lære mer om foto?" "description" "Prøv en øvelse ute eller sammenlign bilder her på siden." "primary" $tour "secondary" $photos) }}
+    </div>
+  </details>
+</section>
+
+<section id="handlinger" class="bg-surface text-on-surface" aria-labelledby="handlinger-tittel">
+  <div class="container grid items-start gap-6 md:grid-cols-2">
+    <div>
+      <h2 id="handlinger-tittel">Handlinger</h2>
+      <p class="mt-3">Bruk en tydelig hovedhandling. Gi en mulig neste handling et roligere uttrykk.</p>
+    </div>
+    <div class="flex flex-wrap gap-4">
+      {{ partial "components/action-link.html" (dict "label" "Prøv kontaktskjemaet" "url" "#kontakt") }}
+      {{ partial "components/action-link.html" (dict "label" "Se feil og fokus" "url" "#tilstander" "variant" "secondary") }}
+    </div>
+  </div>
+</section>
+
+<section id="melding" class="container" aria-labelledby="melding-tittel">
+  <div class="max-w-2xl">
+    <h2 id="melding-tittel">Informasjon</h2>
+    {{ partial "components/notice.html" (dict "text" "Kontaktskjemaet i temaverkstedet bruker en eksempeladresse.") }}
+  </div>
+</section>
+
+<section id="tilstander" class="bg-surface text-on-surface" aria-labelledby="tilstander-tittel">
+  <div class="container">
+    <h2 id="tilstander-tittel">Feil og tastaturfokus</h2>
+    <div class="mt-6 grid gap-8 md:grid-cols-2">
+      <div class="ds-field">
+        <label class="ds-label" for="demo-email">E-post med feil</label>
+        <input id="demo-email" class="ds-input w-full" type="email" value="ola@" aria-invalid="true" aria-describedby="demo-email-error">
+        <p id="demo-email-error" class="ds-validation-message" data-color="danger">Skriv en gyldig e-postadresse.</p>
+      </div>
+      <div>
+        <h3 class="mb-3 text-xl">Prøv synlig fokus</h3>
+        <p class="mb-4">Følg lenken og bruk Tab videre. Hoppelenken vises når du trykker Tab øverst på siden.</p>
+        <a class="ds-link" href="#demo-email">Sett fokus på e-postfeltet</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kort" class="container" aria-labelledby="kort-tittel">
+  <h2 id="kort-tittel" class="ds-heading" data-size="xl">Kort</h2>
+  <p class="ds-paragraph mt-4 max-w-2xl" data-size="lg">Kort-partialen rendrer Digdirs <code>ds-card</code>. Prøv det komplette kortet med bilde, snarveikortet med ikon i sirkel og kortet med dato.</p>
+  <div class="mt-8 grid gap-6 md:grid-cols-3">
+    {{ partial "components/card.html" (dict
+      "title" "Et sted ved elven"
+      "description" "Komplett kort med bilde, beskrivelse og lenke på tittelen."
+      "src" "images/example1.jpg" "alt" "Demo av bildebeskjæring"
+      "url" "#kontakt" "headingLevel" 3
+    ) }}
+    {{ partial "components/card.html" (dict
+      "title" "Finn et arrangement"
+      "icon" "calendar-days" "shortcut" true
+      "url" "#kontakt" "headingLevel" 3
+    ) }}
+    {{ partial "components/card.html" (dict
+      "title" "Siste nytt fra temaverkstedet"
+      "description" "Kort med dato og lenketekst."
+      "icon" "document-text"
+      "date" now
+      "url" "#kontakt" "linkLabel" "Les mer" "headingLevel" 3
+    ) }}
+  </div>
+</section>
+
+<section id="kontakt" class="container" aria-label="Eksempel på kontaktskjema">
+  <p class="mx-auto max-w-2xl">Prøv med tomme felt eller en ugyldig e-post. Bruk testdata. Utkastet åpnes bare hvis du følger e-postlenken.</p>
+  {{ partial "components/contact-email.html" (dict "id" "demo-contact" "email" "kontakt@example.invalid" "subject" "Eksempel fra Balevikit temaverksted") }}
+</section>
+{{ end }}

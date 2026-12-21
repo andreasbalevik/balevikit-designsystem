@@ -1,0 +1,10 @@
+{{ if not .items }}{{ errorf "facts: items are required" }}{{ end }}
+<dl class="grid gap-6 wrap-anywhere {{ partial "components/item-grid.html" .items }}">
+  {{ range .items }}
+    {{ if or (not .label) (not .value) }}{{ errorf "facts: each item needs label and value" }}{{ end }}
+    <div>
+      <dt class="ds-label">{{ .label }}</dt>
+      <dd class="mt-1">{{ .value }}</dd>
+    </div>
+  {{ end }}
+</dl>

@@ -1,0 +1,23 @@
+---
+title: "Bilder"
+description: "Se hvordan det samme elvebildet ser ut som banner, i full størrelse, som kvadrat og som miniatyr."
+demo:
+  presets_title: "Fire bildeformater"
+  presets_lead: "Velg format etter hvor bildet skal stå og hvor mye av motivet du vil vise."
+  custom_title: "Egendefinert forhold"
+  custom_lead: "Når ingen forhåndsinnstilling passer, send ett forhold som `ratio`, for eksempel `\"21/9\"` eller `\"2/3\"`. Samme forhold gjelder på alle skjermer, og smart-beskjæring plasserer motivet i utsnittet. Den siste høye beskjæringen under setter i stedet `anchor` til `\"Top\"` og viser forskjellen: toppen av fotoet beholdes, mens smart-varianten over finner motivet."
+  custom_wide_caption: "Egendefinert bred: forhold 21:9 med smart-beskjæring."
+  custom_tall_caption: "Egendefinert høy: forhold 2:3 med smart-beskjæring (standard)."
+  custom_top_caption: "Samme forhold 2:3 med anchor «Top» – toppen av fotoet beholdes i beskjæringen."
+  widths_title: "Samme bilde, forskjellige bredder"
+  widths_lead: "Full beholder hele motivet. Her ser du hvordan bildet tilpasser seg fire forskjellige bredder."
+  width_full_caption: "Full containerbredde."
+  width_half_caption: "Halv bredde på skrivebord, full bredde på mobil i samme grid som kortene."
+  width_third_caption: "En sjettedel av containeren."
+  width_narrow_caption: "Smal kolonne – nyttig i artikler og sider med lite innhold per blokk."
+  carousel_lead: "Bla mellom tre utsnitt av elva. Åpne et bilde for å se hele motivet."
+  alt_title: "Alternativtekst og last"
+  alt_lead: "Beskriv det som er viktig i bildet. La alternativteksten være tom når bildet bare er til pynt."
+  alt_eager_caption: "Eager last med beskrivende alt-tekst."
+  alt_decorative_caption: "Tom alt-tekst: kun for dekorative bilder som ingen informasjon går tapt ved."
+---

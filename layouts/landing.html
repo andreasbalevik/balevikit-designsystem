@@ -1,0 +1,21 @@
+{{ define "main" }}
+  {{ $opening := .Params.opening | default dict }}
+  {{ $variant := $opening.variant | default "text" }}
+  {{ if not (in (slice "text" "split" "background" "overlay") $variant) }}
+    {{ errorf "%s: invalid opening variant %q" .RelPermalink $variant }}
+  {{ end }}
+  {{ partial "components/hero.html" (merge
+    (dict "description" .Description) $opening
+    (dict "page" . "title" .Title "variant" $variant "sectionHeading" false)) }}
+  {{ if .Content }}
+    <div class="container">{{ partial "components/prose-content.html" . }}</div>
+  {{ end }}
+  {{ $ids := slice }}
+  {{ range .Params.sections }}
+    {{ with .id }}
+      {{ if in $ids . }}{{ errorf "%s: duplicate section id %q" $.RelPermalink . }}{{ end }}
+      {{ $ids = $ids | append . }}
+    {{ end }}
+    {{ partial "patterns/render.html" (merge . (dict "page" $)) }}
+  {{ end }}
+{{ end }}

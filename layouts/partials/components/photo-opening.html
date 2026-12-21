@@ -1,0 +1,24 @@
+{{/* A full-width opening photograph with room for one optional action.
+     The page title and introduction belong in the content after this partial. */}}
+{{ if not .src }}
+  {{ errorf "components/photo-opening.html requires src" }}
+{{ end }}
+{{ with .action }}
+  {{ if or (not .url) (not .label) }}
+    {{ errorf "components/photo-opening.html: action requires url and label" }}
+  {{ end }}
+{{ end }}
+<div class="relative">
+  {{ partial "components/images/image.html" (dict
+    "page" .page "src" .src "alt" (.alt | default "") "preset" "banner"
+    "anchor" .anchor
+    "loading" "eager" "fetchpriority" "high"
+  ) }}
+  {{ with .action }}
+    <div class="px-5 pt-4 md:absolute md:inset-x-0 md:bottom-4 md:mx-auto md:flex md:max-w-[1280px] md:justify-end md:px-8">
+      <div class="ds-card inline-block" data-color="neutral">
+        {{ partial "components/action-link.html" . }}
+      </div>
+    </div>
+  {{ end }}
+</div>

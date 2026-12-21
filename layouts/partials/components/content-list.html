@@ -1,0 +1,16 @@
+{{ if not .items }}{{ errorf "content-list: items are required" }}{{ end }}
+<ul role="list" class="list-none divide-y divide-current/20 p-0 wrap-anywhere">
+  {{ range .items }}
+    {{ if or (not .title) (not .url) }}{{ errorf "content-list: each item needs title and url" }}{{ end }}
+    <li class="grid gap-2 py-5 md:grid-cols-3 md:gap-8">
+      {{ with .date }}
+        {{ $date := time.AsTime . }}
+        <time class="ds-paragraph" datetime="{{ $date.Format "2006-01-02" }}">{{ $date | time.Format "2. January 2006" }}</time>
+      {{ end }}
+      <div class="max-w-2xl md:col-span-2">
+        <a class="ds-link" href="{{ partial "layout/link.html" .url }}">{{ .title }}</a>
+        {{ with .description }}<p class="ds-paragraph mt-2">{{ . }}</p>{{ end }}
+      </div>
+    </li>
+  {{ end }}
+</ul>

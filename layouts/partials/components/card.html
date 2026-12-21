@@ -1,4 +1,27 @@
-{{/* A card has one optional destination and no independent controls. */}}
+{{/*
+  Content card rendered with Digdir's ds-card. One optional destination and
+  no independent controls.
+
+  Standard use (title required):
+    partial "components/card.html" (dict
+      "title" .title "description" .description
+      "src" .src "alt" .alt          (image, preset "card")
+      "icon" "calendar-days"         (instead of src)
+      "url" .url                     (stretched link on the title)
+      "date" .date                   (time element, "2 January 2006")
+    )
+
+  Shortcut variant: "shortcut" true renders the icon in a tinted circle
+  beside the title — the compact entry-point card used in link grids
+  ("Hva kan vi hjelpe deg med?" style). Pairs with src omitted.
+
+  Custom content mode: pass "content" true and the calling partial's inner
+  template (templates.Inner) becomes the card body; a linked custom card
+  then requires "linkLabel" for the footer link text.
+
+  "page"/"sizes" are forwarded to the image partial. "headingLevel" (2–6,
+  default 2) selects the heading element; visual size stays ds-heading sm.
+*/}}
 {{ if not .title }}
   {{ errorf "components/card.html: title is required" }}
 {{ end }}
@@ -6,12 +29,13 @@
   {{ errorf "components/card.html: linkLabel is required for a linked card with custom content" }}
 {{ end }}
 
-<article class="not-prose relative w-full rounded-lg border border-gray-200 bg-white text-gray-900 shadow-sm wrap-anywhere {{ if .url }}hover:border-gray-700{{ end }}">
+{{ if and (or .navigation .metadata) (not .url) }}{{ errorf "card: navigation and metadata cards require a url" }}{{ end }}
+<article class="ds-card not-prose relative w-full wrap-anywhere" {{ if .navigation }}data-navigation{{ else }}data-color="neutral"{{ end }}{{ if .metadata }} data-metadata{{ end }}>
   {{ if .content }}
     {{ if .url }}
-      <a href="{{ partial "layout/link.html" .url }}" class="block h-full text-gray-900 no-underline focus-visible:outline-2 focus-visible:outline-offset-4">
+      <a href="{{ partial "layout/link.html" .url }}" class="block h-full no-underline focus-visible:outline-2 focus-visible:outline-offset-4">
         {{ templates.Inner . }}
-        <div class="px-6 pb-6 text-sm font-semibold"><span class="underline underline-offset-4">{{ .linkLabel }}</span> {{ partial "components/icon.html" (dict "name" "arrow-right" "class" "inline-block size-5 align-middle") }}</div>
+        <p class="ds-paragraph" data-size="sm"><span class="underline underline-offset-4">{{ .linkLabel }}</span> {{ partial "components/icon.html" (dict "name" "arrow-right" "class" "inline-block size-5 align-middle") }}</p>
       </a>
     {{ else }}
       {{ templates.Inner . }}
@@ -29,24 +53,40 @@
   {{/* "sizes" is optional: pass it when the card is wider or narrower than the
        one-third column the card preset assumes (e.g. "100vw", "50vw"). */}}
   {{ with .src }}
-    <div class="overflow-hidden rounded-t-lg">
-      {{ partial "components/images/image.html" (dict "page" $.page "src" . "alt" $.alt "preset" "card" "sizes" $.sizes "imgClass" "w-full h-auto object-cover") }}
+    <div class="ds-card__block">
+      {{ partial "components/images/image.html" (dict "page" $.page "src" . "alt" $.alt "preset" (cond (eq $.uncropped true) "full" "card") "sizes" $.sizes "imgClass" "w-full h-auto object-cover") }}
     </div>
   {{ end }}
-  <div class="p-6">
-    <div class="flex items-center gap-3 mb-3">
+  <div class="ds-card__block {{ if and (not .src) (or .navigation .metadata) }}h-full{{ end }}">
+    <div class="flex items-center gap-3">
       {{ with .icon }}
-        {{ partial "components/icon.html" (dict "name" . "class" "size-8 shrink-0 text-primary") }}
+        {{ if $.shortcut }}
+          <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-surface text-on-surface" aria-hidden="true">{{ partial "components/icon.html" (dict "name" . "class" "size-6") }}</span>
+        {{ else }}
+          {{ partial "components/icon.html" (dict "name" . "class" "size-8 shrink-0 text-primary") }}
+        {{ end }}
       {{ end }}
-      {{ printf "<h%d class=\"min-w-0 text-xl text-gray-900 text-balance mt-0 mb-0\">" $level | safeHTML }}
-        {{ with .url }}<a href="{{ partial "layout/link.html" . }}" class="underline underline-offset-4 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4">{{ $.title }}</a>{{ else }}{{ .title }}{{ end }}
+      {{ printf "<h%d class=\"ds-heading min-w-0 text-balance\" data-size=\"sm\">" $level | safeHTML }}
+        {{ with .url }}<a href="{{ partial "layout/link.html" . }}" class="{{ if or $.navigation $.metadata }}hover:underline{{ else }}underline{{ end }} underline-offset-4 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4">{{ $.title }}</a>{{ else }}{{ .title }}{{ end }}
       {{ printf "</h%d>" $level | safeHTML }}
+      {{ if .metadata }}{{ partial "components/icon.html" (dict "name" "arrow-right" "class" "size-5 shrink-0") }}{{ end }}
     </div>
-    {{ with .description }}<p class="text-base text-pretty mt-0 mb-0">{{ . }}</p>{{ end }}
-    {{ with .date }}
-      {{ if not .IsZero }}<p class="text-sm text-gray-700 mt-3 mb-0"><time datetime="{{ .Format "2006-01-02" }}">{{ . | time.Format "2. January 2006" }}</time></p>{{ end }}
+    {{ with .description }}<p class="ds-paragraph" data-size="md">{{ . }}</p>{{ end }}
+    {{ with .metadata }}
+      <dl class="space-y-1 pt-3">
+        {{ range . }}
+          {{ if or (not .label) (not .value) }}{{ errorf "card: metadata needs label and value" }}{{ end }}
+          <div><dt class="inline ds-label">{{ .label }}</dt> <dd class="inline">{{ .value }}</dd></div>
+        {{ end }}
+      </dl>
     {{ end }}
-    {{ if .url }}{{ with .linkLabel }}<p class="text-sm font-semibold mt-4 mb-0" aria-hidden="true">{{ . }} {{ partial "components/icon.html" (dict "name" "arrow-right" "class" "inline-block size-5 align-middle") }}</p>{{ end }}{{ end }}
+    {{ with .date }}
+      {{ if not .IsZero }}<p class="ds-paragraph" data-size="sm"><time datetime="{{ .Format "2006-01-02" }}">{{ . | time.Format "2. January 2006" }}</time></p>{{ end }}
+    {{ end }}
+    {{ if .url }}{{ with .linkLabel }}<p class="ds-paragraph" data-size="sm" aria-hidden="true">{{ . }} {{ partial "components/icon.html" (dict "name" "arrow-right" "class" "inline-block size-5 align-middle") }}</p>{{ end }}{{ end }}
+    {{ if .navigation }}
+      {{ partial "components/icon.html" (dict "name" "chevron-right" "class" "pointer-events-none absolute mt-0! right-5 top-1/2 -translate-y-1/2 size-7 rounded-full border-2 p-0.5") }}
+    {{ end }}
   </div>
   {{ end }}
 </article>

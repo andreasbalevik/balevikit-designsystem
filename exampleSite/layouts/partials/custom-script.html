@@ -1,0 +1,22 @@
+{{ $alt := resources.Get "css/profiles/verksted.css" | minify | fingerprint }}
+<link id="verksted-profile" rel="stylesheet" media="not all" href="{{ $alt.RelPermalink }}" integrity="{{ $alt.Data.Integrity }}">
+<div id="profile-picker" hidden class="bg-surface text-on-surface">
+  <div class="container flex items-center justify-end gap-3 py-2!" data-size="sm">
+    <label class="ds-label" for="profile">Vis tema</label>
+    <select id="profile" class="ds-input w-auto!">
+      <option value="kunde">Fjord</option>
+      <option value="verksted">Verksted</option>
+    </select>
+  </div>
+</div>
+<script>
+  const picker = document.getElementById('profile-picker');
+  const profile = document.getElementById('profile');
+  const applyProfile = () => {
+    document.getElementById('verksted-profile').media = profile.value === 'verksted' ? 'all' : 'not all';
+  };
+  document.querySelector('[data-site-header]').before(picker);
+  picker.hidden = false;
+  profile.addEventListener('change', applyProfile);
+  applyProfile();
+</script>

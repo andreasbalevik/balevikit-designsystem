@@ -1,0 +1,81 @@
+groups:
+  - title: Introdusere
+    examples:
+      - id: budskap
+        name: Budskap først
+        tip: Si hva du leverer og hvem det er for. Bruk bilde når motivet forklarer tilbudet bedre enn en setning.
+        parts: Hero og handlingslenke
+      - id: malgrupper
+        name: Målgruppevalg
+        tip: La leseren velge hvem de representerer når gruppene har ulike tilbud. Velg oppgaver hvis samme person kan høre til flere grupper.
+        parts: Hero med navigasjonskort
+      - id: bilde
+        name: Visuell introduksjon
+        tip: Vis det leseren skal legge merke til. La teksten komme først på mobil.
+        parts: Tekst, bilde og handlingslenke
+  - title: Finne fram
+    examples:
+      - id: oppgaver
+        name: Oppgavevalg
+        tip: Bruk korte beskrivelser når leseren kjenner problemet, men er usikker på hva tjenesten heter.
+        parts: Snarveier og kort
+      - id: snarveier
+        name: Navigasjonskort
+        tip: Gi to eller tre vanlige oppgaver god plass. Hold forklaringen kort og la hele kortet lede til ett sted.
+        parts: Kort med pil
+      - id: mest-brukt
+        name: Fremhevet lenkeliste
+        tip: Bruk en enkel liste når navnene alene er nok til å skille tjenestene. Sett det mest brukte valget først.
+        parts: Lenkeliste med piler
+      - id: lenker
+        name: Grupperte lenker
+        tip: Samle kjente valg under korte overskrifter. Velg oppgavekort hvis hvert valg trenger en forklaring.
+        parts: Overskrifter og lenkelister
+  - title: Forklare
+    examples:
+      - id: steg
+        name: Steg for steg
+        tip: Nummerer handlingene når rekkefølgen betyr noe. Si hvem som gjør hva i hvert trinn.
+        parts: Overskrift og nummerert liste
+      - id: svar
+        name: Spørsmål og svar
+        tip: La leseren åpne detaljer etter behov. Krav som gjelder alle, bør stå synlig før spørsmålene.
+        parts: Overskrift og utvidbare svar
+  - title: Hjelpe med valget
+    examples:
+      - id: fakta
+        name: Nøkkelfakta
+        tip: Vis grensene som avgjør om tilbudet passer. På en tur kan de samme feltene vise tid, utstyr og nivå.
+        parts: Overskrift og faktaliste
+      - id: valg
+        name: Sammenligne tilbud
+        tip: Gi alternativene like mye plass. Oppgi de samme egenskapene i samme rekkefølge i begge kortene.
+        parts: Kort med lenker
+  - title: Bygge tillit
+    examples:
+      - id: historie
+        name: Kundehistorie
+        tip: Beskriv problemet, hva dere gjorde og hva som endret seg for kunden. Bruk et konkret resultat.
+        parts: Overskrift og tre avsnitt
+      - id: sentrert
+        name: Sentrert budskap
+        tip: Gi leseren en pause mellom to innholdsrike seksjoner. Bruk én setning og la lenken vise et konkret eksempel.
+        parts: Kategoritekst, overskrift og sekundær handling
+      - id: kontroll
+        name: Dokumentere kvalitet
+        tip: Forklar hva dere kontrollerer og hva kunden får. Fremhev det kunden selv må huske.
+        parts: Brødtekst og informasjonsmelding
+  - title: Følge opp
+    examples:
+      - id: aktuelt
+        name: Aktuelt
+        tip: Sett siste nytt øverst. For frister passer det bedre å vise nærmeste dato først og ta bort utløpte frister.
+        parts: Dato, lenke og valgfritt sammendrag
+      - id: utvalg
+        name: Innholdskort med metadata
+        tip: Vis et utvalg med samme fakta på hvert kort. For kurs kan du vise dato og frist. La en egen lenke føre til hele oversikten.
+        parts: Kort, nøkkelfakta og oversiktslenke
+      - id: handling
+        name: Neste steg
+        tip: Fortell hva leseren trenger å ha klart. Bruk én tydelig handling når valget allerede er tatt.
+        parts: Oppfordring og handlingslenke

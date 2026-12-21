@@ -1,5 +1,6 @@
-{{/* Avoid preloading Inter when both configured font families are serif. */}}
-{{ $design := site.Params.design | default dict }}
-{{ if or (ne ($design.font_body | default "sans") "serif") (ne ($design.font_heading | default "sans") "serif") }}
+{{/* Preload the theme's bundled Inter. Sites whose profile font is a
+     customer font self-hosted elsewhere set params.font_preload = false
+     and preload their own font file instead. */}}
+{{ if ne (site.Params.font_preload | default true) false }}
 <link rel="preload" href="{{ "fonts/inter-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ end }}

@@ -1,0 +1,42 @@
+{{ define "main" }}
+<header class="container">
+  <div class="max-w-3xl">
+    <h1>{{ .Title }}</h1>
+    <p class="ds-paragraph mt-4 max-w-2xl text-lg">{{ .Description }}</p>
+    <div class="mt-6">
+      {{ partial "components/action-link.html" (dict "label" "Beskriv hva du trenger" "url" "#verkstedkontakt") }}
+    </div>
+  </div>
+</header>
+
+{{ partial "components/task-links.html" (dict
+  "id" "tjenester" "heading" "Hva trenger sykkelen?"
+  "items" (slice
+    (dict "title" "En gjennomgang" "url" "#gjennomgang" "icon" "check-badge" "description" "For en sykkel som har stått en stund.")
+    (dict "title" "En reparasjon" "url" "#reparasjon" "icon" "cog-6-tooth" "description" "For flatt dekk, ulyd eller gir som hopper.")
+    (dict "title" "Hjelp med elsykkelen" "url" "#elsykkel" "icon" "question-mark-circle" "description" "Når du er usikker på hva som feiler.")
+  )
+) }}
+
+<section class="container" aria-labelledby="arbeidet">
+  <h2 id="arbeidet">Dette kan vi undersøke</h2>
+  <div class="mt-8 grid gap-8 lg:grid-cols-3">
+    <div id="gjennomgang"><h3 class="text-xl">Gjennomgang</h3><p class="ds-paragraph mt-3">Vi ser på bremser, gir, dekk og kjede. Si fra hvis sykkelen føles annerledes når du tråkker eller bremser.</p></div>
+    <div id="reparasjon"><h3 class="text-xl">Reparasjon</h3><p class="ds-paragraph mt-3">Fortell når problemet oppstår. En ulyd i motbakke kan være lettere å finne når vi vet hvilket gir du bruker.</p></div>
+    <div id="elsykkel"><h3 class="text-xl">Elsykkel</h3><p class="ds-paragraph mt-3">Ta med merke, modell og eventuell feilkode når du tar kontakt. Da kan vi avklare hva verkstedet kan undersøke.</p></div>
+  </div>
+</section>
+
+<section class="bg-surface text-on-surface" aria-labelledby="for-levering">
+  <div class="container grid gap-8 md:grid-cols-2">
+    <div>
+      <h2 id="for-levering">Før du leverer sykkelen</h2>
+      <p class="ds-paragraph mt-4">Fortell hva du merker, og avtal innlevering før du tar turen innom.</p>
+    </div>
+    {{ partial "components/notice.html" (dict "text" "Trenger du sykkelen tilbake en bestemt dag? Oppgi datoen når du tar kontakt.") }}
+  </div>
+</section>
+<div id="verkstedkontakt" class="container">
+  {{ partial "components/contact-email.html" (dict "email" "verksted@example.invalid" "subject" "Sykkelverksted") }}
+</div>
+{{ end }}
