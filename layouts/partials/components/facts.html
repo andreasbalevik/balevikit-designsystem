@@ -1,10 +1,42 @@
 {{ if not .items }}{{ errorf "facts: items are required" }}{{ end }}
-<dl class="grid gap-6 wrap-anywhere {{ partial "components/item-grid.html" .items }}">
-  {{ range .items }}
-    {{ if or (not .label) (not .value) }}{{ errorf "facts: each item needs label and value" }}{{ end }}
-    <div>
-      <dt class="ds-label">{{ .label }}</dt>
-      <dd class="mt-1">{{ .value }}</dd>
-    </div>
-  {{ end }}
-</dl>
+{{ if .cards }}
+  <div class="grid gap-4 {{ partial "components/item-grid.html" .items }}">
+    {{ range .items }}
+      {{ if or (not .label) (not .value) }}{{ errorf "facts: each item needs label and value" }}{{ end }}
+      <article class="bv-fact-card">
+        {{ with .icon }}
+          <span class="bv-fact-card__icon" aria-hidden="true">{{ partial "components/icon.html" (dict "name" . "class" "size-6") }}</span>
+        {{ end }}
+        <div class="min-w-0">
+          <h3 class="ds-heading text-balance" data-size="xs">{{ .label }}</h3>
+          <p class="ds-paragraph mt-1" data-size="sm">
+            {{ if .url }}
+              <a class="facts-link" href="{{ partial "layout/link.html" .url }}">{{ .value }}</a>
+            {{ else }}
+              {{ .value }}
+            {{ end }}
+          </p>
+        </div>
+      </article>
+    {{ end }}
+  </div>
+{{ else }}
+  <dl class="grid gap-6 wrap-anywhere {{ partial "components/item-grid.html" .items }}">
+    {{ range .items }}
+      {{ if or (not .label) (not .value) }}{{ errorf "facts: each item needs label and value" }}{{ end }}
+      <div>
+        <dt class="ds-label flex items-center gap-2">
+          {{ with .icon }}<span class="bv-fact-icon">{{ partial "components/icon.html" (dict "name" . "class" "size-5 shrink-0") }}</span>{{ end }}
+          <span>{{ .label }}</span>
+        </dt>
+        <dd class="mt-1">
+          {{ if .url }}
+            <a class="facts-link" href="{{ partial "layout/link.html" .url }}">{{ .value }}</a>
+          {{ else }}
+            {{ .value }}
+          {{ end }}
+        </dd>
+      </div>
+    {{ end }}
+  </dl>
+{{ end }}

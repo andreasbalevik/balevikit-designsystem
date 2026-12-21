@@ -1,19 +1,22 @@
 {{ if or (not .title) (not .items) }}{{ errorf "card-section: title and items are required" }}{{ end }}
-<section{{ with .id }} id="{{ . }}"{{ end }} class="container">
-  <div class="flex flex-wrap items-baseline justify-between gap-3">
-    <h2 class="ds-heading wrap-anywhere text-balance" data-size="lg">{{ .title }}</h2>
-    {{ with .all }}
-      {{ if or (not .label) (not .url) }}{{ errorf "card-section: all requires label and url" }}{{ end }}
-      <a class="ds-link" href="{{ partial "layout/link.html" .url }}">{{ .label }}</a>
-    {{ end }}
-  </div>
-  {{ with .description }}<p class="ds-paragraph mt-3 max-w-2xl">{{ . }}</p>{{ end }}
-  <div class="mt-8 grid grid-cols-1 gap-6 {{ partial "components/item-grid.html" .items }}">
-    {{ $sizes := "100vw" }}
-    {{ if gt (len .items) 1 }}{{ $sizes = "(min-width:1280px) 596px, (min-width:640px) 50vw, 100vw" }}{{ end }}
-    {{ if eq (len .items) 3 }}{{ $sizes = "(min-width:1280px) 390px, (min-width:768px) 33vw, 100vw" }}{{ end }}
-    {{ range .items }}
-      {{ partial "components/card.html" (merge (dict "page" $.page "sizes" $sizes) . (dict "headingLevel" 3)) }}
-    {{ end }}
+<section {{ partial "layout/section-attrs.html" . | safeHTMLAttr }}>
+  <div class="container">
+    {{ with .eyebrow }}<p class="bv-eyebrow">{{ . }}</p>{{ end }}
+    <div class="flex flex-wrap items-baseline justify-between gap-3">
+      <h2 class="ds-heading wrap-anywhere text-balance" data-size="lg">{{ .title }}</h2>
+      {{ with .all }}
+        {{ if or (not .label) (not .url) }}{{ errorf "card-section: all requires label and url" }}{{ end }}
+        <a class="ds-link" href="{{ partial "layout/link.html" .url }}">{{ .label }}</a>
+      {{ end }}
+    </div>
+    {{ with .description }}<p class="ds-paragraph mt-3 max-w-2xl">{{ . }}</p>{{ end }}
+    <div class="mt-8 grid grid-cols-1 gap-6 {{ partial "components/item-grid.html" .items }}">
+      {{ $sizes := "100vw" }}
+      {{ if gt (len .items) 1 }}{{ $sizes = "(min-width:1280px) 596px, (min-width:640px) 50vw, 100vw" }}{{ end }}
+      {{ if eq (len .items) 3 }}{{ $sizes = "(min-width:1280px) 390px, (min-width:768px) 33vw, 100vw" }}{{ end }}
+      {{ range .items }}
+        {{ partial "components/card.html" (merge (dict "page" $.page "sizes" $sizes) . (dict "headingLevel" 3)) }}
+      {{ end }}
+    </div>
   </div>
 </section>

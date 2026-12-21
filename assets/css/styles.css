@@ -333,4 +333,304 @@ dialog::backdrop {
   box-shadow: 4px 4px 0 currentColor;
 }
 
+/* ─── Section surfaces ───────────────────────────────────────────────────────
+   tone (data-color) × surface. Colours resolve through Digdir semantic tokens,
+   so a customer profile changes every band without a hex value in this file.
+   Registered properties capture the section's computed colour before a child
+   data-color (a button or a card) rebinds the same tokens.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@property --bv-strong-fill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: canvas;
+}
+
+@property --bv-strong-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: canvastext;
+}
+
+@property --bv-strong-fill-subtle {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: canvas;
+}
+
+@property --bv-link {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: canvastext;
+}
+
+@property --bv-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: canvas;
+}
+
+[data-surface="default"] {
+  background-color: var(--ds-color-background-default);
+  color: var(--ds-color-text-default);
+}
+
+[data-surface="subtle"] {
+  background-color: var(--ds-color-background-tinted);
+  color: var(--ds-color-text-default);
+}
+
+[data-surface="tinted"] {
+  background-color: var(--ds-color-surface-tinted);
+  color: var(--ds-color-text-default);
+}
+
+[data-surface="strong"] {
+  background-color: var(--ds-color-base-default);
+  color: var(--ds-color-base-contrast-default);
+  --bv-strong-fill: var(--ds-color-base-contrast-default);
+  --bv-strong-ink: var(--ds-color-base-default);
+  --bv-strong-fill-subtle: var(--ds-color-base-contrast-subtle);
+  --bv-link: var(--ds-color-base-contrast-default);
+  --bv-surface: var(--ds-color-base-default);
+}
+
+[data-surface="dark"] {
+  background-color: var(--ds-color-surface-tinted);
+  color: var(--ds-color-text-default);
+  color-scheme: dark;
+  --bv-strong-fill: var(--ds-color-base-default);
+  --bv-strong-ink: var(--ds-color-base-contrast-default);
+  --bv-strong-fill-subtle: var(--ds-color-base-hover);
+  --bv-link: var(--ds-color-text-default);
+  --bv-surface: var(--ds-color-surface-tinted);
+}
+
+/* Buttons and links on a saturated or dark band use the section contrast,
+   not the button's own data-color, which would otherwise match the band. */
+[data-surface="strong"] :is(.ds-button[data-variant="primary"]),
+[data-surface="dark"] :is(.ds-button[data-variant="primary"]) {
+  --dsc-button-background: var(--bv-strong-fill);
+  --dsc-button-background--hover: var(--bv-strong-fill-subtle);
+  --dsc-button-background--active: var(--bv-strong-fill-subtle);
+  --dsc-button-color: var(--bv-strong-ink);
+  --dsc-button-color--hover: var(--bv-strong-ink);
+  --dsc-button-color--active: var(--bv-strong-ink);
+  --dsc-button-border-color: transparent;
+}
+
+[data-surface="strong"] :is(.ds-button[data-variant="secondary"]),
+[data-surface="dark"] :is(.ds-button[data-variant="secondary"]) {
+  --dsc-button-background: var(--bv-surface);
+  --dsc-button-background--hover: var(--bv-strong-fill-subtle);
+  --dsc-button-background--active: var(--bv-strong-fill-subtle);
+  --dsc-button-color: var(--bv-link);
+  --dsc-button-color--hover: var(--bv-link);
+  --dsc-button-color--active: var(--bv-link);
+  --dsc-button-border-color: var(--bv-link);
+}
+
+[data-surface="strong"] :is(.ds-link),
+[data-surface="dark"] :is(.ds-link) {
+  --dsc-link-color: var(--bv-link);
+  --dsc-link-color--hover: var(--bv-link);
+  --dsc-link-color--active: var(--bv-link);
+  --dsc-link-color--visited: var(--bv-link);
+}
+
+/* Cards and fact cards keep their own surface, so links inside them stay put. */
+[data-surface="strong"] :is(.ds-card, .bv-fact-card) :is(.ds-link),
+[data-surface="dark"] :is(.ds-card, .bv-fact-card) :is(.ds-link) {
+  --dsc-link-color: var(--ds-color-text-subtle);
+  --dsc-link-color--hover: var(--ds-color-text-default);
+  --dsc-link-color--active: var(--ds-color-text-default);
+  --dsc-link-color--visited: var(--ds-color-text-subtle);
+}
+
+[data-surface="strong"] :is(.ds-card) :is(.ds-button[data-variant="primary"]),
+[data-surface="dark"] :is(.ds-card) :is(.ds-button[data-variant="primary"]) {
+  --dsc-button-background: var(--ds-color-base-default);
+  --dsc-button-background--hover: var(--ds-color-base-hover);
+  --dsc-button-background--active: var(--ds-color-base-active);
+  --dsc-button-color: var(--ds-color-base-contrast-default);
+  --dsc-button-color--hover: var(--ds-color-base-contrast-default);
+  --dsc-button-border-color: transparent;
+}
+
+.bv-eyebrow {
+  margin: 0 0 0.75rem;
+  max-width: 40rem;
+  font-size: var(--ds-body-sm-font-size);
+  line-height: var(--ds-body-sm-line-height);
+  letter-spacing: var(--ds-body-sm-letter-spacing);
+  font-weight: var(--ds-body-sm-font-weight);
+  color: var(--ds-color-text-subtle);
+}
+
+.bv-eyebrow--center {
+  margin-inline: auto;
+}
+
+[data-surface="strong"] .bv-eyebrow,
+[data-surface="dark"] .bv-eyebrow {
+  color: inherit;
+}
+
+.bv-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bv-highlights--center {
+  justify-content: center;
+}
+
+.bv-highlights li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  font-size: var(--ds-body-sm-font-size);
+  line-height: var(--ds-body-sm-line-height);
+  letter-spacing: var(--ds-body-sm-letter-spacing);
+}
+
+.bv-media {
+  margin: 0;
+  min-width: 0;
+}
+
+.bv-frame {
+  padding: 0.5rem;
+  border: 1px solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-lg);
+  background: var(--ds-color-surface-default);
+}
+
+.bv-caption {
+  margin-top: 0.5rem;
+  font-size: var(--ds-body-sm-font-size);
+  line-height: var(--ds-body-sm-line-height);
+  letter-spacing: var(--ds-body-sm-letter-spacing);
+  color: var(--ds-color-text-subtle);
+}
+
+[data-surface="strong"] .bv-caption,
+[data-surface="dark"] .bv-caption {
+  color: inherit;
+}
+
+.bv-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--ds-border-radius-full, 999px);
+  background: var(--ds-color-primary-surface-tinted);
+  color: var(--ds-color-primary-text-default);
+  font-size: var(--ds-body-sm-font-size);
+  line-height: var(--ds-body-sm-line-height);
+  letter-spacing: var(--ds-body-sm-letter-spacing);
+  font-weight: var(--ds-body-sm-font-weight);
+}
+
+.bv-card-title {
+  text-decoration-line: none;
+  text-underline-offset: 0.18em;
+}
+
+.bv-card-title:hover,
+.bv-card-title:focus-visible {
+  text-decoration-line: underline;
+}
+
+.bv-card-arrow {
+  color: var(--ds-color-text-subtle);
+}
+
+.bv-fact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  height: 100%;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-lg);
+  background: var(--ds-color-surface-default);
+  color: var(--ds-color-text-default);
+}
+
+.bv-fact-card__icon,
+.bv-fact-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--ds-color-primary-base-default);
+}
+
+.bv-fact-card__icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--ds-border-radius-md);
+  background: var(--ds-color-primary-surface-tinted);
+}
+
+.bv-points {
+  display: grid;
+  gap: 0.75rem 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .bv-points {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.bv-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.bv-points__icon {
+  margin-top: 0.15rem;
+  color: var(--ds-color-primary-base-default);
+}
+
+[data-surface="strong"] .bv-points__icon,
+[data-surface="dark"] .bv-points__icon {
+  color: inherit;
+}
+
+.facts-link,
+.steps a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+}
+
+.facts-link:hover,
+.steps a:hover {
+  text-decoration-thickness: 0.12em;
+}
+
+.facts-link:focus-visible,
+.steps a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 @import "./custom.css";

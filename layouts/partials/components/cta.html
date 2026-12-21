@@ -1,7 +1,7 @@
 {{ if or (not .title) (not (or .primary .secondary)) }}{{ errorf "cta: title and an action are required" }}{{ end }}
-<section{{ with .id }} id="{{ . }}"{{ end }} class="bg-surface text-on-surface">
+<section {{ partial "layout/section-attrs.html" (merge . (dict "defaultTone" "support" "defaultSurface" "tinted")) | safeHTMLAttr }}>
   <div class="container text-center">
-    {{ with .eyebrow }}<p class="ds-paragraph mb-6 inline-block rounded-md bg-dominant px-3 py-1 text-on-dominant wrap-anywhere" data-size="sm">{{ . }}</p>{{ end }}
+    {{ with .eyebrow }}<p class="bv-eyebrow bv-eyebrow--center">{{ . }}</p>{{ end }}
     <h2 class="ds-heading mx-auto max-w-3xl wrap-anywhere text-balance" data-size="lg">{{ .title }}</h2>
     {{ with .description }}<p class="ds-paragraph mx-auto mt-4 max-w-2xl text-pretty">{{ . }}</p>{{ end }}
     {{ partial "components/section-actions.html" (merge . (dict "center" true)) }}

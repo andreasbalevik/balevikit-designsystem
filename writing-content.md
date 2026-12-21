@@ -33,6 +33,21 @@ In cards and lists, scanning is the purpose, so format beats paragraph flow:
 8. **Create confidence through the content.** Use clear information and checkable promises rather than repeated claims about quality and unnecessary reassurance.
 9. **Make it whole.** Headings, text, images and actions should support the same story. Read labels, help text and buttons together: remove redundant repetition, but keep information about terms and results that the user needs in order to choose or act.
 
+## Fields that help scanning
+
+Use these optional fields when the reader is comparing or deciding. Leave them out when the sentence already says the same thing.
+
+- **Eyebrow.** A few words above the heading that name the category. Keep it shorter than the heading.
+- **Highlights.** Two or three short promises under a hero, each one specific (a time, a price range, a fact the reader can check).
+- **Points.** A scannable list beside an image. One line each. Do not repeat the paragraph above.
+- **Badge and price.** A short label and a price or status on a card, outside the description. Write the price as the business states it.
+- **Caption.** What the photograph shows, in one line.
+- **Two actions.** A primary step and a quieter alternative, such as a form and a phone number, when both are real options. One action is enough when there is only one next step.
+- **Fact icon and link.** An icon names the fact. A link goes on the fact the reader may need to open, not on every row.
+- **Step links.** When a step is the action itself, link the words that name the action. The rest of the step stays plain text.
+
+`tone` and `surface` are layout, not copy. Choose them so neighbouring sections are easy to tell apart. Do not describe the colour in the text.
+
 ## Quality control
 
 Read the whole page together and assess:

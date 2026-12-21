@@ -1,0 +1,57 @@
+{{- /*
+  One surface source for every landing section.
+
+  tone:    neutral | primary | support
+  surface: default | subtle | tinted | strong | dark
+
+  Legacy flags, used only when surface is not set:
+    tinted: true  → support / tinted
+    dark: true    → primary / dark
+
+  defaultTone and defaultSurface apply when the caller has no explicit
+  tone, surface, tinted or dark. Returns an attribute string.
+*/ -}}
+{{- $tones := slice "neutral" "primary" "support" -}}
+{{- $surfaces := slice "default" "subtle" "tinted" "strong" "dark" -}}
+{{- $tone := .tone -}}
+{{- $surface := .surface -}}
+{{- if and $tone (not (in $tones $tone)) -}}
+  {{- errorf "section surface: tone must be neutral, primary or support; got %q" $tone -}}
+{{- end -}}
+{{- if and $surface (not (in $surfaces $surface)) -}}
+  {{- errorf "section surface: surface must be default, subtle, tinted, strong or dark; got %q" $surface -}}
+{{- end -}}
+{{- if not $surface -}}
+  {{- if .dark -}}
+    {{- $surface = "dark" -}}
+  {{- else if .tinted -}}
+    {{- $surface = "tinted" -}}
+  {{- else if not $tone -}}
+    {{- $surface = .defaultSurface -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $surface (not (in $surfaces $surface)) -}}
+  {{- errorf "section surface: surface must be default, subtle, tinted, strong or dark; got %q" $surface -}}
+{{- end -}}
+{{- $fromDefault := and (not .surface) (not .tone) (not .dark) (not .tinted) .defaultSurface -}}
+{{- if not $tone -}}
+  {{- if and (eq $surface "dark") .dark (not .surface) -}}
+    {{- $tone = "primary" -}}
+  {{- else if and (eq $surface "tinted") .tinted (not .surface) (not .dark) -}}
+    {{- $tone = "support" -}}
+  {{- else if $fromDefault -}}
+    {{- $tone = .defaultTone | default "neutral" -}}
+  {{- else if $surface -}}
+    {{- $tone = "neutral" -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $tone (not (in $tones $tone)) -}}
+  {{- errorf "section surface: tone must be neutral, primary or support; got %q" $tone -}}
+{{- end -}}
+{{- $attrs := slice -}}
+{{- with .id }}{{ $attrs = $attrs | append (printf "id=%q" .) }}{{ end -}}
+{{- with $tone }}{{ $attrs = $attrs | append (printf "data-color=%q" .) }}{{ end -}}
+{{- with $surface }}{{ $attrs = $attrs | append (printf "data-surface=%q" .) }}{{ end -}}
+{{- if eq $surface "dark" }}{{ $attrs = $attrs | append "data-color-scheme=\"dark\"" }}{{ end -}}
+{{- with .class }}{{ $attrs = $attrs | append (printf "class=%q" .) }}{{ end -}}
+{{- return delimit $attrs " " -}}

@@ -16,19 +16,35 @@
   {{ partial "components/cta.html" . }}
 {{ else if eq $name "lenker" }}
   {{ if not .groups }}{{ errorf "lenker requires groups" }}{{ end }}
-  <section{{ with .id }} id="{{ . }}"{{ end }} class="container grid gap-8 md:grid-cols-2">
-    {{ range .groups }}
-      {{ if not .title }}{{ errorf "lenker: each group requires title" }}{{ end }}
-      <div>
-        <h2 class="ds-heading mb-4 wrap-anywhere text-balance" data-size="md">{{ .title }}</h2>
-        {{ partial "components/link-list.html" . }}
-      </div>
-    {{ end }}
+  <section {{ partial "layout/section-attrs.html" . | safeHTMLAttr }}>
+    <div class="container grid gap-8 md:grid-cols-2">
+      {{ range .groups }}
+        {{ if not .title }}{{ errorf "lenker: each group requires title" }}{{ end }}
+        <div>
+          <h2 class="ds-heading mb-4 wrap-anywhere text-balance" data-size="md">{{ .title }}</h2>
+          {{ partial "components/link-list.html" . }}
+        </div>
+      {{ end }}
+    </div>
   </section>
 {{ else }}
   {{ $split := in (slice "steg" "svar" "historie") $name }}
-  <section{{ with .id }} id="{{ . }}"{{ end }} class="{{ if and (eq $name "fakta") (not .quiet) }}bg-surface text-on-surface{{ else if eq $name "historie" }}bg-secondary text-on-secondary{{ end }}">
-    <div class="container {{ if .quiet }}border-t border-current/20 py-8!{{ else if in (slice "steg" "svar") $name }}border-t border-current/15{{ end }} {{ if $split }}grid gap-6 md:grid-cols-[1fr_2fr]{{ end }}">
+  {{ $explicit := or .tone .surface .tinted .dark }}
+  {{ $quiet := and (eq $name "fakta") .quiet (not $explicit) }}
+  {{ $defaults := dict }}
+  {{ if and (eq $name "fakta") (not $quiet) (not $explicit) }}
+    {{ $defaults = dict "defaultTone" "support" "defaultSurface" "tinted" }}
+  {{ else if and (eq $name "historie") (not $explicit) }}
+    {{ $defaults = dict "defaultTone" "neutral" "defaultSurface" "strong" }}
+  {{ end }}
+  {{ $inner := "container" }}
+  {{ if $quiet }}
+    {{ $inner = "container border-t border-current/20 py-8!" }}
+  {{ else if and (in (slice "steg" "svar") $name) (not $explicit) }}
+    {{ $inner = "container border-t border-current/15" }}
+  {{ end }}
+  <section {{ partial "layout/section-attrs.html" (merge . $defaults) | safeHTMLAttr }}>
+    <div class="{{ $inner }} {{ if $split }}grid gap-6 md:grid-cols-[1fr_2fr]{{ end }}">
       <h2 class="ds-heading wrap-anywhere text-balance {{ if not $split }}mb-5{{ end }}" data-size="{{ if .quiet }}md{{ else }}lg{{ end }}">{{ .title }}</h2>
       {{ if eq $name "fakta" }}
         {{ with .description }}<p class="ds-paragraph mb-6 max-w-2xl">{{ . }}</p>{{ end }}
@@ -50,9 +66,26 @@
         <div class="max-w-2xl space-y-4">{{ range .items }}<p>{{ . }}</p>{{ end }}</div>
       {{ else if eq $name "kontroll" }}
         {{ if not (and .description .notice) }}{{ errorf "kontroll requires description and notice" }}{{ end }}
-        <div class="max-w-2xl">
-          <p class="mb-6">{{ .description }}</p>
+        <div class="{{ if .images }}min-w-0{{ else }}max-w-2xl{{ end }}">
+          <p class="mb-6 max-w-2xl">{{ .description }}</p>
+          {{ with .images }}
+            <ul class="mb-6 grid list-none gap-4 p-0 sm:grid-cols-3">
+              {{ range . }}
+                {{ if not .src }}{{ errorf "kontroll: each image needs src" }}{{ end }}
+                <li class="min-w-0">
+                  {{ partial "components/images/image.html" (dict
+                    "page" $.page "src" .src "alt" (.alt | default "") "anchor" .anchor
+                    "preset" "column"
+                    "sizes" "(min-width:640px) 33vw, 100vw"
+                    "imgClass" "block h-auto w-full rounded-lg") }}
+                </li>
+              {{ end }}
+            </ul>
+          {{ end }}
           {{ partial "components/notice.html" (dict "text" .notice) }}
+          {{ with .url }}
+            <a class="ds-link mt-6 inline-block" href="{{ partial "layout/link.html" . }}">{{ $.linkLabel | default "Les mer" }}</a>
+          {{ end }}
         </div>
       {{ else }}
         {{ errorf "Unknown pattern %v on %s" $name .page.RelPermalink }}
