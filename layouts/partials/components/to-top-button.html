@@ -1,0 +1,7 @@
+<a href="#main-content" id="scroll-to-top"
+   aria-label="{{ i18n "scrollToTop" | default "Gå til toppen" }}"
+   class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-50 rounded-full bg-primary text-white shadow
+          hover:bg-primary/90 active:bg-primary/80 motion-safe:transition-colors p-3
+          focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white">
+  {{ partial "components/icon.html" (dict "name" "arrow-right" "class" "size-6 -rotate-90") }}
+</a>

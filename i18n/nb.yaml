@@ -1,0 +1,104 @@
+- id: contact-us
+  translation: "Kontakt oss"
+- id: image
+  translation: "Bilde"
+- id: home
+  translation: "Hjem"
+- id: language
+  translation: "Språk"
+- id: navigation
+  translation: "Navigasjon"
+- id: open-menu
+  translation: "Åpne hovedmeny"
+- id: tilbake
+  translation: "Tilbake"
+- id: page-not-found
+  translation: "Siden ble ikke funnet"
+- id: phone
+  translation: "Telefon"
+- id: email
+  translation: "E-post"
+- id: scrollToTop
+  translation: "Gå til toppen"
+- id: followUs
+  translation: "Følg oss"
+- id: information
+  translation: "Informasjon"
+- id: privacyPolicy
+  translation: "Personvernerklæring"
+- id: close-menu
+  translation: "Lukk hovedmeny"
+- id: skip-content
+  translation: "Hopp til hovedinnhold"
+- id: rights-reserved
+  translation: "Alle rettigheter reservert."
+- id: site-credit
+  translation: "Nettside levert og administrert av Balevik IT"
+- id: org-number
+  translation: "Org.nr."
+- id: demo-image
+  translation: "Demo av bildebeskjæring"
+
+- id: menu
+  translation: "Meny"
+
+- id: previous
+  translation: "Forrige"
+- id: next
+  translation: "Neste"
+- id: view-fullscreen
+  translation: "Se i fullskjerm"
+- id: close-fullscreen
+  translation: "Lukk fullskjerm"
+- id: fullscreen-image-viewer
+  translation: "Bildevisning i fullskjerm"
+- id: send-sms
+  translation: "Send SMS til"
+- id: not-found-description
+  translation: "Siden finnes ikke. Gå til forsiden for å finne fram."
+
+- id: name
+  translation: "Navn"
+- id: message
+  translation: "Melding"
+- id: send
+  translation: "Send"
+- id: field-required
+  translation: "Dette feltet er påkrevd."
+
+- id: slide-status
+  translation: "Bilde {current} av {total}"
+
+- id: gallery
+  translation: "Galleri"
+- id: demo-components-link
+  translation: "Se komponentene i bruk"
+- id: updated
+  translation: "Oppdatert"
+- id: published
+  translation: "Publisert"
+- id: date-format
+  translation: "2. jan. 2006"
+
+- id: contact-email-title
+  translation: "Skriv til oss"
+- id: contact-email-intro
+  translation: "Fyll ut feltene for å lage et utkast. Du sender meldingen fra e-postprogrammet ditt."
+- id: contact-email-name
+  translation: "Navn"
+- id: contact-email-email
+  translation: "E-post"
+- id: contact-email-message
+  translation: "Melding"
+- id: contact-email-name-error
+  translation: "Skriv navnet ditt."
+- id: contact-email-email-error
+  translation: "Skriv en gyldig e-postadresse."
+- id: contact-email-message-error
+  translation: "Skriv en melding."
+- id: contact-email-prepare
+  translation: "Lag e-postutkast"
+- id: contact-email-ready
+  translation: "Utkastet er klart."
+- id: contact-email-open
+  translation: "Åpne i e-postprogrammet"

@@ -1,0 +1,13 @@
+{{ $profile := site.Params.design_profile }}
+{{ if not $profile }}
+  {{ errorf "Set params.design_profile to the name of a generated Digdir profile" }}
+{{ else }}
+  {{ $library := resources.Get "css/digdir.css" }}
+  {{ $tokens := resources.Get (printf "css/profiles/%s.css" $profile) }}
+  {{ if not (and $library $tokens) }}
+    {{ errorf "Missing Digdir CSS or generated profile %q" $profile }}
+  {{ else }}
+    {{ $css := slice $library $tokens | resources.Concat (printf "css/designsystemet-%s.css" $profile) | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+  {{ end }}
+{{ end }}

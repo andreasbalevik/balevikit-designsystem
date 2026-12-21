@@ -1,0 +1,104 @@
+- id: contact-us
+  translation: "Contact us"
+- id: image
+  translation: "Image"
+- id: home
+  translation: "Home"
+- id: language
+  translation: "Language"
+- id: navigation
+  translation: "Navigation"
+- id: open-menu
+  translation: "Open menu"
+- id: tilbake
+  translation: "Go back"
+- id: page-not-found
+  translation: "Page not found"
+- id: phone
+  translation: "Phone"
+- id: email
+  translation: "Email"
+- id: scrollToTop
+  translation: "Go to top"
+- id: followUs
+  translation: "Follow Us"
+- id: information
+  translation: "Information"
+- id: privacyPolicy
+  translation: "Privacy Policy"
+- id: close-menu
+  translation: "Close menu"
+- id: skip-content
+  translation: "Skip to main content"
+- id: rights-reserved
+  translation: "All rights reserved."
+- id: site-credit
+  translation: "Website provided and managed by Balevik IT"
+- id: org-number
+  translation: "Company registration no."
+- id: demo-image
+  translation: "Image cropping demonstration"
+
+- id: menu
+  translation: "Menu"
+
+- id: previous
+  translation: "Previous"
+- id: next
+  translation: "Next"
+- id: view-fullscreen
+  translation: "View fullscreen"
+- id: close-fullscreen
+  translation: "Close fullscreen"
+- id: fullscreen-image-viewer
+  translation: "Fullscreen image viewer"
+- id: send-sms
+  translation: "Send SMS to"
+- id: not-found-description
+  translation: "This page could not be found. Return to the homepage to find your way."
+
+- id: name
+  translation: "Name"
+- id: message
+  translation: "Message"
+- id: send
+  translation: "Send"
+- id: field-required
+  translation: "This field is required."
+
+- id: slide-status
+  translation: "Image {current} of {total}"
+
+- id: gallery
+  translation: "Gallery"
+- id: demo-components-link
+  translation: "See the components in use"
+- id: updated
+  translation: "Updated"
+- id: published
+  translation: "Published"
+- id: date-format
+  translation: "Jan 2, 2006"
+
+- id: contact-email-title
+  translation: "Write to us"
+- id: contact-email-intro
+  translation: "Fill in the fields to prepare a draft. You send the message from your email app."
+- id: contact-email-name
+  translation: "Name"
+- id: contact-email-email
+  translation: "Email"
+- id: contact-email-message
+  translation: "Message"
+- id: contact-email-name-error
+  translation: "Enter your name."
+- id: contact-email-email-error
+  translation: "Enter a valid email address."
+- id: contact-email-message-error
+  translation: "Enter a message."
+- id: contact-email-prepare
+  translation: "Prepare email draft"
+- id: contact-email-ready
+  translation: "Your draft is ready."
+- id: contact-email-open
+  translation: "Open in your email app"

@@ -1,0 +1,73 @@
+{{ if not site.Params.address }}
+  {{ warnf "SEO: %s needs params.address for LocalBusiness. Skipping local markup." .Permalink }}
+{{ else if and .IsHome site.Title }}
+{{ $description := .Page.Description | default site.Params.description }}
+{{ $hasCoordinates := and (or site.Params.latitude (in (slice "0" "-0") (printf "%v" site.Params.latitude))) (or site.Params.longitude (in (slice "0" "-0") (printf "%v" site.Params.longitude))) }}
+<!-- LOCAL BUSINESS SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "{{ partial "seo/json-ld/_business-id.html" . }}",
+  "name": "{{ site.Title }}",
+  "url": "{{ site.BaseURL }}",
+  "inLanguage": "{{ site.Language.Locale | default .Lang | default "en" }}"{{ with $description }},
+  "description": "{{ . }}"{{ end }}
+  {{ with .Page.Params.images }}
+    {{ range first 1 . }}
+      {{ $image := resources.GetMatch .src }}
+      {{ with $.Resources.GetMatch .src }}{{ $image = . }}{{ end }}
+      {{ with $image }}
+        {{ $schemaImage := . }}
+        {{ if and (reflect.IsImageResourceProcessable .) (gt .Width 1200) }}
+          {{ $schemaImage = .Resize "1200x q82" }}
+        {{ end }},
+  "image": "{{ $schemaImage.Permalink }}"
+      {{ else }},
+  "image": "{{ .src | absURL }}"
+      {{ end }}
+    {{ end }}
+  {{ else }}
+    {{ with site.Params.logo }}
+      {{ with resources.Get . }},
+  "image": "{{ .Permalink }}"
+      {{ end }}
+    {{ end }}
+  {{ end }}{{ with site.Params.phone }},
+  "telephone": "{{ . }}"{{ end }}{{ with site.Params.email }},
+  "email": "{{ . }}"{{ end }}{{ with site.Params.address }},
+  "address": {{ partial "seo/json-ld/_address.html" . | jsonify | safeJS }}
+  {{ end }}{{ if $hasCoordinates }},
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "{{ site.Params.latitude }}",
+    "longitude": "{{ site.Params.longitude }}"
+  }
+  {{ end }}{{ with site.Params.openingHours }},
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": {{ .dayOfWeek | jsonify | safeJS }},
+    "opens": "{{ .opens }}",
+    "closes": "{{ .closes }}"
+  }
+  {{ end }}{{ with site.Params.priceRange }},
+  "priceRange": "{{ . }}"{{ end }}{{ if and $hasCoordinates site.Params.areaServedRadius }},
+  "areaServed": {
+    "@type": "GeoCircle",
+    "geoMidpoint": {
+      "@type": "GeoCoordinates",
+      "latitude": "{{ site.Params.latitude }}",
+      "longitude": "{{ site.Params.longitude }}"
+    },
+    "geoRadius": "{{ site.Params.areaServedRadius }}"
+  }
+  {{ end }}{{ with site.Params.hasMap }},
+  "hasMap": "{{ . }}"{{ end }}{{ with site.Params.social }}
+    {{ $urls := slice }}{{ range . }}{{ $urls = $urls | append . }}{{ end }}
+    {{ if $urls }},
+  "sameAs": [{{ range $i, $url := $urls }}{{ if $i }}, {{ end }}"{{ $url }}"{{ end }}]
+    {{ end }}
+  {{ end }}
+}
+</script>
+{{ end }}

@@ -1,0 +1,43 @@
+{{- $id := .id | default "contact-email" -}}
+{{- $email := .email -}}
+{{- if not (findRE "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$" $email) -}}
+  {{- errorf "components/contact-email.html requires a configured recipient email" -}}
+{{- end -}}
+<section class="mx-auto mt-10 max-w-2xl rounded-lg bg-surface p-5 text-on-surface sm:p-8" aria-labelledby="{{ $id }}-title">
+  <h2 id="{{ $id }}-title" class="mb-3 mt-0 text-2xl">{{ i18n "contact-email-title" }}</h2>
+  <p class="mb-6">{{ i18n "contact-email-intro" }}</p>
+  <form hidden data-contact-email data-recipient="{{ $email }}" data-subject="{{ .subject }}"
+        aria-labelledby="{{ $id }}-title" method="post" novalidate>
+    <div class="grid gap-5">
+      {{ range slice
+        (dict "key" "name" "type" "text" "autocomplete" "name" "max" 100)
+        (dict "key" "email" "type" "email" "autocomplete" "email" "max" 254)
+        (dict "key" "message" "max" 1000)
+      }}
+        {{ $field := printf "%s-%s" $id .key }}
+        {{ $label := i18n (printf "contact-email-%s" .key) }}
+        <div class="ds-field">
+          <label class="ds-label" for="{{ $field }}">{{ $label }}</label>
+          {{ if .type }}
+            <input class="ds-input w-full" id="{{ $field }}" name="{{ .key }}"
+                   type="{{ .type }}" autocomplete="{{ .autocomplete }}"
+                   maxlength="{{ .max }}" required>
+          {{ else }}
+            <textarea class="ds-input w-full" id="{{ $field }}" name="{{ .key }}"
+                      rows="5" maxlength="{{ .max }}" required></textarea>
+          {{ end }}
+          <p class="ds-validation-message" data-color="danger" id="{{ $field }}-error" hidden>{{ i18n (printf "contact-email-%s-error" .key) }}</p>
+        </div>
+      {{ end }}
+      <button type="submit" class="ds-button justify-self-start" data-color="primary">{{ i18n "contact-email-prepare" }}</button>
+      <div data-contact-result hidden class="ds-alert" data-color="info">
+        <p>{{ i18n "contact-email-ready" }} <a class="ds-link" data-contact-draft>{{ i18n "contact-email-open" }}</a></p>
+      </div>
+    </div>
+  </form>
+  <noscript><p><a class="ds-link" href="mailto:{{ $email }}">{{ i18n "contact-email-open" }} ({{ $email }})</a></p></noscript>
+</section>
+{{ with resources.Get "js/contact-email.js" }}
+  {{ $script := . | minify | fingerprint }}
+  <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous"></script>
+{{ end }}

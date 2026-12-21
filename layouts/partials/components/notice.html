@@ -1,0 +1,8 @@
+{{/* Static editorial notice. Live status messages have their own semantics. */}}
+<aside class="ds-alert my-6" data-color="{{ .color | default "info" }}">
+  <p>{{ .text }}
+  {{ if and .url .label }}
+    <a class="ds-link" href="{{ partial "layout/link.html" .url }}">{{ .label }}</a>
+  {{ end }}
+  </p>
+</aside>

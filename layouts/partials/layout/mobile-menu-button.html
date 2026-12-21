@@ -1,0 +1,8 @@
+<button data-collapse-toggle="navbar-sticky" type="button" hidden
+    class="group/toggle inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-on-dominant/30 hover:bg-primary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current lg:hidden"
+    aria-controls="navbar-sticky" aria-expanded="false"
+    aria-label="{{ i18n "open-menu" }}"
+    data-open-label="{{ i18n "open-menu" }}" data-close-label="{{ i18n "close-menu" }}">
+  {{ partial "components/icon.html" (dict "name" "bars-3" "class" "size-6! group-aria-expanded/toggle:hidden") }}
+  {{ partial "components/icon.html" (dict "name" "x-mark" "class" "hidden size-6! group-aria-expanded/toggle:block") }}
+</button>

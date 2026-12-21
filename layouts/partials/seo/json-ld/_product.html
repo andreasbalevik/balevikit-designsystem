@@ -1,0 +1,46 @@
+{{/*
+  Product + BreadcrumbList schema for pages in `product_section` with actual
+  product data (product_info) or an explicit product opt-in.
+
+  - Image URLs use downscaled (max 1200px wide) derivatives via the global
+    assets mount, falling back to the given src as an absolute URL.
+  - AggregateOffer lowPrice/highPrice are the real minimum and maximum
+    across all prices (not first/last); the offer is omitted entirely when
+    there are no prices.
+  - Both schemas are built as data and serialised with jsonify, so titles,
+    descriptions, image URLs, SKUs, tags and keywords containing quotes,
+    backslashes or ampersands do not break the JSON.
+  - Breadcrumbs follow the page's real ancestors with each level's own
+    Permalink, so no level is duplicated and no malformed URL is emitted.
+*/}}
+{{ $productSection := site.Params.product_section | default "products" }}
+{{ $description := .Page.Description | default (.Summary | plainify) }}
+{{ $productSchemaEnabled := false }}
+{{ if .Params.product }}
+  {{ $productSchemaEnabled = true }}
+{{ end }}
+{{ with .Params.schema }}
+  {{ if .product }}
+    {{ $productSchemaEnabled = true }}
+  {{ end }}
+{{ end }}
+{{ if and .IsPage (eq .Section $productSection) $description (or .Params.product_info $productSchemaEnabled) }}
+{{ $product := partial "seo/json-ld/_product-data.html" . }}
+{{ $product = merge $product (dict "@context" "https://schema.org") }}
+<!-- PRODUCT / SERVICE SCHEMA -->
+<script type="application/ld+json">
+{{ $product | jsonify | safeJS }}
+</script>
+
+<!-- BREADCRUMB SCHEMA -->
+{{ $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" (i18n "home") "item" site.Home.Permalink) }}
+{{ range .Ancestors.Reverse }}
+  {{ if not .IsHome }}
+    {{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) }}
+  {{ end }}
+{{ end }}
+{{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) }}
+<script type="application/ld+json">
+{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs | jsonify | safeJS }}
+</script>
+{{ end }}

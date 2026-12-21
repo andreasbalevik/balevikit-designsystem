@@ -1,0 +1,105 @@
+- id: contact-us
+  translation: "Kontakt oss"
+- id: phone
+  translation: "Telefon"
+- id: email
+  translation: "E-post"
+- id: image
+  translation: "Bilete"
+- id: navigation
+  translation: "Hovudmeny"
+- id: language
+  translation: "Språk"
+- id: open-menu
+  translation: "Opne hovudmeny"
+- id: close-menu
+  translation: "Lukk hovudmeny"
+- id: skip-content
+  translation: "Hopp til hovudinnhald"
+- id: rights-reserved
+  translation: "Alle rettar reserverte."
+- id: site-credit
+  translation: "Nettside levert og administrert av Balevik IT"
+- id: org-number
+  translation: "Org.nr."
+- id: demo-image
+  translation: "Demo av bildebeskjering"
+- id: followUs
+  translation: "Følg oss"
+- id: information
+  translation: "Informasjon"
+- id: privacyPolicy
+  translation: "Personvernerklæring"
+- id: scrollToTop
+  translation: "Gå til toppen"
+
+- id: menu
+  translation: "Meny"
+
+- id: previous
+  translation: "Førre"
+- id: next
+  translation: "Neste"
+- id: view-fullscreen
+  translation: "Sjå i fullskjerm"
+- id: close-fullscreen
+  translation: "Lukk fullskjerm"
+- id: fullscreen-image-viewer
+  translation: "Biletvising i fullskjerm"
+- id: send-sms
+  translation: "Send SMS til"
+- id: not-found-description
+  translation: "Sida finst ikkje. Gå til framsida for å finne fram."
+
+- id: name
+  translation: "Namn"
+- id: message
+  translation: "Melding"
+- id: send
+  translation: "Send"
+- id: field-required
+  translation: "Dette feltet er påkravd."
+
+- id: slide-status
+  translation: "Bilete {current} av {total}"
+
+- id: gallery
+  translation: "Galleri"
+- id: demo-components-link
+  translation: "Sjå komponentane i bruk"
+
+- id: home
+  translation: "Heim"
+- id: updated
+  translation: "Oppdatert"
+- id: published
+  translation: "Publisert"
+- id: date-format
+  translation: "2. jan. 2006"
+- id: page-not-found
+  translation: "Sida finst ikkje"
+- id: tilbake
+  translation: "Tilbake til framsida"
+
+- id: contact-email-title
+  translation: "Skriv til oss"
+- id: contact-email-intro
+  translation: "Fyll ut felta for å lage eit utkast. Du sender meldinga frå e-postprogrammet ditt."
+- id: contact-email-name
+  translation: "Namn"
+- id: contact-email-email
+  translation: "E-post"
+- id: contact-email-message
+  translation: "Melding"
+- id: contact-email-name-error
+  translation: "Skriv namnet ditt."
+- id: contact-email-email-error
+  translation: "Skriv ei gyldig e-postadresse."
+- id: contact-email-message-error
+  translation: "Skriv ei melding."
+- id: contact-email-prepare
+  translation: "Lag e-postutkast"
+- id: contact-email-ready
+  translation: "Utkastet er klart."
+- id: contact-email-open
+  translation: "Opne i e-postprogrammet"

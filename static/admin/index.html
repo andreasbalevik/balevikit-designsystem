@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="nn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="noindex, nofollow, noarchive, nosnippet, noimageindex"
+    />
+    <title>Administrasjon</title>
+    <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml" />
+    <!-- Include the script that enables Netlify Identity on this page. -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  </head>
+  <body>
+    <noscript>Du må aktivere JavaScript i nettlesaren for å redigere innhaldet.</noscript>
+    <!-- Decap CMS at the end of body: in head bootstrap fails (document.body is null). -->
+    <script src="https://unpkg.com/decap-cms@^3/dist/decap-cms.js"></script>
+    <!-- Preview templates and styles. Theme default registers styles only;
+         projects override /admin/preview.js with their own templates. -->
+    <script src="/admin/preview.js"></script>
+  </body>
+</html>

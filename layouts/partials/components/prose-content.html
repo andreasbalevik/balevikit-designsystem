@@ -1,0 +1,9 @@
+{{/*
+  Shared Markdown typography lives in styles.css. Body stays text-base;
+  introductions are explicit text-lg outside prose, never inferred from position.
+*/}}
+{{ if .Content }}
+<div class="prose max-w-none wrap-anywhere">
+  {{ .Content }}
+</div>
+{{ end }}

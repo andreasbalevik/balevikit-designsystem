@@ -1,0 +1,147 @@
+{{/*
+  Image carousel with a fullscreen viewer.
+
+  Usage:
+
+  {{ partial "components/images/carousel" (dict
+    "images" .Params.images
+    "preset" "hero"
+  ) }}
+
+  Parameters:
+  - images : array of {src, alt} objects (required)
+  - preset : "hero" | "card" | "square" | "thumbnail" (optional)
+             Preset: normal view shows the preset crop.
+             No preset: normal view shows the whole image, uncropped.
+             The fullscreen viewer always shows the whole image.
+
+  The viewer is a native <dialog> opened with showModal(), so the browser owns
+  modality, background inertness, Escape and returning focus to the trigger.
+  theme.js owns carousel sync, start focus and empty-background dismissal.
+*/}}
+
+{{ $images := .images }}
+{{ $preset := .preset }}
+
+{{/* Unique ID per carousel instance, based on first image src */}}
+{{ $id := printf "c%s" (md5 (index $images 0).src) }}
+{{ $modalId := printf "%s-modal" $id }}
+{{ $fullscreenId := printf "%s-fullscreen" $id }}
+
+{{/* Container class — aspect ratio matches preset, or fixed height for full/no-crop mode */}}
+{{ $containerClass := "w-full h-[400px] sm:h-[500px] md:h-[550px] lg:h-[600px] xl:h-[650px]" }}
+{{ if $preset }}
+  {{ $containerClasses := dict
+    "hero"      "w-full aspect-[4/3] lg:aspect-video max-h-[650px]"
+    "card"      "w-full aspect-[4/3] max-h-[600px]"
+    "square"    "w-full aspect-square max-h-[650px]"
+    "thumbnail" "w-full aspect-[3/2] max-h-[400px]"
+  }}
+  {{ $containerClass = index $containerClasses $preset | default "w-full aspect-video max-h-[650px]" }}
+{{ end }}
+
+<div id="{{ $id }}" class="relative w-full" data-carousel data-carousel-gallery>
+
+    <!-- Images Container -->
+    <div class="relative flex overflow-x-auto snap-x snap-mandatory bg-gray-100 {{ $containerClass }}" data-carousel-track role="region" aria-label="{{ i18n "gallery" }}" tabindex="0">
+        {{/* Live region announcing the visible slide after a change. Empty on
+             load; theme.js fills it on slide change, not on the initial showItem. */}}
+        <span class="sr-only" role="status" aria-live="polite" data-carousel-status data-carousel-status-format="{{ i18n "slide-status" }}"></span>
+        {{ range $index, $image := $images }}
+            <div class="duration-700 ease-in-out w-full h-full shrink-0 snap-start" data-carousel-item>
+                {{ if $preset }}
+                    {{ partial "components/images/image.html" (dict
+                        "src" $image.src
+                        "alt" $image.alt
+                        "preset" $preset
+                        "imgClass" "w-full h-full object-cover"
+                    ) }}
+                {{ else }}
+                    <div class="w-full h-full flex items-center justify-center">
+                        <div class="absolute inset-0 flex items-center justify-center" data-carousel-spinner>
+                            {{ partial "components/icon.html" (dict "name" "arrow-path" "class" "size-12 shrink-0 text-gray-700 animate-spin motion-reduce:animate-none") }}
+                        </div>
+                        {{ $img := resources.GetMatch $image.src }}
+                        {{ if $img }}
+                            {{ $imgProcessed := $img.Resize "1400x webp q85" }}
+                            <img class="max-w-full max-h-full h-auto w-auto object-contain relative z-10"
+                                src="{{ $imgProcessed.RelPermalink }}"
+                                alt="{{ $image.alt }}"
+                                width="{{ $imgProcessed.Width }}"
+                                height="{{ $imgProcessed.Height }}"
+                                loading="lazy"
+                                decoding="async"
+                                data-carousel-spinner-target>
+                        {{ end }}
+                    </div>
+                {{ end }}
+            </div>
+        {{ end }}
+
+        <!-- Fullscreen Button -->
+        <button type="button" hidden
+            data-carousel-controls data-open-modal="{{ $modalId }}"
+            class="absolute top-4 right-4 z-40 inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/90 hover:bg-white transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus-visible:outline"
+            aria-label="{{ i18n "view-fullscreen" }}">
+            {{ partial "components/icon.html" (dict "name" "arrows-pointing-out" "class" "size-5 shrink-0 text-gray-800") }}
+        </button>
+    </div>
+
+    {{ partial "components/images/utils/carousel-controls" $images }}
+</div>
+
+<!-- Fullscreen viewer — native dialog, always full view without cropping -->
+<dialog id="{{ $modalId }}"
+    closedby="any"
+    class="m-0 h-full max-h-none w-full max-w-none border-0 bg-black/95 p-0 backdrop:bg-black/95 open:block"
+    aria-label="{{ i18n "fullscreen-image-viewer" }}"
+    data-carousel-fullscreen-modal="{{ $fullscreenId }}">
+
+    <button type="button"
+        data-close-modal="{{ $modalId }}"
+        class="absolute top-4 right-4 z-[9999] inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:outline"
+        aria-label="{{ i18n "close-fullscreen" }}">
+        {{ partial "components/icon.html" (dict "name" "x-mark" "class" "size-6 shrink-0 text-white") }}
+    </button>
+
+    <div class="w-full h-full flex items-center justify-center p-4 md:p-8">
+        <div id="{{ $fullscreenId }}" class="relative w-full max-w-7xl h-[90vh]" data-carousel data-carousel-sync="{{ $id }}">
+            <div class="relative w-full h-full overflow-hidden">
+                {{ range $index, $image := $images }}
+                    <div class="hidden duration-700 ease-in-out w-full h-full absolute inset-0" data-carousel-item>
+                        <div class="w-full h-full flex items-center justify-center">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                {{ partial "components/icon.html" (dict "name" "arrow-path" "class" "size-16 shrink-0 text-white/50 animate-spin motion-reduce:animate-none") }}
+                            </div>
+                            {{ $img := resources.GetMatch $image.src }}
+                            {{ if $img }}
+                                {{ $imgLarge := $img.Resize "1920x webp q90" }}
+                                <img class="max-w-full max-h-full h-auto w-auto object-contain relative z-10"
+                                    src="{{ $imgLarge.RelPermalink }}"
+                                    alt="{{ $image.alt }}"
+                                    width="{{ $imgLarge.Width }}"
+                                    height="{{ $imgLarge.Height }}"
+                                    loading="lazy"
+                                    decoding="async"
+                                    data-carousel-spinner-target>
+                            {{ end }}
+                        </div>
+                    </div>
+                {{ end }}
+            </div>
+
+            <button type="button" class="absolute top-1/2 -translate-y-1/2 start-4 z-30 flex items-center justify-center h-12 w-12 cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:outline" data-carousel-prev>
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/30 group-hover:bg-white/50 transition-colors duration-300">
+                    {{ partial "components/icon.html" (dict "name" "chevron-left" "class" "size-6 shrink-0 text-white rtl:rotate-180") }}
+                    <span class="sr-only">{{ i18n "previous" }}</span>
+                </span>
+            </button>
+            <button type="button" class="absolute top-1/2 -translate-y-1/2 end-4 z-30 flex items-center justify-center h-12 w-12 cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:outline" data-carousel-next>
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/30 group-hover:bg-white/50 transition-colors duration-300">
+                    {{ partial "components/icon.html" (dict "name" "chevron-right" "class" "size-6 shrink-0 text-white rtl:rotate-180") }}
+                    <span class="sr-only">{{ i18n "next" }}</span>
+                </span>
+            </button>
+        </div>
+    </div>
+</dialog>

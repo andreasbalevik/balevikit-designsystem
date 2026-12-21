@@ -1,0 +1,104 @@
+- id: contact-us
+  translation: "Kontakt"
+- id: image
+  translation: "Bild"
+- id: home
+  translation: "Heimat"
+- id: language
+  translation: "Sprache"
+- id: open-menu
+  translation: "Menü öffnen"
+- id: tilbake
+  translation: "Geh zurück"
+- id: page-not-found
+  translation: "Seite nicht gefunden"
+- id: phone
+  translation: "Telefon"
+- id: email
+  translation: "Email"
+- id: scrollToTop
+  translation: "Nach oben"
+- id: followUs
+  translation: "Folge uns"
+- id: information
+  translation: "Information"
+- id: privacyPolicy
+  translation: "Datenschutzerklärung"
+- id: navigation
+  translation: "Hauptnavigation"
+- id: close-menu
+  translation: "Menü schließen"
+- id: skip-content
+  translation: "Zum Hauptinhalt springen"
+- id: rights-reserved
+  translation: "Alle Rechte vorbehalten."
+- id: site-credit
+  translation: "Website bereitgestellt und verwaltet von Balevik IT"
+- id: org-number
+  translation: "Handelsregisternummer"
+- id: demo-image
+  translation: "Beispiel für Bildzuschnitt"
+
+- id: menu
+  translation: "Menü"
+
+- id: previous
+  translation: "Zurück"
+- id: next
+  translation: "Weiter"
+- id: view-fullscreen
+  translation: "In Vollbild anzeigen"
+- id: close-fullscreen
+  translation: "Vollbild schließen"
+- id: fullscreen-image-viewer
+  translation: "Bildansicht im Vollbild"
+- id: send-sms
+  translation: "SMS an"
+- id: not-found-description
+  translation: "Diese Seite existiert nicht. Zurück zur Startseite."
+
+- id: name
+  translation: "Name"
+- id: message
+  translation: "Nachricht"
+- id: send
+  translation: "Senden"
+- id: field-required
+  translation: "Dieses Feld ist erforderlich."
+
+- id: slide-status
+  translation: "Bild {current} von {total}"
+
+- id: gallery
+  translation: "Galerie"
+- id: demo-components-link
+  translation: "Komponenten ansehen"
+- id: updated
+  translation: "Aktualisiert"
+- id: published
+  translation: "Veröffentlicht"
+- id: date-format
+  translation: "2. Jan 2006"
+
+- id: contact-email-title
+  translation: "Schreiben Sie uns"
+- id: contact-email-intro
+  translation: "Füllen Sie die Felder aus, um einen Entwurf zu erstellen. Sie senden die Nachricht über Ihr E-Mail-Programm."
+- id: contact-email-name
+  translation: "Name"
+- id: contact-email-email
+  translation: "E-Mail"
+- id: contact-email-message
+  translation: "Nachricht"
+- id: contact-email-name-error
+  translation: "Geben Sie Ihren Namen ein."
+- id: contact-email-email-error
+  translation: "Geben Sie eine gültige E-Mail-Adresse ein."
+- id: contact-email-message-error
+  translation: "Geben Sie eine Nachricht ein."
+- id: contact-email-prepare
+  translation: "E-Mail-Entwurf erstellen"
+- id: contact-email-ready
+  translation: "Ihr Entwurf ist fertig."
+- id: contact-email-open
+  translation: "Im E-Mail-Programm öffnen"

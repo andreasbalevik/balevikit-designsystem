@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{ .Lang }}" class="no-js" data-color-scheme="light">
+
+<head>
+  {{ partial "utils/navigation-fallback.html" . }}
+  {{ partial "seo/meta.html" . }}
+
+  {{ with (templates.Defer (dict "key" "theme-css")) }}
+    {{ partial "utils/css.html" . }}
+  {{ end }}
+  {{ partial "design/css.html" . }}
+  {{ partial "utils/js.html" . }}
+
+  {{/* Theme default: handle Netlify Identity invite/recovery links that land on regular
+       pages. See docs/decap-cms.md §1. Custom login pages handle tokens themselves. */}}
+  {{ if ne .Layout "login" }}
+    {{ partial "utils/identity-invite-loader.html" . }}
+  {{ end }}
+  {{ partial "custom-script-head.html" . }}
+</head>
+
+<body class="wrap-anywhere">
+
+  <a class="ds-skip-link" href="#main-content">{{ i18n "skip-content" }}</a>
+
+  {{ partial "utils/breakpoint-indicator.html" . }}
+
+  {{ partial "layout/header.html" . }}
+
+  <main id="main-content" tabindex="-1">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  {{ partial "layout/footer.html" . }}
+
+  {{ partial "custom-script.html" . }}
+</body>
+
+</html>

@@ -1,0 +1,10 @@
+{{/* Navigation styled as a Digdir button. Keep link semantics. */}}
+<a href="{{ partial "layout/link.html" .url }}"
+   class="ds-button min-w-0 max-w-full wrap-anywhere"
+   data-color="{{ .color | default "primary" }}"
+   data-variant="{{ .variant | default "primary" }}">
+  {{ with .icon }}
+    {{ partial "components/icon.html" (dict "name" . "class" "h-4 w-4 shrink-0") }}
+  {{ end }}
+  {{ .label }}
+</a>
