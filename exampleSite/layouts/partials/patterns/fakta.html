@@ -1,10 +1,10 @@
 {{ partial "patterns/render.html" (dict
   "pattern" "fakta" "page" .
-  "id" "kapasitet"
+  "id" "kapasitet" "cards" true
   "title" "Dette kan vi maskinere"
   "items" (slice
-      (dict "label" "Materialer" "value" "Stål, messing og aluminium")
-      (dict "label" "Dreiing" "value" "Diameter opptil 400 mm")
-      (dict "label" "Fresing" "value" "Emner opptil 800 × 500 mm")
+      (dict "icon" "squares-2x2" "label" "Materialer" "value" "Stål, messing og aluminium")
+      (dict "icon" "cog-6-tooth" "label" "Dreiing" "value" "Diameter opptil 400 mm")
+      (dict "icon" "check-badge" "label" "Fresing" "value" "Emner opptil 800 × 500 mm")
     )
 ) }}

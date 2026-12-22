@@ -27,25 +27,32 @@
   "md" "!py-12 lg:!py-16 2xl:!py-20"
   "lg" "!py-16 lg:!py-24 2xl:!py-28"
 -}}
-{{- $backgroundClasses := dict
-  "none" ""
-  "dominant" "bg-dominant text-on-dominant"
-  "surface" "bg-surface text-on-surface"
-  "secondary" "bg-secondary text-on-secondary"
-  "accent" "bg-accent text-on-accent"
--}}
-{{- $sectionClass := strings.TrimSpace (printf "%s %s" (index $backgroundClasses $background) (.class | default "")) -}}
-{{- $containerClass := .containerClass | default "container" -}}
+{{- $tone := .tone -}}
+{{- $surface := .surface -}}
+{{- if and (not $surface) (not $tone) (not .tinted) (not .dark) -}}
+  {{- if eq $background "dominant" -}}
+    {{- $tone = "neutral" -}}
+    {{- $surface = "default" -}}
+  {{- else if eq $background "surface" -}}
+    {{- $tone = "support" -}}
+    {{- $surface = "tinted" -}}
+  {{- else if eq $background "secondary" -}}
+    {{- $tone = "neutral" -}}
+    {{- $surface = "strong" -}}
+  {{- else if eq $background "accent" -}}
+    {{- $tone = "primary" -}}
+    {{- $surface = "strong" -}}
+  {{- end -}}
+{{- end -}}
 
 <section
-  {{- with .id }} id="{{ . }}"{{ end -}}
+  {{ partial "layout/section-attrs.html" (dict "id" .id "class" .class "tone" $tone "surface" $surface "tinted" .tinted "dark" .dark) | safeHTMLAttr }}
   {{- with .ariaLabel }} aria-label="{{ . }}"{{ end -}}
   {{- with .ariaLabelledby }} aria-labelledby="{{ . }}"{{ end -}}
-  {{- with $sectionClass }} class="{{ . }}"{{ end -}}
   {{- with .style }} style="{{ . | safeCSS }}"{{ end -}}
   {{- range $name, $value := $dataAttributes }} data-{{ $name }}="{{ $value }}"{{ end -}}
 >
-  <div class="{{ $containerClass }} {{ index $spacingClasses $spacing }}">
+  <div class="container {{ index $spacingClasses $spacing }}">
     {{ .content }}
   </div>
 </section>

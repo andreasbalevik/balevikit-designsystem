@@ -1,7 +1,9 @@
 {{ if not .items }}{{ errorf "steps: items are required" }}{{ end }}
-<ol class="max-w-2xl list-decimal space-y-4 pl-6 wrap-anywhere">
+<ol class="steps max-w-2xl list-decimal space-y-4 pl-6 wrap-anywhere">
   {{ range .items }}
     {{ if not . }}{{ errorf "steps: each step needs text" }}{{ end }}
-    <li class="pl-2">{{ . }}</li>
+    {{- $step := . | markdownify | strings.TrimSpace -}}
+    {{- $step = replaceRE `(?s)^\s*<p>(.*)</p>\s*$` `$1` $step -}}
+    <li class="pl-2">{{ $step | safeHTML }}</li>
   {{ end }}
 </ol>

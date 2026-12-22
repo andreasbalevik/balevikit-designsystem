@@ -67,11 +67,18 @@
         {{ end }}
       {{ end }}
       {{ printf "<h%d class=\"ds-heading min-w-0 text-balance\" data-size=\"sm\">" $level | safeHTML }}
-        {{ with .url }}<a href="{{ partial "layout/link.html" . }}" class="{{ if or $.navigation $.metadata }}hover:underline{{ else }}underline{{ end }} underline-offset-4 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4">{{ $.title }}</a>{{ else }}{{ .title }}{{ end }}
+        {{ with .url }}<a href="{{ partial "layout/link.html" . }}" class="bv-card-title after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4">{{ $.title }}</a>{{ else }}{{ .title }}{{ end }}
       {{ printf "</h%d>" $level | safeHTML }}
+      {{ if and .url (not .navigation) (not .metadata) }}{{ partial "components/icon.html" (dict "name" "arrow-right" "class" "bv-card-arrow size-5 shrink-0") }}{{ end }}
       {{ if .metadata }}{{ partial "components/icon.html" (dict "name" "arrow-right" "class" "size-5 shrink-0") }}{{ end }}
     </div>
     {{ with .description }}<p class="ds-paragraph" data-size="md">{{ . }}</p>{{ end }}
+    {{ if or .badge .price }}
+      <div class="mt-3 flex flex-wrap gap-2">
+        {{ with .badge }}<span class="bv-badge">{{ . }}</span>{{ end }}
+        {{ with .price }}<span class="bv-badge">{{ . }}</span>{{ end }}
+      </div>
+    {{ end }}
     {{ with .metadata }}
       <dl class="space-y-1 pt-3">
         {{ range . }}

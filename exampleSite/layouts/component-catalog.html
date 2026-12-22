@@ -20,16 +20,25 @@
 {{ $tour := dict "label" "Se fototuren" "url" "/fototur/" }}
 {{ $photos := dict "label" "Se bildeutsnitt" "url" "/bilder/" }}
 <section id="flater" class="container pt-0!" aria-labelledby="flater-tittel">
-  <h2 id="flater-tittel">Lyse og mørke flater</h2>
-  <p class="ds-paragraph mt-4 max-w-2xl">Sammenlign samme lenke og knapp på to bakgrunner. Bruk Tab for å se hvordan tastaturfokuset følger fargene.</p>
-  <div class="mt-8 grid gap-6 md:grid-cols-2">
-    {{ range $dark := slice false true }}
-      <div {{ if $dark }}data-color-scheme="dark" data-color="primary"{{ end }}
-        class="flex flex-col items-start gap-5 rounded-lg p-6 lg:p-9 {{ if $dark }}bg-[var(--ds-color-primary-surface-tinted)] text-[color:var(--ds-color-primary-text-default)]{{ else }}bg-surface text-on-surface{{ end }}">
-        <h3>{{ if $dark }}Mørk flate{{ else }}Lys flate{{ end }}</h3>
-        <p class="ds-paragraph">{{ if $dark }}En mørk bakgrunn fremhever et viktig valg. En lys knapp skiller seg ut mot det grønne.{{ else }}En lys bakgrunn skiller en seksjon fra resten av siden. Den mørke knappen viser veien videre.{{ end }}</p>
+  <h2 id="flater-tittel">Flater i flere toner</h2>
+  <p class="ds-paragraph mt-4 max-w-2xl">Sammenlign samme lenke og knapp på standard, svak, tonet, sterk og mørk flate. Bruk Tab for å se hvordan tastaturfokuset følger fargene.</p>
+  <div class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    {{ range slice
+      (dict "tone" "neutral" "surface" "default" "title" "Nøytral, standard" "text" "Hvit flate til vanlig innhold. Tekst og lenke bruker profilens nøytrale farge.")
+      (dict "tone" "primary" "surface" "subtle" "title" "Primær, svak" "text" "En lys nyanse av primærfargen skiller innledningen fra resten av siden.")
+      (dict "tone" "support" "surface" "tinted" "title" "Støtte, tonet" "text" "Den tonede støttefargen er den samme flaten som eldre tinted-seksjoner.")
+      (dict "tone" "primary" "surface" "strong" "title" "Primær, sterk" "text" "Knappen bytter farger slik at du kan lese teksten mot den sterke bakgrunnen.")
+      (dict "tone" "neutral" "surface" "dark" "title" "Nøytral, mørk" "text" "En mørk bakgrunn gir et tydelig skille før neste del av siden.")
+      (dict "tone" "support" "surface" "strong" "title" "Støtte, sterk" "text" "Sammenlign tekstfargen her med den på den sterke primærflaten. Profilen avgjør om teksten blir lys eller mørk.")
+    }}
+      <div {{ partial "layout/section-attrs.html" . | safeHTMLAttr }} class="flex h-full flex-col items-start gap-5 rounded-lg p-6 lg:p-9">
+        <h3>{{ .title }}</h3>
+        <p class="ds-paragraph">{{ .text }}</p>
         <a href="/bilder/" class="ds-link mt-auto">Se bildeutsnitt</a>
-        {{ partial "components/action-link.html" (dict "label" "Se kortene" "url" "#kort") }}
+        <div class="flex flex-wrap gap-3">
+          {{ partial "components/action-link.html" (dict "label" "Se kortene" "url" "#kort") }}
+          {{ partial "components/action-link.html" (dict "label" "Se varianter" "url" "#hero" "variant" "secondary") }}
+        </div>
       </div>
     {{ end }}
   </div>
@@ -43,7 +52,9 @@
   <div class="space-y-8">
     {{ partial "components/hero.html" (merge $photo (dict
       "variant" "split" "title" "Bilde ved siden av teksten"
-      "description" "På forsiden står bildet ved siden av teksten på en lys sandfarget flate. På mobil kommer teksten først."
+      "frame" true "caption" "Elva mellom skogkledde åser"
+      "highlights" (slice "Bredt utsnitt" "Tekst først på mobil")
+      "description" "På forsiden står bildet ved siden av teksten på en lys flate. På mobil kommer teksten først."
       "primary" (dict "label" "Se forsiden" "url" "/") "secondary" $photos
     )) }}
     {{ partial "components/hero.html" (merge $base (dict

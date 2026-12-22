@@ -11,7 +11,7 @@ groups:
         parts: Hero med navigasjonskort
       - id: bilde
         name: Visuell introduksjon
-        tip: Vis det leseren skal legge merke til. La teksten komme først på mobil.
+        tip: Vis det leseren skal legge merke til. La teksten komme først på mobil. Bruk eyebrow, korte punkter og en bildetekst når leseren skal skanne før hen leser.
         parts: Tekst, bilde og handlingslenke
   - title: Finne fram
     examples:
@@ -35,7 +35,7 @@ groups:
     examples:
       - id: steg
         name: Steg for steg
-        tip: Nummerer handlingene når rekkefølgen betyr noe. Si hvem som gjør hva i hvert trinn.
+        tip: Nummerer handlingene når rekkefølgen betyr noe. Si hvem som gjør hva i hvert trinn. Lenk direkte til bestilling eller skjema i det steget der handlingen skjer.
         parts: Overskrift og nummerert liste
       - id: svar
         name: Spørsmål og svar
@@ -45,12 +45,16 @@ groups:
     examples:
       - id: fakta
         name: Nøkkelfakta
-        tip: Vis grensene som avgjør om tilbudet passer. På en tur kan de samme feltene vise tid, utstyr og nivå.
+        tip: Vis grensene som avgjør om tilbudet passer. På en tur kan de samme feltene vise tid, utstyr og nivå. Legg på ikon, og bruk kort når hvert faktum skal kunne skannes for seg. Lenk bare det faktumet leseren kan trenge å åpne.
         parts: Overskrift og faktaliste
       - id: valg
         name: Sammenligne tilbud
         tip: Gi alternativene like mye plass. Oppgi de samme egenskapene i samme rekkefølge i begge kortene.
         parts: Kort med lenker
+      - id: galleri
+        name: Bildegalleri
+        tip: Vis bilder som hjelper leseren å vurdere tilbudet.
+        parts: Overskrift og bildegalleri
   - title: Bygge tillit
     examples:
       - id: historie
@@ -63,7 +67,7 @@ groups:
         parts: Kategoritekst, overskrift og sekundær handling
       - id: kontroll
         name: Dokumentere kvalitet
-        tip: Forklar hva dere kontrollerer og hva kunden får. Fremhev det kunden selv må huske.
+        tip: Forklar hva dere kontrollerer og hva kunden får. Fremhev det kunden selv må huske. Tre bilder ved siden av hverandre viser beviset, og en lenke fører til mer.
         parts: Brødtekst og informasjonsmelding
   - title: Følge opp
     examples:
@@ -73,9 +77,9 @@ groups:
         parts: Dato, lenke og valgfritt sammendrag
       - id: utvalg
         name: Innholdskort med metadata
-        tip: Vis et utvalg med samme fakta på hvert kort. For kurs kan du vise dato og frist. La en egen lenke føre til hele oversikten.
+        tip: Vis et utvalg med samme fakta på hvert kort. For kurs kan du vise dato og frist. En kort merkelapp eller pris gjør sammenligningen raskere. La en egen lenke føre til hele oversikten.
         parts: Kort, nøkkelfakta og oversiktslenke
       - id: handling
         name: Neste steg
-        tip: Fortell hva leseren trenger å ha klart. Bruk én tydelig handling når valget allerede er tatt.
+        tip: Fortell hva leseren trenger å ha klart. Bruk én tydelig handling når valget allerede er tatt, og en sekundær handling når både skjema og telefon er ekte valg. En sterk eller mørk flate passer når dette er avslutningen.
         parts: Oppfordring og handlingslenke

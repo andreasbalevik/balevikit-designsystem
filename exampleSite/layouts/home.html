@@ -1,39 +1,54 @@
 {{ define "main" }}
 {{ partial "components/hero.html" (dict
-  "page" . "variant" "split" "description" .Description
+  "page" . "variant" "split"
+  "tone" "primary" "surface" "subtle"
+  "description" .Description
   "src" "images/example1.jpg" "alt" "Elva slynger seg mellom skogkledde åser"
-  "primary" (dict "label" "Se komponentene" "url" "/komponenter/")
-  "secondary" (dict "label" "Utforsk eksemplene" "url" "#landingssider")
+  "primary" (dict "label" "Se eksempelsidene" "url" "#landingssider")
+  "secondary" (dict "label" "Finn et mønster" "url" "/patterns/")
 ) }}
 
 {{ partial "components/card-section.html" (dict
-  "id" "landingssider" "title" "Tre måter å bygge en landingsside på"
+  "id" "landingssider" "tone" "neutral" "surface" "default"
+  "title" "Hva skal besøkende gjøre?"
   "items" (slice
     (dict "title" "Fototur langs elva" "url" "/fototur/" "icon" "photo"
-      "description" "Et stort bilde setter scenen. Lenger ned finner du ut hva du trenger til turen.")
+      "badge" "Utforske"
+      "description" "Se hva du trenger på turen, og prøv en fotoøvelse med mobilen.")
     (dict "title" "Sykkelverksted" "url" "/sykkelverksted/" "icon" "cog-6-tooth"
+      "badge" "Velge hjelp"
       "description" "Velg hva sykkelen trenger hjelp med, og beskriv problemet for verkstedet.")
     (dict "title" "Industriverksted" "url" "/industri/" "icon" "check-badge"
+      "badge" "Vurdere et tilbud"
       "description" "Sjekk kapasiteten, se hvordan en reservedel blir til og be om pris.")
   )
 ) }}
 
 {{ partial "components/text-image.html" (dict
-  "page" . "title" "Hva skjer når bildet blir smalere?"
-  "description" "I et bredt bilde ser du hele elveløpet. I et tett utsnitt kommer krusningene i vannet fram. Sammenlign utsnittene før du velger bilde til en forside eller et kort."
-  "src" "images/photo-walk/water-detail.jpg" "alt" "Detalj av vannet i elva"
-  "imageSide" "left" "tinted" true
+  "page" . "id" "skann" "tone" "support" "surface" "tinted"
+  "title" "Hvilken del av bildet forteller historien?"
+  "description" "Øverst på siden ser du hvor elva renner. Her ser du hvordan vannet beveger seg. Prøv ulike utsnitt før du velger bilde til en smal skjerm."
+  "src" "images/photo-walk/water-detail.jpg" "alt" "Krusninger i elva"
+  "imageSide" "left"
   "primary" (dict "label" "Sammenlign bildeutsnitt" "url" "/bilder/")
 ) }}
 
-{{ partial "components/text-section.html" (dict
-  "id" "om-verkstedet" "variant" "columns" "title" "Én profil for hele nettstedet"
-  "description" "Fargene og skrifttypen i temaverkstedet kommer fra en felles profil i Designsystemet. Når du endrer profilen, følger både knappene, kortene og resten av sidene med."
+<div id="om-verkstedet"></div>
+{{ partial "patterns/render.html" (dict
+  "pattern" "steg" "page" .
+  "id" "kom-i-gang" "tone" "neutral" "surface" "default"
+  "title" "Prøv to fargeprofiler på samme side"
+  "items" (slice
+    "Velg Verksted i [menyen «Vis tema»](#profile) øverst på siden."
+    "Se hvordan fargene og hjørnene på knappene endrer seg."
+    "Bytt tilbake til Fjord og sammenlign [fargeflatene i katalogen](/komponenter/#flater)."
+  )
 ) }}
 
 {{ partial "components/cta.html" (dict
-  "id" "velg-oppgave" "title" "Prøv komponentene selv"
-  "description" "Bruk Tab for å følge lenkene, eller prøv å lage et e-postutkast med testdata."
+  "id" "velg-oppgave" "tone" "primary" "surface" "strong"
+  "title" "Kan du fylle ut skjemaet med tastaturet?"
+  "description" "Bruk Tab for å gå fra felt til felt. La et felt stå tomt og se hvordan skjemaet viser hva som mangler."
   "primary" (dict "label" "Prøv kontaktskjemaet" "url" "/komponenter/#kontakt")
   "secondary" (dict "label" "Se feil og fokus" "url" "/komponenter/#tilstander")
 ) }}

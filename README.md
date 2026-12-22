@@ -33,11 +33,11 @@ See [the complete home layout](exampleSite/layouts/home.html) for working Hugo c
 
 | Partial | Options |
 | --- | --- |
-| `hero.html` | Use `text` for a solid surface or `split` for a side image. Set `dark` to true on either for the dark profile. Use `background` for a solid text panel or `overlay` for text directly on a dimmed photograph. Set `tall` to true on `overlay` for more space above the text. All image variants require `src`. Background photos are decorative. Pass `page` for a title fallback, `sectionHeading` for an h2, and optional `primary` and `secondary` actions. Existing image and banner calls retain their original layouts. |
-| `text-image.html` | Requires `description` and `src`. Choose `imageSide` of `left` or `right` (default). Text comes first on mobile. Set `portrait: true` for a small circular portrait. Optional `tinted` surface and `primary` action. |
-| `text-section.html` | Requires `description`. Choose `variant` of `left` (default), `center` or `columns` for a heading beside the text. |
-| `card-section.html` | Pass `items` as a slice of standard card dictionaries. Each needs a title and can include an image or icon. The section sets card headings to h3. |
-| `cta.html` | Requires `primary` or `secondary`, or both. Add `eyebrow` for a short category above the heading. |
+| `hero.html` | Use `text` for a solid surface or `split` for a side image. Set `tone` and `surface` (below) on any variant. `dark: true` still selects primary / dark, and `tinted: true` still selects support / tinted. Use `background` for a solid text panel or `overlay` for text directly on a dimmed photograph. Set `tall` to true on `overlay` for more space above the text. All image variants require `src`. Background photos are decorative. Optional `eyebrow` (small label), `highlights` (a trust strip of text or `{text, icon}`), and on `split` a `frame` plus `caption` around the photo. Pass `page` for a title fallback, `sectionHeading` for an h2, and optional `primary` and `secondary` actions. Existing image and banner calls retain their original layouts. |
+| `text-image.html` | Requires `description` and `src`. Choose `imageSide` of `left` or `right` (default). Text comes first on mobile. Set `portrait: true` for a small circular portrait. Optional `eyebrow`, `points` (strings or `{text, icon}`), image `caption`, `tone` / `surface`, and `primary` action. `tinted: true` remains support / tinted. |
+| `text-section.html` | Requires `description`. Choose `variant` of `left` (default), `center` or `columns` for a heading beside the text. Optional `tone` and `surface`. |
+| `card-section.html` | Pass `items` as a slice of standard card dictionaries. Each needs a title and can include an image or icon, plus optional `badge` and `price` pills. A linked card shows a quiet arrow and underlines the title on hover. Optional section `eyebrow`, `tone` and `surface`. The section sets card headings to h3. |
+| `cta.html` | Requires `primary` or `secondary`, or both, for a dual action. Add `eyebrow` for a short category above the heading. Optional `tone` and `surface`. With neither `tone`, `surface` nor a legacy flag, the band stays support / tinted. |
 
 Pass `page` for page resources and `alt` for informative images. Use `components/photo-opening.html` for a full-width banner and `components/task-links.html` for task shortcuts.
 
@@ -54,10 +54,32 @@ The following theme partials take a non-empty `items` slice. The calling layout 
 | Partial | Each item |
 | --- | --- |
 | `components/link-list.html` | `label` and `url` |
-| `components/facts.html` | `label` and `value` as text |
-| `components/steps.html` | Plain text in reading order |
+| `components/facts.html` | `label` and `value` as text. Optional `icon` and `url` (a `.facts-link`). Set `cards: true` for a card grid with a primary-tinted icon chip. |
+| `components/steps.html` | Text in reading order. Markdown links are rendered, so a step can point straight at a booking or a form. |
 | `components/details-group.html` | `question` and `answer` as text |
 | `components/content-list.html` | `title` and `url`, optional `description` and ISO date (`YYYY-MM-DD`). Supply items in display order. |
+
+### Surfaces
+
+Every landing section reads `tone` and `surface` from one partial, `layouts/partials/layout/section-attrs.html`. Colours are Digdir semantic tokens (`data-color`, `data-surface`, and `data-color-scheme="dark"`). No section background uses a hex value.
+
+| `surface` | What it paints |
+| --- | --- |
+| `default` | `background-default` |
+| `subtle` | `background-tinted` |
+| `tinted` | `surface-tinted` |
+| `strong` | `base-default` with `base-contrast` text. Buttons and links switch to the contrast pair. |
+| `dark` | Dark scheme, `surface-tinted`, with the same button and link contrast. |
+
+`tone` is `neutral`, `primary` or `support`. On a strong or dark band, primary and secondary buttons and `.ds-link` take their colours from the section so the label stays WCAG AA against the band. Cards inside the band keep their own surface.
+
+Existing content keeps working:
+
+- `tinted: true` is support / tinted.
+- `dark: true` is primary / dark.
+- `quiet: true` on facts still drops the band, uses the smaller heading and a hairline.
+
+Choose surfaces to group related content and draw attention to the next decision. Use a strong or dark band when it improves emphasis. Check the rendered contrast and rhythm at narrow and wide widths.
 
 The [reader questions and guidance](data/patterns.yaml) belong to the theme. The [renderer](layouts/partials/patterns/render.html) only accepts known patterns. The [catalogue](exampleSite/content/patterns.md) maps IDs to example pages. Each snippet in `exampleSite/layouts/partials/patterns/` calls the same renderer as the customer. Add new examples there and reuse components before extending the renderer. Use the theme selector above the header to compare the generated Fjord and Verksted profiles.
 
@@ -76,6 +98,7 @@ layout: landing
 title: Sykkelservice
 description: Avtal innlevering før du kommer.
 opening:
+  variant: text
   primary: {label: Se hva du trenger, url: "#levering"}
 sections:
   - pattern: steg
@@ -92,13 +115,18 @@ The opening uses the page title and description and accepts text (default), spli
 | Pattern | Fields |
 | --- | --- |
 | budskap, malgrupper | Text hero options. Supply audiences for malgrupper. |
-| bilde | Text-image options including src, alt and description |
+| galleri | images with src and alt from assets or the page bundle. Optional description and carousel preset. |
+| bilde | Text-image options including src, alt, description, optional eyebrow, points and caption |
 | oppgaver | id and items with title, url and optional icon and description |
-| valg, snarveier, utvalg | Card-section items. Use navigation for shortcuts and metadata for facts. |
-| fakta, steg, svar, aktuelt, mest-brukt | items for facts, steps, details-group, content-list or link-list respectively |
+| valg, snarveier, utvalg | Card-section items. Use navigation for shortcuts, metadata for facts, and badge or price for a short pill. |
+| fakta, steg, svar, aktuelt, mest-brukt | items for facts (optional icon, url, cards), steps (markdown links), details-group, content-list or link-list |
 | lenker | groups with title and link-list items |
-| historie | items containing paragraphs in reading order |
-| kontroll | description and notice text |
-| handling, sentrert | CTA options with a primary or secondary action |
+| historie | items containing paragraphs in reading order. Defaults to neutral / strong. |
+| kontroll | description, notice, optional images (three across from the small breakpoint) and url |
+| handling, sentrert | CTA options with a primary action, a secondary action, or both |
+
+Any section can set `tone` and `surface`. `tinted: true` and `dark: true` still resolve as above.
 
 Run `npm run design:generate`, `npm run build` and `python3 tests/build.py` in exampleSite. The same checker accepts a customer's built public directory. Check real tasks, profile, imagery, mobile layout, keyboard and external integrations in the browser separately.
+
+For the optional button contrast test, install Python Playwright and its Chromium browser. Serve the example site with `npm run dev` and run `python3 tests/contrast.py http://localhost:1313/`. The test checks both profiles and all three tones on strong and dark surfaces in normal, hover and active states.

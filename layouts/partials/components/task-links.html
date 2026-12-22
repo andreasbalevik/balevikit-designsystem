@@ -3,7 +3,7 @@
 {{ if or (not .id) (not .heading) (not .items) }}
   {{ errorf "components/task-links.html requires id, heading and items" }}
 {{ end }}
-<section id="{{ .id }}" aria-labelledby="{{ .id }}-heading" class="bg-surface text-on-surface">
+<section {{ partial "layout/section-attrs.html" (merge . (dict "defaultTone" "support" "defaultSurface" "tinted")) | safeHTMLAttr }} aria-labelledby="{{ .id }}-heading">
   <div class="container">
     <h2 id="{{ .id }}-heading" class="ds-heading wrap-anywhere text-balance" data-size="lg">{{ .heading }}</h2>
     {{ with .description }}<p class="ds-paragraph mt-3 max-w-2xl">{{ . }}</p>{{ end }}

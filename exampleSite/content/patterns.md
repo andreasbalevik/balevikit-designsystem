@@ -15,6 +15,7 @@ pages:
   svar: industri
   fakta: industri
   valg: fototur
+  galleri: fototur
   historie: industri
   sentrert: industri
   kontroll: industri
