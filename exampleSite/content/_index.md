@@ -1,6 +1,6 @@
 ---
 title: "Balevikit temaverksted"
-description: "Bygg en nettside med ferdige seksjoner fra Balevikit og komponenter fra Digdirs designsystem."
+description: "Se hvordan du kan kombinere bilder, farger og komponenter fra Digdirs designsystem på tre ulike nettsider."
 ---
 
 Se [komponentoversikten](/komponenter/) for byggeklosser, feiltilstander og tastaturfokus.

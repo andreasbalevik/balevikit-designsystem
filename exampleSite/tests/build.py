@@ -7,3 +7,5 @@ from tempfile import TemporaryDirectory
 with TemporaryDirectory() as dest:
     subprocess.run(["npm", "run", "build", "--", "--destination", dest], check=True)
     subprocess.run([sys.executable, Path(__file__).with_name("check.py"), dest], check=True)
+
+subprocess.run([sys.executable, Path(__file__).with_name("sections.py")], check=True)

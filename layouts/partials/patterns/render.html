@@ -14,6 +14,22 @@
   {{ partial "components/text-image.html" (merge . (dict "imageSide" (or .imageside .imageSide "right"))) }}
 {{ else if in (slice "handling" "sentrert") $name }}
   {{ partial "components/cta.html" . }}
+{{ else if eq $name "galleri" }}
+  {{ if not .images }}{{ errorf "galleri requires images" }}{{ end }}
+  {{ range .images }}
+    {{ if not .src }}
+      {{ errorf "galleri: each image requires src" }}
+    {{ else if not (or ($.page.Resources.GetMatch .src) (resources.GetMatch .src)) }}
+      {{ errorf "galleri: missing image %q" .src }}
+    {{ end }}
+  {{ end }}
+  <section {{ partial "layout/section-attrs.html" . | safeHTMLAttr }}>
+    <div class="container">
+      <h2 class="ds-heading mb-5" data-size="lg">{{ .title }}</h2>
+      {{ with .description }}<p class="ds-paragraph mb-6 max-w-2xl">{{ . }}</p>{{ end }}
+      {{ partial "components/images/carousel.html" . }}
+    </div>
+  </section>
 {{ else if eq $name "lenker" }}
   {{ if not .groups }}{{ errorf "lenker requires groups" }}{{ end }}
   <section {{ partial "layout/section-attrs.html" . | safeHTMLAttr }}>

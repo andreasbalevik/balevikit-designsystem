@@ -49,9 +49,9 @@
   {{- errorf "section surface: tone must be neutral, primary or support; got %q" $tone -}}
 {{- end -}}
 {{- $attrs := slice -}}
-{{- with .id }}{{ $attrs = $attrs | append (printf "id=%q" .) }}{{ end -}}
+{{- with .id }}{{ $attrs = $attrs | append (printf `id="%s"` (. | htmlEscape)) }}{{ end -}}
 {{- with $tone }}{{ $attrs = $attrs | append (printf "data-color=%q" .) }}{{ end -}}
 {{- with $surface }}{{ $attrs = $attrs | append (printf "data-surface=%q" .) }}{{ end -}}
 {{- if eq $surface "dark" }}{{ $attrs = $attrs | append "data-color-scheme=\"dark\"" }}{{ end -}}
-{{- with .class }}{{ $attrs = $attrs | append (printf "class=%q" .) }}{{ end -}}
+{{- with .class }}{{ $attrs = $attrs | append (printf `class="%s"` (. | htmlEscape)) }}{{ end -}}
 {{- return delimit $attrs " " -}}

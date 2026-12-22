@@ -23,8 +23,12 @@
 {{ $images := .images }}
 {{ $preset := .preset }}
 
-{{/* Unique ID per carousel instance, based on first image src */}}
+{{/* Keep IDs distinct when two galleries on the page share their first photo. */}}
 {{ $id := printf "c%s" (md5 (index $images 0).src) }}
+{{ with .page }}
+  {{ .Store.Add "carouselCount" 1 }}
+  {{ $id = printf "%s-%d" $id (.Store.Get "carouselCount") }}
+{{ end }}
 {{ $modalId := printf "%s-modal" $id }}
 {{ $fullscreenId := printf "%s-fullscreen" $id }}
 
@@ -51,7 +55,7 @@
             <div class="duration-700 ease-in-out w-full h-full shrink-0 snap-start" data-carousel-item>
                 {{ if $preset }}
                     {{ partial "components/images/image.html" (dict
-                        "src" $image.src
+                        "page" $.page "src" $image.src
                         "alt" $image.alt
                         "preset" $preset
                         "imgClass" "w-full h-full object-cover"
@@ -62,6 +66,7 @@
                             {{ partial "components/icon.html" (dict "name" "arrow-path" "class" "size-12 shrink-0 text-gray-700 animate-spin motion-reduce:animate-none") }}
                         </div>
                         {{ $img := resources.GetMatch $image.src }}
+                        {{ with $.page }}{{ with .Resources.GetMatch $image.src }}{{ $img = . }}{{ end }}{{ end }}
                         {{ if $img }}
                             {{ $imgProcessed := $img.Resize "1400x webp q85" }}
                             <img class="max-w-full max-h-full h-auto w-auto object-contain relative z-10"
@@ -114,6 +119,7 @@
                                 {{ partial "components/icon.html" (dict "name" "arrow-path" "class" "size-16 shrink-0 text-white/50 animate-spin motion-reduce:animate-none") }}
                             </div>
                             {{ $img := resources.GetMatch $image.src }}
+                            {{ with $.page }}{{ with .Resources.GetMatch $image.src }}{{ $img = . }}{{ end }}{{ end }}
                             {{ if $img }}
                                 {{ $imgLarge := $img.Resize "1920x webp q90" }}
                                 <img class="max-w-full max-h-full h-auto w-auto object-contain relative z-10"

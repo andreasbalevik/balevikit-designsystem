@@ -23,7 +23,7 @@
   {{ $ctx = merge . (dict "dark" false "tinted" false) }}
 {{ end }}
 {{ $ctx = merge $ctx (dict "class" $layout) }}
-<header {{ partial "layout/section-attrs.html" $ctx | safeHTMLAttr }}>
+<header data-hero-variant="{{ .variant }}" {{ partial "layout/section-attrs.html" $ctx | safeHTMLAttr }}>
   {{ if or $background $overlay }}
     <div class="absolute inset-0 -z-10 [&>picture]:block [&>picture]:h-full {{ if $overlay }}hero-photo{{ if .tall }} hero-photo-tall{{ end }}{{ end }}">
       {{ partial "components/images/image.html" (merge $image (dict "preset" "hero" "alt" "" "imgClass" "block h-full w-full object-cover")) }}

@@ -79,7 +79,7 @@ Existing content keeps working:
 - `dark: true` is primary / dark.
 - `quiet: true` on facts still drops the band, uses the smaller heading and a hairline.
 
-A front page with several sections should vary the pair. Use at least one `strong` or `dark` band where the reader has to choose or act. `primary` and `support` are for those bands and for a light tint, not for every block.
+Choose surfaces to group related content and draw attention to the next decision. Use a strong or dark band when it improves emphasis. Check the rendered contrast and rhythm at narrow and wide widths.
 
 The [reader questions and guidance](data/patterns.yaml) belong to the theme. The [renderer](layouts/partials/patterns/render.html) only accepts known patterns. The [catalogue](exampleSite/content/patterns.md) maps IDs to example pages. Each snippet in `exampleSite/layouts/partials/patterns/` calls the same renderer as the customer. Add new examples there and reuse components before extending the renderer. Use the theme selector above the header to compare the generated Fjord and Verksted profiles.
 
@@ -98,6 +98,7 @@ layout: landing
 title: Sykkelservice
 description: Avtal innlevering før du kommer.
 opening:
+  variant: text
   primary: {label: Se hva du trenger, url: "#levering"}
 sections:
   - pattern: steg
@@ -114,6 +115,7 @@ The opening uses the page title and description and accepts text (default), spli
 | Pattern | Fields |
 | --- | --- |
 | budskap, malgrupper | Text hero options. Supply audiences for malgrupper. |
+| galleri | images with src and alt from assets or the page bundle. Optional description and carousel preset. |
 | bilde | Text-image options including src, alt, description, optional eyebrow, points and caption |
 | oppgaver | id and items with title, url and optional icon and description |
 | valg, snarveier, utvalg | Card-section items. Use navigation for shortcuts, metadata for facts, and badge or price for a short pill. |
@@ -126,3 +128,5 @@ The opening uses the page title and description and accepts text (default), spli
 Any section can set `tone` and `surface`. `tinted: true` and `dark: true` still resolve as above.
 
 Run `npm run design:generate`, `npm run build` and `python3 tests/build.py` in exampleSite. The same checker accepts a customer's built public directory. Check real tasks, profile, imagery, mobile layout, keyboard and external integrations in the browser separately.
+
+For the optional button contrast test, install Python Playwright and its Chromium browser. Serve the example site with `npm run dev` and run `python3 tests/contrast.py http://localhost:1313/`. The test checks both profiles and all three tones on strong and dark surfaces in normal, hover and active states.

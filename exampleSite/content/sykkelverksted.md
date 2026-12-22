@@ -1,5 +1,5 @@
 ---
 title: "Sykkelen klar til neste tur"
-description: "Velg riktig hjelp til sykkelen, enten det er ulyd i bremsene eller tid for en grundig gjennomgang."
+description: "Se hva vi kan undersøke, og avtal tid før du leverer sykkelen."
 layout: "landing-workshop"
 ---

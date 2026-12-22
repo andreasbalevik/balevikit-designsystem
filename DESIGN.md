@@ -30,4 +30,10 @@ Backwards compatible flags, applied only when `surface` is omitted:
 - `dark: true` → primary / dark (the previous dark hero)
 - `quiet: true` on facts → no band, smaller heading, hairline
 
-Vary the pair down the page. A front page with four or more sections should not sit on two greys. Keep one `strong` or `dark` band for the choice or the closing action, and use `primary` or `support` for a light tint around it. `default` is the quiet white rest.
+Choose surfaces to group related content and draw attention to the next decision. Use a strong or dark band when it improves emphasis. Check the rendered contrast and rhythm at narrow and wide widths.
+
+## Review the whole page
+
+Read the headings and actions in sequence. What decision does each section help the visitor make? Combine a shortcut grid with the answers when both fit on one screen. Keep useful facts near the decision, even if they appeared earlier.
+
+Compare a full-page view with the same journey on a phone. Check where image and text switch order, whether neighbouring sections compete, and whether the next action still belongs with its evidence. On the example home page the supporting tint connects the photo to its explanation. The stronger primary surface marks the hands-on test. Try both profiles, including hover, press and keyboard focus. Fix the weakest transition and check the journey again.

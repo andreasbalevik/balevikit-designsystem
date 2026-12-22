@@ -51,6 +51,10 @@ groups:
         name: Sammenligne tilbud
         tip: Gi alternativene like mye plass. Oppgi de samme egenskapene i samme rekkefølge i begge kortene.
         parts: Kort med lenker
+      - id: galleri
+        name: Bildegalleri
+        tip: Vis bilder som hjelper leseren å vurdere tilbudet.
+        parts: Overskrift og bildegalleri
   - title: Bygge tillit
     examples:
       - id: historie

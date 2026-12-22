@@ -25,16 +25,20 @@
   <div class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
     {{ range slice
       (dict "tone" "neutral" "surface" "default" "title" "Nøytral, standard" "text" "Hvit flate til vanlig innhold. Tekst og lenke bruker profilens nøytrale farge.")
-      (dict "tone" "primary" "surface" "subtle" "title" "Primær, svak" "text" "Et svakt grønt skjær skiller åpningen fra kortene under, uten å rope.")
+      (dict "tone" "primary" "surface" "subtle" "title" "Primær, svak" "text" "En lys nyanse av primærfargen skiller innledningen fra resten av siden.")
       (dict "tone" "support" "surface" "tinted" "title" "Støtte, tonet" "text" "Den tonede støttefargen er den samme flaten som eldre tinted-seksjoner.")
-      (dict "tone" "primary" "surface" "strong" "title" "Primær, sterk" "text" "Et mettet band med lys tekst. Knappen snur kontrasten så den fortsatt er lesbar.")
-      (dict "tone" "neutral" "surface" "dark" "title" "Nøytral, mørk" "text" "Mørk flate til et tydelig skille. Samme uttrykk som dark: true på en hero.")
+      (dict "tone" "primary" "surface" "strong" "title" "Primær, sterk" "text" "Knappen bytter farger slik at du kan lese teksten mot den sterke bakgrunnen.")
+      (dict "tone" "neutral" "surface" "dark" "title" "Nøytral, mørk" "text" "En mørk bakgrunn gir et tydelig skille før neste del av siden.")
+      (dict "tone" "support" "surface" "strong" "title" "Støtte, sterk" "text" "Sammenlign tekstfargen her med den på den sterke primærflaten. Profilen avgjør om teksten blir lys eller mørk.")
     }}
       <div {{ partial "layout/section-attrs.html" . | safeHTMLAttr }} class="flex h-full flex-col items-start gap-5 rounded-lg p-6 lg:p-9">
         <h3>{{ .title }}</h3>
         <p class="ds-paragraph">{{ .text }}</p>
         <a href="/bilder/" class="ds-link mt-auto">Se bildeutsnitt</a>
-        {{ partial "components/action-link.html" (dict "label" "Se kortene" "url" "#kort") }}
+        <div class="flex flex-wrap gap-3">
+          {{ partial "components/action-link.html" (dict "label" "Se kortene" "url" "#kort") }}
+          {{ partial "components/action-link.html" (dict "label" "Se varianter" "url" "#hero" "variant" "secondary") }}
+        </div>
       </div>
     {{ end }}
   </div>
@@ -48,7 +52,9 @@
   <div class="space-y-8">
     {{ partial "components/hero.html" (merge $photo (dict
       "variant" "split" "title" "Bilde ved siden av teksten"
-      "description" "På forsiden står bildet ved siden av teksten på en lys sandfarget flate. På mobil kommer teksten først."
+      "frame" true "caption" "Elva mellom skogkledde åser"
+      "highlights" (slice "Bredt utsnitt" "Tekst først på mobil")
+      "description" "På forsiden står bildet ved siden av teksten på en lys flate. På mobil kommer teksten først."
       "primary" (dict "label" "Se forsiden" "url" "/") "secondary" $photos
     )) }}
     {{ partial "components/hero.html" (merge $base (dict

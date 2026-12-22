@@ -425,8 +425,8 @@ dialog::backdrop {
   --dsc-button-background--hover: var(--bv-strong-fill-subtle);
   --dsc-button-background--active: var(--bv-strong-fill-subtle);
   --dsc-button-color: var(--bv-link);
-  --dsc-button-color--hover: var(--bv-link);
-  --dsc-button-color--active: var(--bv-link);
+  --dsc-button-color--hover: var(--bv-strong-ink);
+  --dsc-button-color--active: var(--bv-strong-ink);
   --dsc-button-border-color: var(--bv-link);
 }
 

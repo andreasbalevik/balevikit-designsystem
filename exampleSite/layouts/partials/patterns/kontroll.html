@@ -2,12 +2,6 @@
   "pattern" "kontroll" "page" .
   "title" "Hvordan vet du at delen passer?"
   "description" "Vi måler delen mot tegningen før den forlater verkstedet. Målerapporten viser både målene du bestilte og målene vi fikk."
-  "images" (slice
-    (dict "src" "images/example1.jpg" "alt" "Elva i dalen, brukt som eksempel på et dokumentert motiv")
-    (dict "src" "images/photo-walk/water-detail.jpg" "alt" "Nærbilde av vannet i elva")
-    (dict "src" "images/photo-walk/river-portrait.jpg" "alt" "Elva sett i høydeformat")
-  )
+  "id" (cond (eq .Layout "landing-industry") "kontroll" "") "tone" "support" "surface" "subtle"
   "notice" "Trenger du materialsertifikat i tillegg? Be om det når du bestiller."
-  "url" "/bilder/"
-  "linkLabel" "Se hvordan bilder beskjæres"
 ) }}
