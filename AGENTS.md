@@ -1,0 +1,11 @@
+# Working with Balevikit
+
+Use the guides shipped with the installed theme revision. In a customer project, read the site's AGENTS.md, DESIGN.md and BRIEF.md when present. Preserve customer facts, languages, integrations and intentional design choices. Flag conflicts before changing an agreed requirement.
+
+- For layout and visual changes, follow [DESIGN.md](DESIGN.md). Check [README.md](README.md) and [the pattern catalogue](data/patterns.yaml) before adding custom markup. Prefer shared components and the site's Digdir profile.
+- Before writing, rewriting or translating reader-facing text, follow [writing-content.md](writing-content.md), including its whole-page review. Include controls, metadata and alternative text.
+- For upgrades, compare the installed and target revisions, including [CHANGELOG.md](CHANGELOG.md) and both guides. Check local overrides and affected pages. Keep optional patterns optional.
+
+Build the affected site and check changed pages at narrow and wide widths, including contrast, keyboard navigation and the main visitor task. Report gaps and intentional exceptions.
+
+When changing this theme, update the relevant guide and record customer-visible changes under Unreleased in CHANGELOG.md. Distinguish inherited effects, required migration and optional editorial or design review. Move entries under the release tag or commit range when released.

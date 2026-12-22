@@ -130,3 +130,7 @@ Any section can set `tone` and `surface`. `tinted: true` and `dark: true` still 
 Run `npm run design:generate`, `npm run build` and `python3 tests/build.py` in exampleSite. The same checker accepts a customer's built public directory. Check real tasks, profile, imagery, mobile layout, keyboard and external integrations in the browser separately.
 
 For the optional button contrast test, install Python Playwright and its Chromium browser. Serve the example site with `npm run dev` and run `python3 tests/contrast.py http://localhost:1313/`. The test checks both profiles and all three tones on strong and dark surfaces in normal, hover and active states.
+
+## Customer site upgrades
+
+Point the site's root AGENTS.md to [the installed theme instructions](AGENTS.md) under `themes/balevikit-designsystemet/`. Keep customer decisions in the site. Review [changes for customer sites](CHANGELOG.md) alongside the actual guide and component differences. With `p-balevikit`, request a read-only audit, a technical upgrade or an upgrade with design and content adaptation.
