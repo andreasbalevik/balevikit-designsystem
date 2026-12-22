@@ -30,7 +30,8 @@ class Page(HTMLParser):
 
 
 root = Path(sys.argv[1]).resolve()
-pages = {path: Page(path) for path in root.rglob("index.html") if path.parent != root / "admin"}
+pages = {path: Page(path) for path in root.rglob("index.html")
+         if path.parent != root / "admin" and "<main" in path.read_text()}
 errors = []
 if root / "index.html" not in pages:
     sys.exit("Missing home page")

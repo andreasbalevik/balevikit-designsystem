@@ -1,0 +1,6 @@
+{{ if in (slice "pattern-catalog" "pattern-doc") .Layout }}
+  {{ $css := resources.Get "catalog/docs.css" | minify | fingerprint }}
+  {{ $js := resources.Get "catalog/docs.js" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <script defer src="{{ $js.RelPermalink }}"></script>
+{{ end }}

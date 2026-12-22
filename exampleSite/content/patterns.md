@@ -1,7 +1,7 @@
 ---
-title: Patterns
+title: Mønsterbibliotek
 layout: pattern-catalog
-description: Hva trenger leseren? Velg et mønster, se eksemplet og hent Hugo-koden.
+description: Finn en seksjon som passer til det leseren skal gjøre. Sammenlign bruksområder, prøv eksemplene og hent koden.
 
 pages:
   budskap: industri
@@ -11,6 +11,9 @@ pages:
   snarveier: industri
   mest-brukt: sykkelverksted
   lenker: fototur
+  lenkenett: veiviser
+  lenkespalter: veiviser
+  hovedvalg: veiviser
   steg: industri
   svar: industri
   fakta: industri
@@ -19,6 +22,10 @@ pages:
   historie: industri
   sentrert: industri
   kontroll: industri
+  hovedsak: fotoguide
+  bildetema: fotoguide
+  bildeliste: fotoguide
+  kalender: fotoguide
   aktuelt: industri
   utvalg: /
   handling: sykkelverksted

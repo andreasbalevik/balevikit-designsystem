@@ -1,4 +1,4 @@
-{{ partial "patterns/render.html" (dict
+{{ $tasks := dict
   "pattern" "oppgaver" "page" .
   "id" "sykkelhjelp" "title" "Hva trenger sykkelen?"
   "items" (slice
@@ -9,4 +9,13 @@
     (dict "title" "Få hjelp med elsykkel" "icon" "question-mark-circle" "url" "/sykkelverksted/#elsykkel"
       "description" "Motoren kobler ut i motbakker.")
   )
-) }}
+}}
+{{ partial "patterns/render.html" $tasks }}
+<div class="container py-6!">
+  {{ range slice (dict "variant" "open" "label" "Vis de samme oppgavene uten kortrammer") (dict "variant" "rows" "label" "Vis de samme oppgavene i rader") }}
+    <details class="ds-details">
+      <summary>{{ .label }}</summary>
+      <div>{{ partial "patterns/render.html" (merge $tasks (dict "id" (printf "sykkelhjelp-%s" .variant) "variant" .variant)) }}</div>
+    </details>
+  {{ end }}
+</div>

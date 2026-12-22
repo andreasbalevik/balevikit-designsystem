@@ -39,6 +39,6 @@ name = 'Bilder'
 pageRef = '/bilder'
 weight = 2
 [[menus.main]]
-name = 'Patterns'
+name = 'Mønstre'
 pageRef = '/patterns'
 weight = 3

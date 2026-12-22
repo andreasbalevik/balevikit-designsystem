@@ -45,6 +45,58 @@ Start with the real heading, longest useful description, photograph and next act
 | Rhythm | The change from comparing options to checking details is visible at a glance. | Try a change in grouping, alignment or surface. Related sections can share a colour. Avoid a series of equally prominent bands. |
 | Icons | A familiar symbol helps someone find a topic. The text makes sense on its own. | Give the symbol its own space next to a multiline group. Compare with plain text when the symbols look alike. |
 
+### Choose a structure for each decision
+
+Keep the same words, links and item order while comparing structures. Then hold the structure still and try another photograph. Record which change made it easier to recognise the offer or find the next action.
+
+| Decision | Structures available in the catalogue | How to choose |
+| --- | --- | --- |
+| Recognise the offer | `text`, `split`, `background`, `overlay` | Use text when the task is clear. Give the photograph space when the place or result is the reason to choose. Use a separate panel when the subject competes with text. |
+| Find a task | `oppgaver` as cards, `open` or `rows` | Cards separate alternatives. Open groups keep related choices together. Rows align each task with its explanation. |
+| Compare facts | `fakta` as cards, an open group or an open group with `iconPosition: beside` | Keep units beside values. Put the icon beside multiline content. Use cards when each fact needs a distinct boundary. |
+| Explore a result | `bilde`, `galleri`, `historie` | Use one captioned subject, several views or a documented sequence depending on the evidence. |
+
+Adjacent sections may share a structure. Keep comparable items aligned and let the subjects distinguish them. Check the subject and the link at phone and wide widths. If a crop loses essential information, change the crop or move the image beside the text. Keep essential meaning in text when using decorative backgrounds.
+
+### Decide whether the catalogue needs a new pattern
+
+Describe the reader's decision and the elements that must stay together. Compare the closest example in the catalogue with the proposed section using the same content. Then try a different photograph in the same layout to see how much of the difference comes from the subject.
+
+- **Reuse** the pattern when changing the content or crop is enough. Try a different sequence of existing sections when the problem is the journey.
+- **Add a variant** when the task and relationships stay the same but the presentation changes. The same tasks can use cards or rows in `oppgaver`.
+- **Add a section composition** when readers need a different relationship. A single list becomes `lenkespalter` when each topic needs its own heading, overview action and entries with deadlines. Reuse the link components.
+- **Add a component** only when the existing parts cannot express the required behaviour or semantics.
+
+For a catalogue addition, document the closest alternative and the condition that changes the choice. Show the section in a complete page and review both transitions at narrow and wide widths. Follow [the catalogue workflow](README.md#maintaining-the-pattern-catalogue).
+
+### Compose a group of links
+
+Decide what the reader needs to distinguish before choosing the frame. Compare the examples on `/veiviser/` in the example site.
+
+| Reader needs | Pattern | Keep together |
+| --- | --- | --- |
+| Recognise a familiar name | `lenkenett` | One heading and a flat set of links in reading order |
+| See which list a deadline belongs to | `lenkespalter` | Group heading and overview link, then each item and its note |
+| Understand two or three independent routes | `snarveier` | Short title, explanation and navigation arrow |
+| Compare options using the same facts | `utvalg` | Heading, optional overview link and cards with consistent metadata |
+| Start with one recommended route | `hovedvalg` | One explanatory card beside lighter alternatives |
+
+Let groups grow independently when a title wraps. Stack whole groups on narrow screens. Compare the longest link and its note with the next item. Keep the overview action with the group it opens.
+
+### Let the subject determine the structure
+
+Compare the sections on `/fotoguide/` with the same three photographs. Choose `hovedsak` when one story deserves a larger image and its own introduction. Use `bildetema` when a photograph identifies a group of destinations. Use `bildeliste` for peers when the reader needs to scan titles. If the next decision is about availability, let a date block lead each row with `kalender`. Keep the date, time and place together at phone width. Use `aktuelt` for a publication date with less visual emphasis.
+
+Check the focal point at thumbnail size, the reading order in one column and the longest heading at 200% zoom. The section examples use fictional event dates and local photographs. The research notes in `hugo-design-patterns-research/content/seksjonskomposisjoner.md` distinguish observations from these adaptations.
+
+### Review a transition
+
+Read three neighbouring sections together. Name the decision that changes, the visual cue that stays and the cue that changes. For example, keep the left edges of service and news cards aligned, replace icons with photographs and let dates lead the event rows that follow.
+
+At phone width, check whether the last item still belongs visually to its own group. Compare the space inside that group with the pause before the next heading. A change of surface may already mark the boundary. Adjust one cue at a time and keep the original if it reads more clearly.
+
+Research v4 examined seven selected transitions on four sites. Each showed more space after the group than between rows. The ratios varied across sites and widths. Use this as a review question. Keep the existing spacing scale. See `hugo-design-patterns-research/content/versjoner/v4/komposisjon.md` for the measurements and limits.
+
 ### Two ways to compose a journey
 
 **A stay by the fjord.** Let a wide view establish the place. Give camping and cabins equal image areas with distinct subjects. Use a shared heading and surface for facts that apply to both. If the price wraps awkwardly in four narrow columns, compare two columns using the same facts. Keep each choice with its own action when the columns collapse.

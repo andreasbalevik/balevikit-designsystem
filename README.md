@@ -43,7 +43,7 @@ Pass `page` for page resources and `alt` for informative images. Use `components
 
 ### Patterns
 
-Open `/patterns/` to choose a composition by reader need. The catalogue renders each example and displays the source of that same partial. Copy the snippet into a page layout, replace the example text, links and images, and keep IDs unique. Use the landing opening for the page title. Patterns within the page use section headings.
+Open `/patterns/` to choose a composition by reader need. Each pattern has an overview, source and accessibility guidance at `/patterns/<id>/`, `/patterns/<id>/kode/` and `/patterns/<id>/tilgjengelighet/`. The example site's content adapter builds those pages from the catalogue. Add a matching entry to `exampleSite/data/pattern_docs.yaml` with a use case, alternative ID, decision criterion and concrete check. Existing fragment URLs still point to their entries and open the overview with JavaScript. Copy the snippet into a page layout, replace the example text, links and images, and keep IDs unique. Use the landing opening for the page title. Patterns within the page use section headings.
 
 Use `eyebrow` above a hero title. For an audience choice, pass `audiences` to the text hero as a slice of cards with `title`, `url` and optional `description`. It uses the same `navigation` cards as the light shortcut example.
 
@@ -81,7 +81,14 @@ Existing content keeps working:
 
 Choose surfaces to group related content and draw attention to the next decision. Use a strong or dark band when it improves emphasis. Check the rendered contrast and rhythm at narrow and wide widths.
 
-The [reader questions and guidance](data/patterns.yaml) belong to the theme. The [renderer](layouts/partials/patterns/render.html) only accepts known patterns. The [catalogue](exampleSite/content/patterns.md) maps IDs to example pages. Each snippet in `exampleSite/layouts/partials/patterns/` calls the same renderer as the customer. Add new examples there and reuse components before extending the renderer. Use the theme selector above the header to compare the generated Fjord and Verksted profiles.
+The [reader questions and guidance](data/patterns.yaml) belong to the theme. The [renderer](layouts/partials/patterns/render.html) only accepts known patterns. The [catalogue](exampleSite/content/patterns.md) maps IDs to example pages. See the [photo guide](exampleSite/content/fotoguide.md) for the four editorial patterns. They accept an optional section description and an optional `all` link with label and url. The link compositions share their YAML with [the complete guide page](exampleSite/content/veiviser.md) at `/veiviser/`. Use the theme selector above the header to compare the generated Fjord and Verksted profiles.
+
+#### Maintaining the pattern catalogue
+
+1. Apply [the decision guide](DESIGN.md#decide-whether-the-catalogue-needs-a-new-pattern). Keep variants under the existing ID. For a new composition, choose a stable ID in the relevant reader group in `data/patterns.yaml`. Reuse components in the theme renderer.
+2. Map the ID to a complete example page in `exampleSite/content/patterns.md`. The preview and copyable YAML use the first matching entry in that page’s `sections`. If there is no matching entry, supply a working Hugo example in `exampleSite/layouts/partials/patterns/<id>.html`.
+3. In `exampleSite/data/pattern_docs.yaml`, explain the use case in `use`, link the closest alternative by ID in `other`, complete the phrase “Velg … når” in `when` and give a specific accessibility test in `check`. For example, verify that a wrapped link still reads together with its deadline.
+4. The content adapter generates Oversikt, Kode and Tilgjengelighet. Run `python3 tests/build.py` from `exampleSite/`. Check search, the alternative link, the copied example and the full page with a keyboard and at phone and desktop widths.
 
 Compare the three example pages at `/fototur/` (photography), `/sykkelverksted/` (task shortcuts) and `/industri/` (capabilities, process and a customer story). All three use fictional content.
 
@@ -117,11 +124,18 @@ The opening uses the page title and description and accepts text (default), spli
 | budskap, malgrupper | Text hero options. Supply audiences for malgrupper. |
 | galleri | images with src and alt from assets or the page bundle. Optional description and carousel preset. |
 | bilde | Text-image options including src, alt, description, optional eyebrow, points and caption |
-| oppgaver | id and items with title, url and optional icon and description. Set `variant: open` to group the title and description beside the icon without card borders. |
+| oppgaver | id and items with title, url and optional icon and description. Set `variant: open` to group the title and description beside the icon without card borders. Use `variant: rows` for one task per row, with the description below the link on phones and alongside it on wider screens. Omit the variant for cards. Compare the same items at `/patterns/oppgaver/`. |
 | valg, snarveier, utvalg | Card-section items. Use navigation for shortcuts, metadata for facts, and badge or price for a short pill. |
 | fakta | items with label, value and optional icon and url. Section options include `quiet`, `cards` and `iconPosition` as described above. |
 | steg, svar, aktuelt, mest-brukt | items for steps (markdown links), details-group, content-list or link-list |
 | lenker | groups with title and link-list items |
+| hovedsak | A lead with title, url, src, alt and optional description beside secondary items. Give each item a title and url, with optional src and alt, meta and description. |
+| bildetema | Two or three items with title, src, alt and links (label and url). Each image introduces a group of links. |
+| bildeliste | Items with title, url, src, alt and optional meta and description. |
+| kalender | Items with title, url and date (YYYY-MM-DD) in reading order. Use meta for time and venue and description for additional details. |
+| lenkenett | One title and a flat list of items with label and url. The links follow row order across up to three columns. |
+| lenkespalter | Two or three groups, each with title, items and optional all (label and url). Each item takes label, url and optional note for a deadline or condition. Group headings replace the section title. |
+| hovedvalg | One title, a lead card with title and url, and items with label and url for secondary choices. |
 | historie | items containing paragraphs in reading order. Defaults to neutral / strong. |
 | kontroll | description, notice, optional images (three across from the small breakpoint) and url |
 | handling, sentrert | CTA options with a primary action, a secondary action, or both |

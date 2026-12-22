@@ -1,0 +1,125 @@
+budskap:
+  use: Leseren trenger å forstå tilbudet og kan gå rett til neste steg.
+  other: malgrupper
+  when: ulike grupper skal videre til hver sin tjeneste.
+  check: Les overskriften og handlingslenken sammen. Forteller de hva som skjer etter klikket?
+malgrupper:
+  use: Hvilket tilbud som passer, avhenger av hvem leseren representerer.
+  other: oppgaver
+  when: samme person kan tilhøre flere grupper.
+  check: Sjekk at hvert mål har et selvstendig lenkenavn og bare ett stopp i tabulatorrekkefølgen.
+bilde:
+  use: Ett fotografi forklarer en situasjon eller et resultat bedre enn flere avsnitt.
+  other: galleri
+  when: flere utsnitt må sees i sammenheng.
+  check: Kontroller utsnittet på mobil. Beskriv det meningsbærende motivet i alternativteksten.
+oppgaver:
+  use: Leseren kjenner problemet, men kan trenge en forklaring for å velge riktig tjeneste.
+  other: lenkenett
+  when: navnene alene er nok til å velge.
+  check: Kontroller at hver forklaring følger sin egen lenke ved zoom. Prøv variantene med tastatur.
+snarveier:
+  use: To eller tre innganger er like viktige og trenger hver sin korte forklaring.
+  other: hovedvalg
+  when: én vei videre bør få tydelig prioritet.
+  check: Sjekk at hvert kort bare tar fokus én gang, og at fokusringen er synlig rundt hele valget.
+mest-brukt:
+  use: Et lite antall kjente lenker bør kunne leses raskt fra toppen og ned.
+  other: lenkenett
+  when: mange korte navn hører under samme overskrift.
+  check: Prøv den lengste lenken ved 200 % zoom. Pilen skal følge teksten uten å skjule ord.
+lenkenett:
+  use: Mange korte og likeverdige lenker svarer på det samme spørsmålet.
+  other: lenkespalter
+  when: hvert tema trenger sin egen overskrift og oversiktslenke.
+  check: Følg lenkene med Tab. Rekkefølgen skal gå radvis og være logisk også i én kolonne.
+lenkespalter:
+  use: Flere grupper har egne overskrifter, oversikter eller frister.
+  other: lenker
+  when: en enkel gruppering uten merknader er nok.
+  check: Kontroller at «Vis alle» får med gruppenavnet for skjermlesere, og at fristen følger rett etter riktig sak.
+hovedvalg:
+  use: Ett anbefalt valg trenger mer forklaring enn alternativene.
+  other: snarveier
+  when: valgene har samme prioritet.
+  check: Hovedvalget skal komme først også ved tastaturnavigasjon. Kontroller at de andre lenkene fortsatt er lette å finne.
+lenker:
+  use: Korte temaoverskrifter gjør en samling kjente lenker lettere å skanne.
+  other: oppgaver
+  when: leseren må kjenne igjen en situasjon før valget blir klart.
+  check: Les overskriftene i rekkefølge. Hver lenkeliste skal komme rett etter overskriften den tilhører.
+hovedsak:
+  use: En redaksjonell sak fortjener et stort bilde og en ingress ved siden av mindre saker.
+  other: utvalg
+  when: alle sakene skal ha samme vekt.
+  check: Les hovedsaken før de andre sakene på mobil. Sjekk at miniatyrbildene viser det alternativtekstene beskriver.
+bildetema:
+  use: Ett motiv kan hjelpe leseren å kjenne igjen en hel gruppe lenker.
+  other: bildeliste
+  when: hvert bilde hører til én enkelt sak.
+  check: Skjul bildene og les temaoverskriftene. Alle gruppene må fortsatt være forståelige.
+bildeliste:
+  use: Små motiver gjør det lettere å skille saker i en liste med mange titler.
+  other: aktuelt
+  when: datoen skiller sakene bedre enn fotografiet.
+  check: Sjekk at teksten har lesbar bredde ved siden av miniatyren, og at små utsnitt fortsatt gir mening.
+steg:
+  use: Leseren må utføre handlinger i en bestemt rekkefølge.
+  other: svar
+  when: punktene kan leses uavhengig av hverandre.
+  check: Kontroller at rekkefølgen er kodet som en nummerert liste og at hvert trinn er forståelig uten visuelle markører.
+svar:
+  use: Leseren kan selv velge hvilke detaljer som er relevante.
+  other: steg
+  when: alle må følge samme prosess.
+  check: Åpne og lukk hvert svar med Enter og mellomrom. Tastaturfokus skal bli på spørsmålet.
+fakta:
+  use: Noen få nøkkelopplysninger gjelder hele tilbudet.
+  other: valg
+  when: egenskapene varierer mellom flere tilbud.
+  check: Les etikett, verdi og enhet sammen ved forstørring. Ikke la et ikon være den eneste forklaringen.
+valg:
+  use: Leseren skal sammenligne likeverdige alternativer før en beslutning.
+  other: fakta
+  when: opplysningene er felles for alle valgene.
+  check: Kontroller at de samme egenskapene kommer i samme rekkefølge på hvert kort, også når kortene stables.
+galleri:
+  use: Flere fotografier viser ulike sider av det samme motivet.
+  other: bilde
+  when: ett godt motiv forklarer hele poenget.
+  check: Bla begge veier med tastatur og kontroller at hvert bilde har en relevant alternativtekst.
+historie:
+  use: Leseren trenger å forstå sammenhengen mellom et problem, et tiltak og et resultat.
+  other: kontroll
+  when: selve arbeidsmetoden og dokumentasjonen er viktigst.
+  check: Les avsnittene uten farge og typografisk vekt. Forløpet skal fortsatt være tydelig.
+sentrert:
+  use: En kort setning kan løfte frem ett poeng mellom to innholdsrike seksjoner.
+  other: handling
+  when: leseren er klar til å bestille eller ta kontakt.
+  check: Prøv lengste oversettelse på smal skjerm. Unngå lange blokker med sentrert tekst.
+kontroll:
+  use: Leseren trenger å vite hvordan kvaliteten sikres og hva som må avklares.
+  other: historie
+  when: et konkret kundeeksempel formidler resultatet bedre.
+  check: Kontroller at viktig informasjon kan oppfattes uten farge eller ikon, og står i riktig leserekkefølge.
+kalender:
+  use: Leseren velger et arrangement ut fra dag og tidspunkt.
+  other: aktuelt
+  when: datoen forteller når en sak ble publisert.
+  check: Sjekk at dag, måned og år leses sammen. Ved zoom må tid og sted fortsatt følge riktig arrangement.
+aktuelt:
+  use: Leseren vil finne nylig publiserte saker i kronologisk rekkefølge.
+  other: kalender
+  when: den nærmeste kommende datoen skal være lettest å finne.
+  check: Kontroller at datoen er knyttet til riktig tittel og at tittelen forklarer lenkemålet alene.
+utvalg:
+  use: Leseren skal skanne et utvalg saker med sammenlignbare opplysninger.
+  other: hovedsak
+  when: én sak bør få mer oppmerksomhet enn de andre.
+  check: Sjekk at pris, dato og andre opplysninger har tydelige etiketter og forblir på riktig kort ved zoom.
+handling:
+  use: Leseren har nok informasjon til å handle eller ta kontakt.
+  other: snarveier
+  when: flere likeverdige veier videre krever forklaring.
+  check: Kontroller synlig tastaturfokus og kontrast på både hovedhandlingen og den sekundære lenken.

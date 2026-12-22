@@ -1,0 +1,43 @@
+{{/* One question, several independent groups, or a primary choice with alternatives. */}}
+{{ $columns := eq .pattern "lenkespalter" }}
+{{ if $columns }}
+  {{ if not (in (slice 2 3) (len (.groups | default slice))) }}{{ errorf "lenkespalter requires two or three groups" }}{{ end }}
+{{ else if not .title }}
+  {{ errorf "%s requires title" .pattern }}
+{{ end }}
+<section {{ partial "layout/section-attrs.html" . | safeHTMLAttr }}>
+  <div class="container">
+    {{ if $columns }}
+      <div class="grid divide-y divide-current/20 lg:divide-x lg:divide-y-0 {{ if eq (len .groups) 3 }}lg:grid-cols-3{{ else }}lg:grid-cols-2{{ end }}">
+        {{ range .groups }}
+          {{ if not .title }}{{ errorf "lenkespalter: each group requires title" }}{{ end }}
+          <div class="min-w-0 py-8 first:pt-0 last:pb-0 lg:px-8 lg:py-0 lg:first:pl-0 lg:last:pr-0">
+            <div class="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+              <h2 class="ds-heading wrap-anywhere" data-size="md">{{ .title }}</h2>
+              {{ $heading := .title }}
+              {{ with .all }}
+                {{ if or (not .label) (not .url) }}{{ errorf "lenkespalter: all requires label and url" }}{{ end }}
+                <a class="ds-link" href="{{ partial "layout/link.html" .url }}">{{ .label }}<span class="sr-only"> – {{ $heading }}</span></a>
+              {{ end }}
+            </div>
+            {{ partial "components/link-list.html" (dict "items" .items "featured" true) }}
+          </div>
+        {{ end }}
+      </div>
+    {{ else }}
+      <h2 class="ds-heading wrap-anywhere text-balance" data-size="lg">{{ .title }}</h2>
+      {{ with .description }}<p class="ds-paragraph mt-3 max-w-2xl">{{ . }}</p>{{ end }}
+      {{ if eq .pattern "hovedvalg" }}
+        {{ if not (and .lead.title .lead.url) }}{{ errorf "hovedvalg requires lead.title and lead.url" }}{{ end }}
+        <div class="mt-6 grid items-start gap-8 lg:grid-cols-[3fr_2fr] lg:gap-12">
+          {{ partial "components/card.html" (merge .lead (dict "page" .page "headingLevel" 3 "sizes" "(min-width:1280px) 700px, (min-width:1024px) 58vw, 100vw")) }}
+          {{ partial "components/link-list.html" (dict "items" .items "featured" true) }}
+        </div>
+      {{ else }}
+        <div class="mt-6">
+          {{ partial "components/link-list.html" (dict "items" .items "grid" true "featured" true) }}
+        </div>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>

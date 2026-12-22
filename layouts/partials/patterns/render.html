@@ -1,11 +1,13 @@
 {{/* Only call known components. Keep page context for bundle images. */}}
 {{ $name := .pattern }}
-{{ if and (ne $name "lenker") (not .title) }}
+{{ if and (not (in (slice "lenker" "lenkespalter") $name)) (not .title) }}
   {{ errorf "Pattern %v requires title" $name }}
 {{ end }}
 {{ if in (slice "budskap" "malgrupper") $name }}
   {{ if and (eq $name "malgrupper") (not .audiences) }}{{ errorf "malgrupper requires audiences" }}{{ end }}
   {{ partial "components/hero.html" (merge . (dict "variant" "text" "sectionHeading" true)) }}
+{{ else if in (slice "hovedsak" "kalender" "bildetema" "bildeliste") $name }}
+  {{ partial "components/editorial-section.html" . }}
 {{ else if eq $name "oppgaver" }}
   {{ partial "components/task-links.html" (merge . (dict "heading" .title)) }}
 {{ else if in (slice "valg" "snarveier" "utvalg") $name }}
@@ -30,6 +32,8 @@
       {{ partial "components/images/carousel.html" . }}
     </div>
   </section>
+{{ else if in (slice "lenkenett" "lenkespalter" "hovedvalg") $name }}
+  {{ partial "components/link-section.html" . }}
 {{ else if eq $name "lenker" }}
   {{ if not .groups }}{{ errorf "lenker requires groups" }}{{ end }}
   <section {{ partial "layout/section-attrs.html" . | safeHTMLAttr }}>

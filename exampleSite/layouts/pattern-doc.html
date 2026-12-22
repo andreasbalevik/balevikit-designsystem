@@ -1,0 +1,77 @@
+{{ define "main" }}
+{{ $p := .Params.pattern }}
+{{ $doc := index hugo.Data.pattern_docs $p.id }}
+{{ if not $doc }}{{ errorf "Missing pattern guidance for %s" $p.id }}{{ end }}
+{{ $catalog := site.GetPage "/patterns" }}
+{{ $source := site.GetPage (index $catalog.Params.pages $p.id) }}
+{{ $examples := where ($source.Params.sections | default slice) "pattern" $p.id }}
+{{ $yaml := gt (len $examples) 0 }}
+{{ $file := printf "patterns/%s.html" $p.id }}
+{{ $base := printf "patterns/%s/" $p.id }}
+{{ $view := .Params.view }}
+<div class="pd-shell">
+  {{ partial "pattern-menu.html" . }}
+  <article class="pd-main">
+    <nav class="pd-crumb" aria-label="Brødsmuler"><a class="ds-link" href="{{ $catalog.RelPermalink }}">Mønstre</a> / {{ .Params.group }}</nav>
+    <h1 class="ds-heading" data-size="xl">{{ $p.name }}</h1>
+    <p class="pd-intro ds-paragraph" data-size="lg">{{ $p.parts }}</p>
+    <nav class="pd-tabs" aria-label="Dokumentasjon for {{ $p.name }}">
+      {{ range slice "oversikt" "kode" "tilgjengelighet" }}
+        <a href="{{ if eq . "oversikt" }}{{ $base | relURL }}{{ else }}{{ printf "%s%s/" $base . | relURL }}{{ end }}" {{ if eq $view . }}aria-current="page"{{ end }}>{{ title . }}</a>
+      {{ end }}
+    </nav>
+    {{ if eq $view "oversikt" }}
+      <div class="pd-compare">
+        <div>
+          <h2 class="ds-heading" data-size="sm">Når passer mønsteret?</h2>
+          <p>{{ $doc.use }}</p>
+        </div>
+        <div>
+          <h2 class="ds-heading" data-size="sm">Når passer et annet bedre?</h2>
+          {{ range hugo.Data.patterns.groups }}
+            {{ range where .examples "id" $doc.other }}
+              <p>Velg <a class="ds-link" href="{{ printf "patterns/%s/" .id | relURL }}">{{ .name }}</a> når {{ $doc.when }}</p>
+            {{ end }}
+          {{ end }}
+        </div>
+      </div>
+      <div class="pd-bar">
+        <h2 class="ds-heading" data-size="md">Eksempel</h2>
+        <a class="ds-link" href="{{ printf "%skode/" $base | relURL }}">Vis {{ if $yaml }}YAML{{ else }}Hugo-kode{{ end }}</a>
+      </div>
+      <div class="pd-preview">
+        {{ if $yaml }}
+          {{ partial "patterns/render.html" (merge (index $examples 0) (dict "page" $source)) }}
+        {{ else }}
+          {{ partial $file . }}
+        {{ end }}
+      </div>
+      <div class="pd-guidance">
+        <h2 class="ds-heading" data-size="md">Slik bruker du mønsteret</h2>
+        <p>{{ $p.tip }}</p>
+        <a class="ds-link" href="{{ $source.RelPermalink }}">Se hele siden «{{ $source.Title }}»</a>
+      </div>
+    {{ else if eq $view "kode" }}
+      <div class="pd-bar">
+        <h2 class="ds-heading" data-size="md">{{ if $yaml }}YAML for landingssider{{ else }}Hugo-mal{{ end }}</h2>
+        <button type="button" class="ds-button" data-variant="secondary" data-size="sm" data-copy hidden>Kopier kode</button>
+      </div>
+      <p>{{ if $yaml }}Legg seksjonen i sidens frontmatter. Har du allerede en liste under <code>sections</code>, legger du bare til innholdet under den nøkkelen.{{ else }}Bruk eksemplet i Hugo-malen der seksjonen skal vises.{{ end }} Tilpass tekst, lenker og eventuelle bilder. Gi hver seksjon på siden en unik ID.</p>
+      <p class="pd-status" role="status"></p>
+      <pre class="pd-code"><code>{{ if $yaml }}{{ transform.Remarshal "yaml" (dict "sections" $examples) }}{{ else }}{{ readFile (printf "layouts/partials/%s" $file) }}{{ end }}</code></pre>
+    {{ else }}
+      <div class="pd-guidance">
+        <h2 class="ds-heading" data-size="md">Sjekk i dette mønsteret</h2>
+        <p>{{ $doc.check }}</p>
+        <h2 class="ds-heading" data-size="md">Test på hele siden</h2>
+        <ul class="list-disc pl-6 space-y-3">
+          <li>Bruk Tab og Shift+Tab. Følg fokus inn i seksjonen og videre til neste.</li>
+          <li>Forstørr teksten og prøv en smal skjerm. Sjekk at innholdet kan leses uten at noe blir skjult.</li>
+          <li>Kontroller kontrast og synlig fokus med fargene som brukes på nettstedet.</li>
+        </ul>
+        <a class="ds-link" href="{{ $source.RelPermalink }}">Prøv på «{{ $source.Title }}»</a>
+      </div>
+    {{ end }}
+  </article>
+</div>
+{{ end }}

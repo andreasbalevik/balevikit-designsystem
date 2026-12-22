@@ -1,48 +1,25 @@
 {{ define "main" }}
-<header id="oversikt" class="container">
-  <h1>{{ .Title }}</h1>
-  <p class="ds-paragraph mt-4 max-w-2xl" data-size="lg">{{ .Description }}</p>
-  <p class="mt-4"><a class="ds-link" href="{{ relref . "/landingsside" }}">Se en hel side satt sammen av mønstre i Markdown</a></p>
-  <nav aria-label="Velg mønster" class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+<div class="pd-shell" data-index>
+  {{ partial "pattern-menu.html" . }}
+  <div class="pd-main">
+    <h1 class="ds-heading" data-size="xl">{{ .Title }}</h1>
+    <p class="pd-intro ds-paragraph" data-size="lg">{{ .Description }}</p>
+    <div class="pd-examples">
+      <a class="ds-link" href="{{ relref . "/landingsside" }}">Landingsside</a>
+      <a class="ds-link" href="{{ relref . "/veiviser" }}">Veiviser</a>
+      <a class="ds-link" href="{{ relref . "/fotoguide" }}">Fotoguide</a>
+    </div>
     {{ range hugo.Data.patterns.groups }}
-      <div class="border-t border-current/25 pt-4">
-        <h2 class="ds-heading mb-3" data-size="md">{{ .title }}</h2>
-        {{ $links := slice }}
+      <section class="pd-group-list" data-results>
+        <h2 class="ds-heading" data-size="lg">{{ .title }}</h2>
         {{ range .examples }}
-          {{ $links = $links | append (dict "label" .name "url" (printf "#%s" .id)) }}
+          <a class="pd-row" id="{{ .id }}" href="{{ printf "patterns/%s/" .id | relURL }}">
+            <strong>{{ .name }}</strong><span>{{ (index hugo.Data.pattern_docs .id).use }}</span>
+            <span aria-hidden="true">→</span>
+          </a>
         {{ end }}
-        {{ partial "components/link-list.html" (dict "items" $links) }}
-      </div>
+      </section>
     {{ end }}
-  </nav>
-</header>
-{{ range hugo.Data.patterns.groups }}
-  {{ range .examples }}
-    {{ $file := printf "patterns/%s.html" .id }}
-    <article id="{{ .id }}" class="scroll-mt-24 border-t border-current/25">
-      <div class="container grid gap-4 py-8! md:grid-cols-3 md:gap-8">
-        <div>
-          <h2 class="ds-heading wrap-anywhere" data-size="lg">{{ .name }}</h2>
-          <p class="ds-paragraph mt-2" data-size="sm">{{ .parts }}</p>
-        </div>
-        <p class="max-w-2xl md:col-span-2">{{ .tip }}</p>
-      </div>
-      <div class="border-y border-current/10 bg-dominant text-on-dominant">
-        {{ partial $file $ }}
-      </div>
-      <div class="container py-6!">
-        <details class="ds-details">
-          <summary>Vis Hugo-kode for {{ lower .name }}</summary>
-          <div>
-            <pre class="whitespace-pre-wrap wrap-anywhere select-all"><code>{{ readFile (printf "layouts/partials/%s" $file) }}</code></pre>
-          </div>
-        </details>
-        <div class="mt-5 flex flex-wrap justify-between gap-4">
-          {{ with site.GetPage (index $.Params.pages .id) }}<a class="ds-link" href="{{ .RelPermalink }}">Se hele siden «{{ .Title }}»</a>{{ end }}
-          <a class="ds-link" href="#oversikt">Til oversikten</a>
-        </div>
-      </div>
-    </article>
-  {{ end }}
-{{ end }}
+  </div>
+</div>
 {{ end }}

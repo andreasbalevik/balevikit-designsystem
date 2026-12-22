@@ -1,0 +1,21 @@
+<nav class="pd-menu" aria-label="Mønsterbibliotek">
+  <a class="pd-home" href="{{ relref . "/patterns" }}">Alle mønstre</a>
+  <div hidden data-filter>
+    <label for="pd-query" class="ds-label" data-size="sm">Finn mønster</label>
+    <input class="ds-input" data-size="sm" type="search" id="pd-query" placeholder="Søk etter navn eller innhold">
+    <p role="status" class="ds-paragraph" data-size="sm"></p>
+  </div>
+  <details open>
+    <summary>Velg mønster</summary>
+  {{ range hugo.Data.patterns.groups }}
+    <div data-nav-group>
+      <p class="pd-group">{{ .title }}</p>
+      <ul role="list">
+        {{ range .examples }}
+          <li data-pattern="{{ .id }}" data-search="{{ .id }} {{ .parts }}"><a {{ if eq .id ($.Params.pattern | default dict).id }}aria-current="page"{{ end }} href="{{ printf "patterns/%s/" .id | relURL }}">{{ .name }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+  {{ end }}
+  </details>
+</nav>

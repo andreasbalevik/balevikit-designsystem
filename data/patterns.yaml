@@ -17,8 +17,8 @@ groups:
     examples:
       - id: oppgaver
         name: Oppgavevalg
-        tip: Beskriv problemet når leseren er usikker på hva tjenesten heter. Prøv en åpen liste når ikon og overskrift er nok til å skille valgene. La forklaringen starte rett under overskriften.
-        parts: Åpne oppgaver eller kort
+        tip: Beskriv problemet når leseren er usikker på hva tjenesten heter. Prøv en åpen liste når ikon og overskrift er nok til å skille valgene. Velg rader når leseren trenger å se hver forklaring ved siden av oppgaven.
+        parts: Kort, åpne grupper eller rader
       - id: snarveier
         name: Navigasjonskort
         tip: Gi to eller tre vanlige oppgaver god plass. Hold forklaringen kort og la hele kortet lede til ett sted.
@@ -27,10 +27,36 @@ groups:
         name: Fremhevet lenkeliste
         tip: Bruk en enkel liste når navnene alene er nok til å skille tjenestene. Sett det mest brukte valget først.
         parts: Lenkeliste med piler
+      - id: lenkenett
+        name: Lenker under én overskrift
+        tip: Bruk korte lenker når leseren kjenner navnene. Legg de vanligste valgene først. Listen leses rad for rad, også med tastatur.
+        parts: Felles overskrift og lenker i opptil tre kolonner
+      - id: lenkespalter
+        name: Selvstendige lenkegrupper
+        tip: Gi hvert tema en overskrift. Vis fristen rett under saken den gjelder. Legg lenken til hele oversikten ved den aktuelle overskriften.
+        parts: To eller tre spalter med egne overskrifter, lenker og valgfrie merknader
+      - id: hovedvalg
+        name: Ett fremhevet valg
+        tip: Gi den viktigste inngangen et kort med forklaring. La de andre lenkene stå åpent ved siden av. Velg like store kort når alle valgene er like viktige.
+        parts: Ett kort og en liste med alternativer
       - id: lenker
         name: Grupperte lenker
         tip: Samle kjente valg under korte overskrifter. Velg oppgavekort hvis hvert valg trenger en forklaring.
         parts: Overskrifter og lenkelister
+  - title: Utforske
+    examples:
+      - id: hovedsak
+        name: Hovedsak med flere innganger
+        tip: Gi den viktigste saken det store bildet. La de mindre sakene vise andre innganger til temaet. Bruk like store kort når sakene er like viktige.
+        parts: Stort foto og ingress ved siden av en kort saksliste
+      - id: bildetema
+        name: Ett bilde per lenkegruppe
+        tip: La bildet vise hva lenkene har til felles. Bruk en egen overskrift som også gir mening uten bildet.
+        parts: To eller tre bilder med hver sin overskrift og lenkeliste
+      - id: bildeliste
+        name: Saker med små bilder
+        tip: Velg en liste når leseren skal skanne flere overskrifter. Behold samme utsnitt på bildene og legg forklaringen rett under hver lenke.
+        parts: Lite foto ved siden av tittel og valgfri tekst
   - title: Forklare
     examples:
       - id: steg
@@ -71,6 +97,10 @@ groups:
         parts: Brødtekst og informasjonsmelding
   - title: Følge opp
     examples:
+      - id: kalender
+        name: Kalender med datoblokker
+        tip: Bruk datoen som inngang når leseren velger arrangement. Sett nærmeste dato først og oppgi tid og sted ved tittelen.
+        parts: Dag, måned og år i venstre kant ved siden av hver aktivitet
       - id: aktuelt
         name: Aktuelt
         tip: Sett siste nytt øverst. For frister passer det bedre å vise nærmeste dato først og ta bort utløpte frister.

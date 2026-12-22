@@ -1,0 +1,19 @@
+{{/* Give each pattern a stable address without duplicating content files. */}}
+{{ range hugo.Data.patterns.groups }}
+  {{ $group := .title }}
+  {{ range .examples }}
+    {{ $pattern := . }}
+    {{ range slice "oversikt" "kode" "tilgjengelighet" }}
+      {{ $url := printf "/patterns/%s/" $pattern.id }}
+      {{ if ne . "oversikt" }}{{ $url = printf "%s%s/" $url . }}{{ end }}
+      {{ $.AddPage (dict
+        "path" (printf "monster-%s-%s" $pattern.id .)
+        "url" $url "layout" "pattern-doc"
+        "title" (printf "%s – %s" $pattern.name (title .))
+        "description" $pattern.parts
+        "params" (dict "pattern" $pattern "group" $group "view" .)
+        "build" (dict "list" "never" "render" "always")
+      ) }}
+    {{ end }}
+  {{ end }}
+{{ end }}

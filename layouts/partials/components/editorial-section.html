@@ -1,0 +1,43 @@
+{{/* The image can identify a story, an entire topic, or one row. */}}
+{{ $name := .pattern }}
+{{ if not .items }}{{ errorf "%s: items are required" $name }}{{ end }}
+<section {{ partial "layout/section-attrs.html" . | safeHTMLAttr }}>
+  <div class="container wrap-anywhere">
+    <div class="flex flex-wrap items-baseline justify-between gap-3">
+      <h2 class="ds-heading text-balance" data-size="lg">{{ .title }}</h2>
+      {{ with .all }}
+        {{ if not (and .label .url) }}{{ errorf "%s: all requires label and url" $name }}{{ end }}
+        <a class="ds-link" href="{{ partial "layout/link.html" .url }}">{{ .label }}</a>
+      {{ end }}
+    </div>
+    {{ with .description }}<p class="ds-paragraph mt-3 max-w-2xl">{{ . }}</p>{{ end }}
+    {{ if eq $name "bildetema" }}
+      {{ if not (in (slice 2 3) (len .items)) }}{{ errorf "bildetema: use two or three topics" }}{{ end }}
+      {{ $sizes := cond (eq (len .items) 3) "(min-width:1280px) 384px, (min-width:768px) 33vw, 100vw" "(min-width:1280px) 592px, (min-width:640px) 50vw, 100vw" }}
+      <div class="mt-8 grid gap-8 {{ partial "components/item-grid.html" .items }}">
+        {{ range .items }}
+          {{ if not (and .title .src (isset . "alt") .links) }}{{ errorf "bildetema: each topic needs title, src, alt and links" }}{{ end }}
+          <div class="min-w-0">
+            {{ partial "components/images/image.html" (dict "page" $.page "src" .src "alt" .alt "anchor" .anchor "preset" "card" "ratio" "16/9" "sizes" $sizes) }}
+            <h3 class="ds-heading mt-5 mb-3" data-size="md">{{ .title }}</h3>
+            {{ partial "components/link-list.html" (dict "items" .links) }}
+          </div>
+        {{ end }}
+      </div>
+    {{ else if eq $name "hovedsak" }}
+      {{ if not (and .lead.title .lead.url .lead.src (isset .lead "alt")) }}{{ errorf "hovedsak: lead requires title, url, src and alt" }}{{ end }}
+      <div class="mt-8 grid items-start gap-8 lg:grid-cols-[2fr_1fr] lg:gap-12">
+        {{ with .lead }}
+          <article class="min-w-0">
+            {{ partial "components/images/image.html" (dict "page" $.page "src" .src "alt" .alt "anchor" .anchor "preset" "column" "ratio" "16/9" "sizes" "(min-width:1280px) 780px, (min-width:1024px) 63vw, 100vw") }}
+            <h3 class="ds-heading mt-5 text-balance" data-size="lg"><a class="ds-link" href="{{ partial "layout/link.html" .url }}">{{ .title }}</a></h3>
+            {{ with .description }}<p class="ds-paragraph mt-3 max-w-2xl">{{ . }}</p>{{ end }}
+          </article>
+        {{ end }}
+        {{ partial "components/editorial-rows.html" . }}
+      </div>
+    {{ else }}
+      <div class="mt-6">{{ partial "components/editorial-rows.html" . }}</div>
+    {{ end }}
+  </div>
+</section>
