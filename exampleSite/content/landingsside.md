@@ -6,6 +6,16 @@ opening:
   center: true
   primary: {label: Beskriv sykkelen, url: "/sykkelverksted/#verkstedkontakt"}
 sections:
+  - pattern: oppgaver
+    id: finn-hjelp
+    title: Hva trenger sykkelen?
+    variant: open
+    tone: neutral
+    surface: subtle
+    items:
+      - {title: Ettersyn, description: "Vi ser på bremser, gir, dekk og kjede.", icon: cog-6-tooth, url: "/sykkelverksted/#gjennomgang"}
+      - {title: Reparasjon, description: Fortell oss hva som ikke virker., icon: arrow-path, url: "/sykkelverksted/#reparasjon"}
+      - {title: Elsykkel, description: Finn merke og modell før du tar kontakt., icon: document-text, url: "/sykkelverksted/#elsykkel"}
   - pattern: steg
     tone: primary
     surface: subtle
@@ -17,10 +27,11 @@ sections:
   - pattern: fakta
     quiet: true
     title: Opplysninger om elsykkelen
+    iconPosition: beside
     items:
-      - {label: Merke, value: Se på rammen.}
-      - {label: Modell, value: Se på kvitteringen.}
-      - {label: Feilkode, value: Skriv ned koden fra displayet.}
+      - {label: Merke, value: Se på rammen., icon: document-text}
+      - {label: Modell, value: Se på kvitteringen., icon: document-text}
+      - {label: Feilkode, value: Skriv ned koden fra displayet., icon: document-text}
   - pattern: handling
     tone: primary
     surface: strong

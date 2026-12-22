@@ -13,11 +13,13 @@
 <section id="for-turen" {{ partial "layout/section-attrs.html" (dict "tone" "support" "surface" "tinted") | safeHTMLAttr }} aria-labelledby="for-turen-tittel">
   <div class="container">
     <h2 id="for-turen-tittel">Før du går</h2>
-    <dl class="mt-6 grid gap-6 sm:grid-cols-3">
-      <div><dt class="font-semibold">Tid</dt><dd class="mt-1">Sett av en halvtime.</dd></div>
-      <div><dt class="font-semibold">Utstyr</dt><dd class="mt-1">Mobiltelefon og sko som tåler våt sti.</dd></div>
-      <div><dt class="font-semibold">Nivå</dt><dd class="mt-1">For deg som vil øve på å ta naturbilder.</dd></div>
-    </dl>
+    <div class="mt-6">
+      {{ partial "components/facts.html" (dict "iconposition" "beside" "items" (slice
+        (dict "label" "Tid" "value" "Sett av en halvtime." "icon" "clock")
+        (dict "label" "Utstyr" "value" "Mobiltelefon og sko som tåler våt sti." "icon" "device-phone-mobile")
+        (dict "label" "Nivå" "value" "For deg som vil øve på å ta naturbilder." "icon" "check-badge")
+      )) }}
+    </div>
   </div>
 </section>
 {{ partial "patterns/galleri.html" . }}

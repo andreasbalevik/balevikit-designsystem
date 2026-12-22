@@ -1,4 +1,8 @@
 {{ if not .items }}{{ errorf "facts: items are required" }}{{ end }}
+{{ $hasIconPosition := or (isset . "iconposition") (isset . "iconPosition") }}
+{{ $iconPosition := or .iconposition .iconPosition }}
+{{ if and $hasIconPosition (ne $iconPosition "beside") }}{{ errorf "facts: iconPosition must be beside" }}{{ end }}
+{{ if and .cards  $hasIconPosition }}{{ errorf "facts: iconPosition cannot be combined with cards" }}{{ end }}
 {{ if .cards }}
   <div class="grid gap-4 {{ partial "components/item-grid.html" .items }}">
     {{ range .items }}
@@ -24,9 +28,10 @@
   <dl class="grid gap-6 wrap-anywhere {{ partial "components/item-grid.html" .items }}">
     {{ range .items }}
       {{ if or (not .label) (not .value) }}{{ errorf "facts: each item needs label and value" }}{{ end }}
-      <div>
+      <div class="{{ if and $iconPosition .icon }}bv-fact-beside{{ end }}">
         <dt class="ds-label flex items-center gap-2">
-          {{ with .icon }}<span class="bv-fact-icon">{{ partial "components/icon.html" (dict "name" . "class" "size-5 shrink-0") }}</span>{{ end }}
+          {{ if and $iconPosition .icon }}<span class="bv-fact-beside__icon bv-fact-icon" aria-hidden="true">{{ partial "components/icon.html" (dict "name" .icon "class" "size-6") }}</span>{{ end }}
+          {{ with (and (not $iconPosition) .icon) }}<span class="bv-fact-icon">{{ partial "components/icon.html" (dict "name" . "class" "size-5 shrink-0") }}</span>{{ end }}
           <span>{{ .label }}</span>
         </dt>
         <dd class="mt-1">

@@ -3,18 +3,27 @@
 {{ if or (not .id) (not .heading) (not .items) }}
   {{ errorf "components/task-links.html requires id, heading and items" }}
 {{ end }}
+{{ if and (isset . "variant") (ne .variant "open") }}{{ errorf "oppgaver: variant must be open" }}{{ end }}
 <section {{ partial "layout/section-attrs.html" (merge . (dict "defaultTone" "support" "defaultSurface" "tinted")) | safeHTMLAttr }} aria-labelledby="{{ .id }}-heading">
   <div class="container">
     <h2 id="{{ .id }}-heading" class="ds-heading wrap-anywhere text-balance" data-size="lg">{{ .heading }}</h2>
     {{ with .description }}<p class="ds-paragraph mt-3 max-w-2xl">{{ . }}</p>{{ end }}
     <ul role="list" class="mt-6 grid list-none gap-4 p-0 {{ partial "components/item-grid.html" .items }}">
       {{ range .items }}
+        {{ if not .title }}{{ errorf "components/task-links.html: title is required" }}{{ end }}
         {{ if not .url }}{{ errorf "components/task-links.html: %q needs a destination" .title }}{{ end }}
         <li class="flex">
+          {{ if $.variant }}
+          <div class="bv-task-open wrap-anywhere">
+            {{ with .icon }}<span class="bv-task-open__icon" aria-hidden="true">{{ partial "components/icon.html" (dict "name" . "class" "size-6") }}</span>{{ end }}
+            <div><h3 class="ds-heading" data-size="sm"><a class="ds-link" href="{{ partial "layout/link.html" .url }}">{{ .title }}</a></h3>{{ with .description }}<p class="ds-paragraph mt-2">{{ . }}</p>{{ end }}</div>
+          </div>
+          {{ else }}
           {{ partial "components/card.html" (dict
             "title" .title "url" .url "icon" .icon "description" .description
             "shortcut" true "headingLevel" 3
           ) }}
+          {{ end }}
         </li>
       {{ end }}
     </ul>

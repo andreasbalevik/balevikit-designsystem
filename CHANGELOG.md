@@ -4,6 +4,8 @@ Compare the installed and target commits for the exact changes. This log starts 
 
 ## Unreleased
 
+- **Optional composition.** Use `variant: open` on `oppgaver` for unboxed service links and `iconPosition: beside` on an open `fakta` list to align values with their labels. Review the service and photo examples at mobile and desktop widths. Existing layouts keep their defaults. No migration is required.
+
 - **Site instructions.** The theme now includes AGENTS.md and this log. Existing sites can link their root AGENTS.md to the installed theme's AGENTS.md. No page edits are required.
 
 ## f293d4f → 7e5e7b6

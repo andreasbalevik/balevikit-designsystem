@@ -11,14 +11,14 @@ groups:
         parts: Hero med navigasjonskort
       - id: bilde
         name: Visuell introduksjon
-        tip: Vis det leseren skal legge merke til. La teksten komme først på mobil. Bruk eyebrow, korte punkter og en bildetekst når leseren skal skanne før hen leser.
+        tip: Velg et utsnitt som viser det teksten handler om. Sjekk at motivet fortsatt er synlig på mobil, og at lenken står sammen med teksten som forklarer den.
         parts: Tekst, bilde og handlingslenke
   - title: Finne fram
     examples:
       - id: oppgaver
         name: Oppgavevalg
-        tip: Bruk korte beskrivelser når leseren kjenner problemet, men er usikker på hva tjenesten heter.
-        parts: Snarveier og kort
+        tip: Beskriv problemet når leseren er usikker på hva tjenesten heter. Prøv en åpen liste når ikon og overskrift er nok til å skille valgene. La forklaringen starte rett under overskriften.
+        parts: Åpne oppgaver eller kort
       - id: snarveier
         name: Navigasjonskort
         tip: Gi to eller tre vanlige oppgaver god plass. Hold forklaringen kort og la hele kortet lede til ett sted.
@@ -45,7 +45,7 @@ groups:
     examples:
       - id: fakta
         name: Nøkkelfakta
-        tip: Vis grensene som avgjør om tilbudet passer. På en tur kan de samme feltene vise tid, utstyr og nivå. Legg på ikon, og bruk kort når hvert faktum skal kunne skannes for seg. Lenk bare det faktumet leseren kan trenge å åpne.
+        tip: Samle det leseren trenger for å velge. På en tur kan det være tid, utstyr og nivå. Sett ikonet ved siden av hele teksten når verdien går over flere linjer. Bruk færre kolonner hvis priser og enheter havner langt fra hverandre.
         parts: Overskrift og faktaliste
       - id: valg
         name: Sammenligne tilbud

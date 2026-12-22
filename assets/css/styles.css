@@ -633,4 +633,11 @@ dialog::backdrop {
   outline-offset: 2px;
 }
 
+ .bv-fact-beside { position: relative; padding-inline-start: 2.25rem; }
+.bv-fact-beside__icon { position: absolute; inset-inline-start: 0; }
+
+/* Open tasks keep the icon beside the complete text group. */
+.bv-task-open { display: flex; align-items: flex-start; gap: 1rem; padding-block: 1rem; }
+.bv-task-open__icon { flex: none; }
+
 @import "./custom.css";

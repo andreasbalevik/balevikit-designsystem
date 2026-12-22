@@ -54,7 +54,7 @@ The following theme partials take a non-empty `items` slice. The calling layout 
 | Partial | Each item |
 | --- | --- |
 | `components/link-list.html` | `label` and `url` |
-| `components/facts.html` | `label` and `value` as text. Optional `icon` and `url` (a `.facts-link`). Set `cards: true` for a card grid with a primary-tinted icon chip. |
+| `components/facts.html` | `label` and `value` as text. Optional `icon` and `url` (a `.facts-link`). For an open list, omit `iconPosition` to keep the icon in the label or set `iconPosition: beside` on the section to align wrapped values under their labels. Use `cards: true` on its own for fact cards. |
 | `components/steps.html` | Text in reading order. Markdown links are rendered, so a step can point straight at a booking or a form. |
 | `components/details-group.html` | `question` and `answer` as text |
 | `components/content-list.html` | `title` and `url`, optional `description` and ISO date (`YYYY-MM-DD`). Supply items in display order. |
@@ -117,9 +117,10 @@ The opening uses the page title and description and accepts text (default), spli
 | budskap, malgrupper | Text hero options. Supply audiences for malgrupper. |
 | galleri | images with src and alt from assets or the page bundle. Optional description and carousel preset. |
 | bilde | Text-image options including src, alt, description, optional eyebrow, points and caption |
-| oppgaver | id and items with title, url and optional icon and description |
+| oppgaver | id and items with title, url and optional icon and description. Set `variant: open` to group the title and description beside the icon without card borders. |
 | valg, snarveier, utvalg | Card-section items. Use navigation for shortcuts, metadata for facts, and badge or price for a short pill. |
-| fakta, steg, svar, aktuelt, mest-brukt | items for facts (optional icon, url, cards), steps (markdown links), details-group, content-list or link-list |
+| fakta | items with label, value and optional icon and url. Section options include `quiet`, `cards` and `iconPosition` as described above. |
+| steg, svar, aktuelt, mest-brukt | items for steps (markdown links), details-group, content-list or link-list |
 | lenker | groups with title and link-list items |
 | historie | items containing paragraphs in reading order. Defaults to neutral / strong. |
 | kontroll | description, notice, optional images (three across from the small breakpoint) and url |
