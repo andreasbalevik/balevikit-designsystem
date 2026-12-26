@@ -1,0 +1,19 @@
+title = 'Finn campingoppholdet'
+
+[params]
+  design_profile = 'kunde'
+
+[[menus.main]]
+  name = 'Camping'
+  pageRef = '/overnatting/camping'
+  weight = 1
+
+[[menus.main]]
+  name = 'Hytte og leilighet'
+  pageRef = '/overnatting/hytte'
+  weight = 2
+
+[[menus.main]]
+  name = 'Glamping'
+  pageRef = '/overnatting/glamping'
+  weight = 3

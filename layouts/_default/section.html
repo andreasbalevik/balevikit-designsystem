@@ -16,7 +16,7 @@
     {{ range .Pages }}
     <li class="flex">
       {{ partial "components/card.html" (dict
-        "title" .Title "description" .Description "date" .Date "url" .Permalink
+        "title" .Title "description" .Description "date" .Date "url" .RelPermalink
       ) }}
     </li>
     {{ end }}

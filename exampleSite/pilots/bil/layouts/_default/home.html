@@ -1,0 +1,85 @@
+{{ define "main" }}
+{{ partial "components/hero.html" (dict
+  "page" . "variant" "text" "tone" "primary" "surface" "strong"
+  "description" .Description
+  "primary" (dict "label" "Velg verksted og bestill" "url" "#bestill")
+  "secondary" (dict "label" "Sjekk fristen hos Vegvesenet" "url" "https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/eu-kontroll/kontrollfrist/")
+) }}
+
+<section id="frist" {{ partial "layout/section-attrs.html" (dict "tone" "neutral" "surface" "default") | safeHTMLAttr }} aria-labelledby="frist-heading">
+  <div class="container grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)] md:items-start">
+    <div class="max-w-2xl">
+      <p class="bv-eyebrow">Før du bestiller</p>
+      <h2 id="frist-heading" class="ds-heading text-balance" data-size="lg">Sjekk datoen som gjelder bilen din</h2>
+      <p class="ds-paragraph mt-4">Søk med registreringsnummeret for å finne datoen som gjelder din bil.</p>
+      <p class="mt-4"><a class="ds-link" href="https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/eu-kontroll/kontrollfrist/">Søk etter kontrollfrist hos Statens vegvesen</a></p>
+    </div>
+    <div class="md:pt-8">
+      {{ partial "components/notice.html" (dict "color" "info" "text" "Bruk Vegvesens fristsøk for datoen som gjelder bilen din, og les videre der hvis du trenger gjeldende regler.") }}
+    </div>
+  </div>
+</section>
+
+<section id="kontrollen" {{ partial "layout/section-attrs.html" (dict "tone" "support" "surface" "tinted") | safeHTMLAttr }} aria-labelledby="kontroll-heading">
+  <div class="container">
+    <h2 id="kontroll-heading" class="ds-heading text-balance" data-size="lg">Dette ser verkstedet etter</h2>
+    <p class="ds-paragraph mt-3 max-w-2xl">EU-kontrollen, også kalt periodisk kjøretøykontroll (PKK), vurderer trafikksikkerhet og miljø. Den er ikke en full tilstandsrapport for bilen.</p>
+    {{ partial "components/facts.html" (dict
+      "items" (slice
+        (dict "label" "Trafikksikkerhet" "value" "Blant annet lys, sikt, hjul, belter og bremser." "icon" "check-badge")
+        (dict "label" "Miljø" "value" "Kontrollpunkter knyttet til utslipp og støy." "icon" "globe-alt")
+      )
+      "iconPosition" "beside"
+    ) }}
+    <p class="ds-paragraph mt-6 max-w-2xl">Kontrollen sier ikke alt om slitasje, driftssikkerhet eller begynnende rust. Spør verkstedet hvis du også ønsker en bredere vurdering av bilens tilstand.</p>
+  </div>
+</section>
+
+{{ partial "components/card-section.html" (dict
+  "page" . "id" "bestill" "tone" "neutral" "surface" "default"
+  "title" "Velg hvor du vil bestille"
+  "description" "Åpne bestillingsløsningen til verkstedkjeden du ønsker å bruke. Der velger du verksted og ser hvilke timer som tilbys."
+  "items" (slice
+    (dict "title" "Mekonomen" "url" "https://bestill.mekonomen.no/services/EUK" "linkLabel" "Bestill EU-kontroll" "icon" "calendar-days" "description" "Gå til Mekonomens bestillingsside for EU-kontroll.")
+    (dict "title" "MECA" "url" "https://bestill.meca.no/?services=EUK" "linkLabel" "Bestill EU-kontroll" "icon" "calendar-days" "description" "Gå til MECAs bestillingsside med EU-kontroll valgt.")
+    (dict "title" "BilXtra" "url" "https://bilxtra.no/bilxtraverksted/service-og-reparasjon/eu-kontroll-periodisk-kjoretoykontroll?bilverksted=1" "linkLabel" "Finn verksted og bestill" "icon" "calendar-days" "description" "Gå til BilXtra sin side for EU-kontroll og verkstedtime.")
+  )
+) }}
+
+
+{{ partial "components/task-links.html" (dict
+  "id" "mer-om-kontrollen" "heading" "Vil du vite mer før eller etter besøket?"
+  "tone" "support" "surface" "tinted" "variant" "rows"
+  "items" (slice
+    (dict "title" "Forbered besøket" "url" "/forberedelse/" "description" "Se hva kontrollen omfatter, og hva du bør avklare med verkstedet.")
+    (dict "title" "Forstå resultatet" "url" "/etterkontroll/" "description" "Les om kontrollseddel, mangler og neste steg.")
+  )
+) }}
+
+<section id="etterkontroll" {{ partial "layout/section-attrs.html" (dict "tone" "primary" "surface" "subtle") | safeHTMLAttr }} aria-labelledby="etter-heading">
+  <div class="container grid gap-8 md:grid-cols-2">
+    <div class="max-w-2xl">
+      <h2 id="etter-heading" class="ds-heading text-balance" data-size="lg">Hvis bilen får mangler</h2>
+      <p class="ds-paragraph mt-4">Du får resultatet og eventuelle merknader på kontrollseddelen. Noen mangler må rettes, og enkelte resultater krever en etterkontroll før bilen kan godkjennes. Les fristen på kontrollseddelen, og avklar med verkstedet hva som må gjøres videre.</p>
+      <p class="mt-4"><a class="ds-link" href="/etterkontroll/">Se hva du gjør etter kontrollen</a></p>
+    </div>
+    <div>
+      {{ partial "components/notice.html" (dict "color" "warning" "text" "Se kontrollseddelen for bilens status, og sjekk gjeldende regler hos Statens vegvesen." "url" "https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/eu-kontroll/" "label" "Les hos Statens vegvesen") }}
+    </div>
+  </div>
+</section>
+
+<section {{ partial "layout/section-attrs.html" (dict "tone" "neutral" "surface" "default") | safeHTMLAttr }} aria-labelledby="kilder-heading">
+  <div class="container max-w-3xl">
+    <h2 id="kilder-heading" class="ds-heading" data-size="md">Om denne eksempelsiden</h2>
+    <p class="ds-paragraph mt-3">Dette er generell veiledning og ingen faktisk bestilling. Frister og vilkår kan endres; kontroller opplysningene hos Vegvesenet og verkstedet før du bestiller.</p>
+    <h3 class="ds-heading mt-6" data-size="xs">Kilder og bestilling</h3>
+    <ul class="mt-3 list-disc space-y-2 pl-6">
+      <li><a class="ds-link" href="https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/eu-kontroll/kontrollfrist/">Statens vegvesen: søk etter kontrollfrist</a></li>
+      <li><a class="ds-link" href="https://www.mekonomen.no/tjenester/eu-kontroll">Mekonomen: om EU-kontroll</a></li>
+      <li><a class="ds-link" href="https://www.meca.no/tjenester/eu-kontroll">MECA: om EU-kontroll</a></li>
+      <li><a class="ds-link" href="https://bilxtra.no/bilxtraverksted/service-og-reparasjon/eu-kontroll-periodisk-kjoretoykontroll">BilXtra: om EU-kontroll</a></li>
+    </ul>
+  </div>
+</section>
+{{ end }}

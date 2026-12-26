@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{ partial "components/hero.html" (dict
+  "page" . "variant" "text" "tone" "primary" "surface" "subtle"
+  "eyebrow" "Eksempel · norsk reiseguide"
+  "description" .Description
+  "primary" (dict "label" "Velg overnattingsform" "url" "#valg")
+  "secondary" (dict "label" "Se eksempler fra plasser" "url" "#eksempler")
+) }}
+
+{{ partial "components/card-section.html" (dict
+  "id" "valg" "tone" "neutral" "surface" "default"
+  "eyebrow" "Start med måten du vil bo på"
+  "title" "Hvilket opphold ser du etter?"
+  "description" "Velg en kategori for å se eksempler og hva du bør undersøke videre."
+  "items" (slice
+    (dict "title" "Camping" "description" "Gå videre til campingtilbudet på plassen du vurderer." "url" "/overnatting/camping/" "linkLabel" "Se camping")
+    (dict "title" "Hytte og leilighet" "description" "Sammenlign enheter og les hva som følger med." "url" "/overnatting/hytte/" "linkLabel" "Se hytter og leiligheter")
+    (dict "title" "Glamping" "description" "Undersøk tilbudet der glamping vises som egen kategori." "url" "/overnatting/glamping/" "linkLabel" "Se glamping")
+  )
+) }}
+
+{{ partial "components/card-section.html" (dict
+  "id" "eksempler" "tone" "support" "surface" "tinted"
+  "eyebrow" "Observerte eksempler"
+  "title" "Slik viser plassene overnatting"
+  "description" "Dette er eksempler fra de observerte sidene. Tilbud, pris og ledighet må sjekkes hos hver operatør."
+  "items" (slice
+    (dict "title" "Topcamp Bogstad" "description" "Siden har egne valg for camping, hytter og leiligheter, og glamping." "url" "https://topcamp.no/topcamp-bogstad/bo" "linkLabel" "Se overnatting hos Topcamp")
+    (dict "title" "First Camp Norsjø – Telemark" "description" "Destinasjonssiden lenker til camping, hytter og glamping." "url" "https://firstcamp.no/destinasjoner/norsjo-telemark" "linkLabel" "Se Norsjø hos First Camp")
+    (dict "title" "Kinsarvik Camping" "description" "Pluscamp-siden har en egen overskrift for overnattingsmuligheter." "url" "https://pluscamp.no/campingplasser/kinsarvik-camping" "linkLabel" "Se Kinsarvik Camping")
+  )
+) }}
+
+<section id="sok" {{ partial "layout/section-attrs.html" (dict "tone" "neutral" "surface" "default") | safeHTMLAttr }}>
+  <div class="container">
+    <h2 class="ds-heading wrap-anywhere text-balance" data-size="lg">Finn en plass etter det som betyr mest</h2>
+    <p class="ds-paragraph mt-3 max-w-2xl">First Camp viser også destinasjoner etter blant annet beliggenhet, natur, husdyr og hytter året rundt. Bruk en kategori som startpunkt, og sjekk detaljene på plassen.</p>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <li><a class="ds-link" href="https://firstcamp.no/destinasjoner?dt=8023">Nær havet</a></li>
+      <li><a class="ds-link" href="https://firstcamp.no/destinasjoner?dt=8029">Naturskjønt</a></li>
+      <li><a class="ds-link" href="https://firstcamp.no/destinasjoner?dt=8017">Sentrumsnært</a></li>
+      <li><a class="ds-link" href="https://firstcamp.no/destinasjoner?dt=8777">Husdyr tillatt</a></li>
+      <li><a class="ds-link" href="https://firstcamp.no/destinasjoner?dt=8035">Hytter året rundt</a></li>
+    </ul>
+  </div>
+</section>
+
+{{ partial "patterns/render.html" (dict
+  "page" . "pattern" "steg" "tone" "primary" "surface" "subtle"
+  "title" "Før du bestiller"
+  "items" (slice
+    "Velg overnattingsform og finn en aktuell plass."
+    "Sjekk dato, kapasitet, fasiliteter og hva som inngår på plassens egen side."
+    "Gå til operatørens booking når du har funnet et alternativ som passer."
+  )
+) }}
+
+{{ partial "components/notice.html" (dict "color" "info" "text" "Eksempelinnhold. Tilgjengelighet, priser og vilkår kan endres. Bekreft opplysningene direkte hos overnattingsstedet før du bestiller.") }}
+{{ end }}

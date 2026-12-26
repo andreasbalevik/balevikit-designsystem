@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{ partial "components/hero.html" (dict
+  "page" . "variant" "text" "tone" "primary" "surface" "subtle"
+  "eyebrow" "Eksempel · velg overnatting"
+  "description" .Description
+  "primary" (dict "label" "Gå til eksemplene" "url" "#eksempler")
+  "secondary" (dict "label" "Tilbake til alle valg" "url" "/")
+) }}
+
+<div class="container py-8 md:py-12">
+  <div class="prose max-w-3xl wrap-anywhere">
+    {{ .Content }}
+  </div>
+</div>
+
+{{ partial "components/card-section.html" (dict
+  "id" "eksempler" "tone" "neutral" "surface" "default"
+  "eyebrow" "Eksterne kilder"
+  "title" (printf "Se alternativer for %s" (.Title | lower))
+  "description" "Sammenlign hva hver plass faktisk tilbyr, og bruk operatørens informasjon før du bestiller."
+  "items" .Params.sources
+) }}
+
+{{ partial "patterns/render.html" (dict
+  "page" . "pattern" "steg" "tone" "support" "surface" "tinted"
+  "title" "Sjekk dette før du velger"
+  "items" (slice
+    "Er denne overnattingsformen ledig på reisedatoene dine?"
+    "Passer kapasiteten og fasilitetene for dem som skal reise?"
+    "Hva er inkludert, og hvilke bestillingsvilkår gjelder?"
+  )
+) }}
+{{ partial "components/notice.html" (dict "color" "info" "text" "Eksempelinnhold. Følg lenkene til operatøren for oppdatert pris, tilgjengelighet og vilkår.") }}
+{{ end }}

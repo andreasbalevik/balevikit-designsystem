@@ -38,6 +38,10 @@ Use Digdir Designsystemet on every page. Choose destinations, navigation, openin
 
 Follow a real task across pages, then open the destination directly. Keep enough context to act there. Remove redundant stops. Repeat a layout where it helps comparison.
 
+The three pilot drafts all opened with a text hero. When the opening mostly points to the next block, try placing that content first. In the supplier pilot, a compact introduction and linked project list brought the first project into view on a 390 × 900 screen. This measures position only. Keep a hero when it carries a decision, as in the workshop pilot.
+
+Check the destination after a handoff. If a booking link opens a general search, tell visitors what they need to select again.
+
 ## Compose the first draft
 
 Start with the real heading, longest useful description, photograph and next action. Sketch the first useful view and any neighbouring sections. Mark the edge they share, what should draw the eye first and where the visitor changes task. Keep this short in the site's DESIGN.md.

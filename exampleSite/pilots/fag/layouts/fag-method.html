@@ -1,0 +1,43 @@
+{{ define "main" }}
+{{ partial "components/hero.html" (dict
+  "page" . "variant" "text" "tone" "primary" "surface" "subtle"
+  "eyebrow" (printf "Fagoversikt · %s" .Params.supplier)
+  "description" .Description
+  "primary" (dict "label" "Se original fagoversikt" "url" .Params.source_url)
+  "secondary" (dict "label" "Til vurderingsguiden" "url" "/#vurderingsguide")
+) }}
+
+<div class="container">{{ partial "components/notice.html" (dict "color" "info" "text" "Fagoversikten viser hvordan leverandøren selv beskriver tilbudet. Vurder kompetansen gjennom konkret arbeid og dokumentasjon fra relevante oppdrag.") }}</div>
+
+<section data-color="neutral" data-surface="default" class="py-8 md:py-12">
+  <div class="container grid gap-10 lg:grid-cols-2">
+    <div class="min-w-0">
+      <h2 class="ds-heading" data-size="lg">Temaer du kan undersøke</h2>
+      {{ partial "components/prose-content.html" . }}
+      <ul class="ds-list mt-5 list-disc pl-6">{{ range .Params.abilities }}<li>{{ . }}</li>{{ end }}</ul>
+    </div>
+    <aside class="ds-card h-fit p-6 md:p-8">
+      <h2 class="ds-heading" data-size="sm">Prosjekter lenket fra fagoversikten</h2>
+      <p class="ds-paragraph mt-3">Disse navnene og lenkene står på Sopra Sterias side. Åpne originalene for å lese selve prosjektbeskrivelsene før du bruker dem som belegg.</p>
+      <ul class="mt-4 space-y-3">
+        {{ range .Params.listed_projects }}<li><a class="ds-link" href="{{ .url }}">{{ .label }}</a></li>{{ end }}
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section data-color="support" data-surface="tinted" class="py-10 md:py-12">
+  <div class="container">
+    <h2 class="ds-heading" data-size="md">Spørsmål som gjør fagordene konkrete</h2>
+    <div class="mt-5 grid gap-5 md:grid-cols-3">
+      {{ partial "components/card.html" (dict "title" "Brukerinnsikt" "description" "Hvem ble involvert, og hvordan påvirket innsikten en beslutning?" "headingLevel" 3) }}
+      {{ partial "components/card.html" (dict "title" "Fra innsikt til leveranse" "description" "Hvilke alternativer ble prøvd, og hva ble faktisk satt i drift?" "headingLevel" 3) }}
+      {{ partial "components/card.html" (dict "title" "Virkning" "description" "Hvordan fulgte teamet opp om løsningen fungerte for brukerne?" "headingLevel" 3) }}
+    </div>
+    <div class="mt-6 flex flex-wrap gap-3">
+      {{ partial "components/action-link.html" (dict "label" .Params.supplier_label "url" .Params.supplier_url) }}
+      {{ partial "components/action-link.html" (dict "label" "Til arbeidseksemplene" "url" "/arbeider/" "variant" "secondary") }}
+    </div>
+  </div>
+</section>
+{{ end }}

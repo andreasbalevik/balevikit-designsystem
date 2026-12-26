@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "components/hero.html" (dict
+  "page" . "variant" "text" "tone" "support" "surface" "tinted"
+  "description" .Description
+) }}
+<div class="container py-8 md:py-12">
+  <article class="mx-auto max-w-3xl">
+    {{ partial "components/prose-content.html" . }}
+  </article>
+</div>
+{{ end }}

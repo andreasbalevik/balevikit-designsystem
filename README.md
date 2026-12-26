@@ -155,3 +155,9 @@ For the optional button contrast test, install Python Playwright and its Chromiu
 ## Customer site upgrades
 
 Point the site's root AGENTS.md to [the installed theme instructions](AGENTS.md) under `themes/balevikit-designsystemet/`. Keep customer decisions in the site. Review [changes for customer sites](CHANGELOG.md) alongside the actual guide and component differences. With `p-balevikit`, request a read-only audit, a technical upgrade or an upgrade with design and content adaptation.
+
+### Three independent pilot sites
+
+From `exampleSite`, run `npm ci`, `npm run design:generate`, then `python3 tests/pilots.py /tmp/balevikit-pilots` with Hugo Extended 0.160.1 or newer. Choose a new output directory. Serve each subdirectory separately, e.g. `python3 -m http.server --directory /tmp/balevikit-pilots/fag`. The three roots are `bil` (inspection), `camp` (accommodation) and `fag` (supplier evidence). The examples point to external providers. No transactions are simulated.
+
+With Playwright and Chromium installed, run `python3 tests/pilot_browser.py /tmp/balevikit-pilots`. Set `CHROMIUM_PATH` to a local executable if needed. This checks direct entries and tabs from each home page to one detail at three widths. It does not follow external links or submit forms.
