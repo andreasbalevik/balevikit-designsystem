@@ -1,16 +1,9 @@
 {{ define "main" }}
-{{ partial "components/hero.html" (dict
-  "page" . "variant" "text" "tone" "primary" "surface" "subtle"
-  "eyebrow" "Eksempel · velg overnatting"
-  "description" .Description
-  "primary" (dict "label" "Gå til eksemplene" "url" "#eksempler")
-  "secondary" (dict "label" "Tilbake til alle valg" "url" "/")
-) }}
-
-<div class="container py-8 md:py-12">
-  <div class="prose max-w-3xl wrap-anywhere">
-    {{ .Content }}
-  </div>
+<div class="container">
+  <a href="/#valg" class="ds-link">Alle overnattingsformer</a>
+  <h1 class="ds-heading mt-6" data-size="xl">{{ .Title }}</h1>
+  <p class="ds-paragraph mt-4 max-w-2xl">{{ .Description }}</p>
+  <div class="prose mt-4 max-w-3xl wrap-anywhere">{{ .Content }}</div>
 </div>
 
 {{ partial "components/card-section.html" (dict

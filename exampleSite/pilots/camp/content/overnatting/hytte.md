@@ -2,6 +2,8 @@
 title: Hytte og leilighet
 description: Velg dette sporet når du vil sammenligne hytter eller leiligheter. Les beskrivelsen for den enkelte enheten før du bestiller.
 layout: camp-option
+weight: 2
+choice: Jeg vil ha tak over hodet og lage mat selv.
 option: hytte
 sources:
   - title: Topcamp Bogstad – hytter og leiligheter

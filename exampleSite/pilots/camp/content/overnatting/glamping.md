@@ -2,6 +2,8 @@
 title: Glamping
 description: Glamping står som en egen overnattingskategori på noen av plassene i eksemplene. Åpne beskrivelsen for å se hva akkurat det tilbudet innebærer.
 layout: camp-option
+weight: 3
+choice: Jeg vil sove i et telt som står klart.
 option: glamping
 sources:
   - title: Topcamp Bogstad – glamping

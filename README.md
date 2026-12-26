@@ -161,3 +161,13 @@ Point the site's root AGENTS.md to [the installed theme instructions](AGENTS.md)
 From `exampleSite`, run `npm ci`, `npm run design:generate`, then `python3 tests/pilots.py /tmp/balevikit-pilots` with Hugo Extended 0.160.1 or newer. Choose a new output directory. Serve each subdirectory separately, e.g. `python3 -m http.server --directory /tmp/balevikit-pilots/fag`. The three roots are `bil` (inspection), `camp` (accommodation) and `fag` (supplier evidence). The examples point to external providers. No transactions are simulated.
 
 With Playwright and Chromium installed, run `python3 tests/pilot_browser.py /tmp/balevikit-pilots`. Set `CHROMIUM_PATH` to a local executable if needed. This checks direct entries and tabs from each home page to one detail at three widths. It does not follow external links or submit forms.
+
+#### How the pilot openings differ
+
+![Mobile views of inspection tasks, a camping choice and supplier projects](docs/openings.jpg)
+
+- [Inspection](exampleSite/pilots/bil/layouts/_default/home.html) puts the deadline lookup beside three routes for visitors at different stages.
+- [Camping](exampleSite/pilots/camp/layouts/camp-home.html) uses a landscape from the theme for atmosphere. It illustrates the guide as a whole. It does not depict a named campsite. A solid panel groups the options. On a phone the photograph moves above them.
+- [Supplier projects](exampleSite/pilots/fag/layouts/fag-home.html) opens directly on the project list, with a short introduction.
+
+The first drafts all used a text hero. These revisions demonstrate choices after review. Reuse an opening where the same relationship recurs.

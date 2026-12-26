@@ -1,23 +1,25 @@
 {{ define "main" }}
-{{ partial "components/hero.html" (dict
-  "page" . "variant" "text" "tone" "primary" "surface" "subtle"
-  "eyebrow" "Eksempel · norsk reiseguide"
-  "description" .Description
-  "primary" (dict "label" "Velg overnattingsform" "url" "#valg")
-  "secondary" (dict "label" "Se eksempler fra plasser" "url" "#eksempler")
-) }}
-
-{{ partial "components/card-section.html" (dict
-  "id" "valg" "tone" "neutral" "surface" "default"
-  "eyebrow" "Start med måten du vil bo på"
-  "title" "Hvilket opphold ser du etter?"
-  "description" "Velg en kategori for å se eksempler og hva du bør undersøke videre."
-  "items" (slice
-    (dict "title" "Camping" "description" "Gå videre til campingtilbudet på plassen du vurderer." "url" "/overnatting/camping/" "linkLabel" "Se camping")
-    (dict "title" "Hytte og leilighet" "description" "Sammenlign enheter og les hva som følger med." "url" "/overnatting/hytte/" "linkLabel" "Se hytter og leiligheter")
-    (dict "title" "Glamping" "description" "Undersøk tilbudet der glamping vises som egen kategori." "url" "/overnatting/glamping/" "linkLabel" "Se glamping")
-  )
-) }}
+<header {{ partial "layout/section-attrs.html" (dict "id" "valg" "tone" "support" "surface" "subtle" "class" "relative isolate") | safeHTMLAttr }}>
+  <div class="lg:absolute lg:inset-0 lg:-z-10 [&>picture]:block [&>picture]:h-full">
+    {{ partial "components/images/image.html" (dict "page" . "src" "images/example1.jpg"
+      "preset" "hero" "alt" "" "loading" "eager" "fetchpriority" "high"
+      "imgClass" "block w-full h-44 lg:h-full object-cover") }}
+  </div>
+  <div class="container">
+    <div class="max-w-xl lg:rounded-lg lg:bg-dominant lg:text-on-dominant lg:p-10">
+      <p class="bv-eyebrow">Norsk campingguide · eksempel</p>
+      <h1 class="ds-heading mt-3 text-balance" data-size="xl">{{ .Title }}</h1>
+      <nav class="mt-6" aria-label="Velg overnatting">
+        <ul class="grid gap-4">
+          {{ range (site.GetPage "/overnatting").RegularPages.ByWeight }}
+          <li><a class="ds-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <p class="ds-paragraph mt-1" data-size="sm">{{ .Params.choice }}</p></li>
+          {{ end }}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
 
 {{ partial "components/card-section.html" (dict
   "id" "eksempler" "tone" "support" "surface" "tinted"

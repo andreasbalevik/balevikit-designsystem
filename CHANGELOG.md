@@ -4,6 +4,8 @@ Compare the installed and target commits for the exact changes. This log starts 
 
 ## Unreleased
 
+- **Pilot examples only.** Compare the deadline lookup, landscape with accommodation links and project list. Existing sites keep their opening.
+
 - **Section and list links.** Internal entries now use Hugo relative permalinks to stay on the preview host. Check local overrides that depend on absolute URLs. No content migration required.
 - **Example site only.** The workshop is a section with its own opening and repair page. Three separate pilot sites demonstrate navigation and direct entry with Designsystemet.
 

@@ -1,24 +1,33 @@
 {{ define "main" }}
-{{ partial "components/hero.html" (dict
-  "page" . "variant" "text" "tone" "primary" "surface" "strong"
-  "description" .Description
-  "primary" (dict "label" "Velg verksted og bestill" "url" "#bestill")
-  "secondary" (dict "label" "Sjekk fristen hos Vegvesenet" "url" "https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/eu-kontroll/kontrollfrist/")
+<header {{ partial "layout/section-attrs.html" (dict "id" "frist" "tone" "primary" "surface" "strong") | safeHTMLAttr }}>
+  <div class="container grid items-center gap-8 lg:grid-cols-2">
+    <div>
+      <p class="bv-eyebrow">EU-kontroll</p>
+      <h1 class="ds-heading mt-3 text-balance" data-size="xl">{{ .Title }}</h1>
+      <p class="ds-paragraph mt-4 max-w-xl" data-size="lg">Finn fristen med registreringsnummeret ditt hos Statens vegvesen.</p>
+      <div class="mt-6">{{ partial "components/action-link.html" (dict "label" "Sjekk kontrollfristen" "url" "https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/eu-kontroll/kontrollfrist/") }}</div>
+    </div>
+    <nav aria-label="Før og etter verkstedbesøket" class="ds-card p-6" data-color="neutral">
+      <ul class="grid gap-4">
+        <li><a class="ds-link" href="#bestill">Velg verksted og bestill time</a></li>
+        <li><a class="ds-link" href="/forberedelse/">Forbered verkstedbesøket</a></li>
+        <li><a class="ds-link" href="/etterkontroll/">Har du fått merknader?</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+{{ partial "components/card-section.html" (dict
+  "page" . "id" "bestill" "tone" "neutral" "surface" "default"
+  "title" "Velg hvor du vil bestille"
+  "description" "Åpne bestillingsløsningen til verkstedkjeden du ønsker å bruke. Der velger du verksted og ser hvilke timer som tilbys."
+  "items" (slice
+    (dict "title" "Mekonomen" "url" "https://bestill.mekonomen.no/services/EUK" "linkLabel" "Bestill EU-kontroll" "icon" "calendar-days" "description" "Gå til Mekonomens bestillingsside for EU-kontroll.")
+    (dict "title" "MECA" "url" "https://bestill.meca.no/?services=EUK" "linkLabel" "Bestill EU-kontroll" "icon" "calendar-days" "description" "Gå til MECAs bestillingsside med EU-kontroll valgt.")
+    (dict "title" "BilXtra" "url" "https://bilxtra.no/bilxtraverksted/service-og-reparasjon/eu-kontroll-periodisk-kjoretoykontroll?bilverksted=1" "linkLabel" "Finn verksted og bestill" "icon" "calendar-days" "description" "Gå til BilXtra sin side for EU-kontroll og verkstedtime.")
+  )
 ) }}
 
-<section id="frist" {{ partial "layout/section-attrs.html" (dict "tone" "neutral" "surface" "default") | safeHTMLAttr }} aria-labelledby="frist-heading">
-  <div class="container grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)] md:items-start">
-    <div class="max-w-2xl">
-      <p class="bv-eyebrow">Før du bestiller</p>
-      <h2 id="frist-heading" class="ds-heading text-balance" data-size="lg">Sjekk datoen som gjelder bilen din</h2>
-      <p class="ds-paragraph mt-4">Søk med registreringsnummeret for å finne datoen som gjelder din bil.</p>
-      <p class="mt-4"><a class="ds-link" href="https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/eu-kontroll/kontrollfrist/">Søk etter kontrollfrist hos Statens vegvesen</a></p>
-    </div>
-    <div class="md:pt-8">
-      {{ partial "components/notice.html" (dict "color" "info" "text" "Bruk Vegvesens fristsøk for datoen som gjelder bilen din, og les videre der hvis du trenger gjeldende regler.") }}
-    </div>
-  </div>
-</section>
 
 <section id="kontrollen" {{ partial "layout/section-attrs.html" (dict "tone" "support" "surface" "tinted") | safeHTMLAttr }} aria-labelledby="kontroll-heading">
   <div class="container">
@@ -34,27 +43,6 @@
     <p class="ds-paragraph mt-6 max-w-2xl">Kontrollen sier ikke alt om slitasje, driftssikkerhet eller begynnende rust. Spør verkstedet hvis du også ønsker en bredere vurdering av bilens tilstand.</p>
   </div>
 </section>
-
-{{ partial "components/card-section.html" (dict
-  "page" . "id" "bestill" "tone" "neutral" "surface" "default"
-  "title" "Velg hvor du vil bestille"
-  "description" "Åpne bestillingsløsningen til verkstedkjeden du ønsker å bruke. Der velger du verksted og ser hvilke timer som tilbys."
-  "items" (slice
-    (dict "title" "Mekonomen" "url" "https://bestill.mekonomen.no/services/EUK" "linkLabel" "Bestill EU-kontroll" "icon" "calendar-days" "description" "Gå til Mekonomens bestillingsside for EU-kontroll.")
-    (dict "title" "MECA" "url" "https://bestill.meca.no/?services=EUK" "linkLabel" "Bestill EU-kontroll" "icon" "calendar-days" "description" "Gå til MECAs bestillingsside med EU-kontroll valgt.")
-    (dict "title" "BilXtra" "url" "https://bilxtra.no/bilxtraverksted/service-og-reparasjon/eu-kontroll-periodisk-kjoretoykontroll?bilverksted=1" "linkLabel" "Finn verksted og bestill" "icon" "calendar-days" "description" "Gå til BilXtra sin side for EU-kontroll og verkstedtime.")
-  )
-) }}
-
-
-{{ partial "components/task-links.html" (dict
-  "id" "mer-om-kontrollen" "heading" "Vil du vite mer før eller etter besøket?"
-  "tone" "support" "surface" "tinted" "variant" "rows"
-  "items" (slice
-    (dict "title" "Forbered besøket" "url" "/forberedelse/" "description" "Se hva kontrollen omfatter, og hva du bør avklare med verkstedet.")
-    (dict "title" "Forstå resultatet" "url" "/etterkontroll/" "description" "Les om kontrollseddel, mangler og neste steg.")
-  )
-) }}
 
 <section id="etterkontroll" {{ partial "layout/section-attrs.html" (dict "tone" "primary" "surface" "subtle") | safeHTMLAttr }} aria-labelledby="etter-heading">
   <div class="container grid gap-8 md:grid-cols-2">

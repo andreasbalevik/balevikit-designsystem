@@ -2,6 +2,8 @@
 title: Camping
 description: Se campingtilbudet på plassen du vurderer. Plassene beskriver selv hva de tilbyr, så sjekk detaljene før du velger dato.
 layout: camp-option
+weight: 1
+choice: Jeg har med telt, bobil eller campingvogn.
 option: camping
 sources:
   - title: Topcamp Bogstad – bo hos oss
