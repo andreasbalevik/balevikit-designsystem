@@ -4,6 +4,8 @@ Compare the installed and target commits for the exact changes. This log starts 
 
 ## Unreleased
 
+- **Example site only.** The bicycle workshop links to a standalone repair page using Digdir controls without a hero. Customer layouts stay unchanged. No migration required.
+
 - **Example site only.** Each pattern now has its own overview, code and accessibility pages. The searchable index links to related alternatives. Existing customer pages need no migration.
 
 - **Optional editorial sections.** Compare `hovedsak`, `kalender`, `bildetema` and `bildeliste` at `/fotoguide/`. Existing customer pages keep their layouts. No migration is required. Review photo crops, dates and link order when adopting the patterns.

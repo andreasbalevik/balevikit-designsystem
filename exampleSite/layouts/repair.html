@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article class="container">
+  <a class="ds-link" href="{{ relref . "/sykkelverksted.md" }}#tjenester">Alle sykkeltjenester</a>
+  <h1 class="ds-heading mt-6" data-size="xl">{{ .Title }}</h1>
+  <div class="grid gap-8 md:grid-cols-2">
+    {{ partial "components/prose-content.html" . }}
+    <section aria-labelledby="send" class="min-w-0">
+      <h2 class="ds-heading" data-size="md" id="send">Avtal reparasjon</h2>
+      <p class="ds-paragraph my-4">Dette er et eksempel. Adressen kan ikke motta e-post.</p>
+      {{ partial "components/contact-email.html" (dict "email" "verksted@example.invalid" "subject" .Title) }}
+    </section>
+  </div>
+</article>
+{{ end }}

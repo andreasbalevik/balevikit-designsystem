@@ -32,9 +32,15 @@ Backwards compatible flags, applied only when `surface` is omitted:
 
 Choose surfaces to group related content and draw attention to the next decision. Use a strong or dark band when it improves emphasis. Check the rendered contrast and rhythm at narrow and wide widths.
 
+## Compose the site
+
+Use Digdir Designsystemet on every page. Choose destinations, navigation, openings and layout from visitor needs. All Hugo templates and catalogue entries are examples. Write project layouts freely with semantic HTML, the generated profile and Digdir controls. A customer layout needs no catalogue entry.
+
+Follow a real task across pages, then open the destination directly. Keep enough context to act there. Remove redundant stops. Repeat a layout where it helps comparison.
+
 ## Compose the first draft
 
-Start with the real heading, longest useful description, photograph and next action. Sketch the opening and two neighbouring sections together. Mark the edge they share, what should draw the eye first and where the visitor changes task. Keep this short in the site's DESIGN.md.
+Start with the real heading, longest useful description, photograph and next action. Sketch the first useful view and any neighbouring sections. Mark the edge they share, what should draw the eye first and where the visitor changes task. Keep this short in the site's DESIGN.md.
 
 | Decision | What to look for | What to try |
 | --- | --- | --- |
