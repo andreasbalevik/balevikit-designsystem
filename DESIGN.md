@@ -9,6 +9,7 @@ description: Shared design philosophy, tokens and composition rules for Baleviki
 Name: Balevik IT Design System
 Components (19): Digdir component, Button, Alert, Card, Heading, Paragraph, Link, Skip link, Dialog, Details, Divider, Breadcrumbs, Search, Table, Tag, Badge, Chip, List, Pagination, Header and footer, Hero, Actions and forms
 Map: DESIGN.md
+Map: PRINSIPPER.md
 Map: writing-content.md
 Map: assets/css/styles.css
 Map: layouts/partials/design/css.html
@@ -17,6 +18,14 @@ Map: exampleSite/designsystemet.config.json
 Map: layouts/partials/components/section.html
 Map: layouts/partials/components/images/image.html
 Full: .impeccable/design-full.md (read a section when you need its detail)
+
+## Establish the customer profile
+
+Before choosing surfaces, identify a detail specific to this business and its visitors. Compare approved material, signage, logo versions and repeated site elements. A seasonal offer or a strong colour in a photograph can dominate a screenshot. Check which cues remain across pages and at phone width.
+
+Record the source, exact value, intended use and approval status for primary, neutral and support in the customer brief. Explain type, corners, density and image direction. Mark a proposed palette provisional when the evidence is weak. Preserve approved identities on upgrades.
+
+Use one Theme Builder profile. Compare two surface treatments with the same photograph, then change only the subject. Check contrast, focus and recognition below the opening. The living research principle P9 compares three examples in `content/identitet.md` in the Hugo research project. The examples describe observed use and do not prescribe customer colours.
 
 ## Surfaces
 
@@ -106,6 +115,14 @@ Research v4 examined seven selected transitions on four sites. Each showed more 
 Before repeating the layout, compare two treatments of the weakest transition on the homepage or a representative detail page. Keep the content fixed to see what the layout changes. Review both pages at phone, intermediate and wide widths. Record the visible difference and the reason for the choice. Keep the original when it works better.
 
 ## Review the whole page
+
+Read [the current research principles](PRINSIPPER.md) before choosing the page sequence. P5 gives the check for a visible change of task, and P8 gives the check for a choice carried to its destination.
+
+Use the catalogue to compare available components. Derive the site's sequence from its content and the visitor's decisions. Full-site experiments, competing compositions and their evidence belong in the research repo. In the theme catalogue, use the smallest rendered example that makes a component's purpose, alternatives and behaviour clear.
+
+Keep comparable choices recognisable. At a change of task, review the preceding, current and following sections together. Identify what the reader learns here, what remains familiar and what makes the change visible. Compare one change in heading, image, spacing, grouping or surface at a time when the transition is unclear.
+
+When the visitor chooses a named product, service or place, check that the destination visibly carries the choice into the next action. Verify both the click and direct entry. If an external destination requires another choice, describe what happens at the handoff or provide a verified direct link.
 
 Read the headings and actions in sequence. What decision does each section help the visitor make? Combine a shortcut grid with the answers when both fit on one screen. Keep useful facts near the decision, even if they appeared earlier.
 

@@ -6,6 +6,8 @@ In the client project, set `params.design_profile` to a generated profile name. 
 
 Use `components/action-link.html` for primary and secondary navigation actions styled as Digdir buttons. Use `components/notice.html` for static editorial notices, and keep the Digdir skip link in the base layout. The page layouts, galleries, responsive images and editorial sections remain Balevikit patterns. Tailwind utilities style layout, and resolve the generated colours through the theme's semantic aliases. Define profile colours in the generator configuration. Verify both theme CSS and contrast in the rendered page after an upgrade.
 
+Use [the research principles](PRINSIPPER.md) with [the design guide](DESIGN.md) when composing whole pages and checking the handoff between pages.
+
 ## Images
 
 See `/bilder/` for four common choices in `components/images/image.html`. Use `preset` set to `banner` for a centred full-width crop, `full` to retain the original proportions, `square` for 1:1 or `thumbnail` for a small 3:2 preview. For an opening banner, `components/photo-opening.html` also sets loading priority. Existing `hero`, `column` and `card` crops remain available.
@@ -85,6 +87,8 @@ The [reader questions and guidance](data/patterns.yaml) belong to the theme. The
 
 #### Maintaining the pattern catalogue
 
+Catalogue pages demonstrate individual patterns and their closest alternatives in context. Use them to choose components for the site's own content and decisions. Keep full-site comparisons and research evidence in [Hugo Design Patterns Research](https://github.com/andreasbalevik/hugo-design-patterns-research).
+
 1. Apply [the decision guide](DESIGN.md#decide-whether-the-catalogue-needs-a-new-pattern). Keep variants under the existing ID. For a new composition, choose a stable ID in the relevant reader group in `data/patterns.yaml`. Reuse components in the theme renderer.
 2. Map the ID to a complete example page in `exampleSite/content/patterns.md`. The preview and copyable YAML use the first matching entry in that page’s `sections`. If there is no matching entry, supply a working Hugo example in `exampleSite/layouts/partials/patterns/<id>.html`.
 3. In `exampleSite/data/pattern_docs.yaml`, explain the use case in `use`, link the closest alternative by ID in `other`, complete the phrase “Velg … når” in `when` and give a specific accessibility test in `check`. For example, verify that a wrapped link still reads together with its deadline.
@@ -95,7 +99,7 @@ Compare the three example pages at `/fototur/` (photography), `/sykkelverksted/`
 
 ## Draft from one URL
 
-Use p-balevikit with the existing public URL. The skill inventories content, chooses an identity, imports the customer's own [Theme Builder](https://theme.designsystemet.no/no) export and prepares the site. Use one theme with primary, neutral and support scales. The example profiles are for comparison. Generate each customer's CSS locally and keep site content, config and lockfile outside the pinned Hugo theme. Test an upgrade on a copy first.
+Use [p-balevikit](https://github.com/andreasbalevik/balevikit-designsystem/blob/main/.agents/skills/p-balevikit/SKILL.md), stored under `.agents/skills/p-balevikit/` in the theme source repo, with the existing public URL. The skill inventories content, chooses an identity, imports the customer's own [Theme Builder](https://theme.designsystemet.no/no) export and prepares the site. Use one theme with primary, neutral and support scales. The example profiles are for comparison. Generate each customer's CSS locally and keep site content, config and lockfile outside the pinned Hugo theme. Test an upgrade on a copy first.
 
 For either content/_index.md or a detail page, opt in with this front matter. Ordinary Markdown follows the opening and precedes sections. Existing layouts remain available.
 
