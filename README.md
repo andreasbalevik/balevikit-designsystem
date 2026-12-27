@@ -31,7 +31,7 @@ Open `/komponenter/`. The contact example uses an example address and prepares a
 
 Use Digdir Designsystemet throughout. The theme supplies optional examples. A project can define its own Hugo layouts and use the shared base, components and profile without a hero, section sequence or catalogue registration. The fields under `layout: landing` apply only to that layout.
 
-Follow [the workshop](exampleSite/layouts/landing-workshop.html) to [a repair page](exampleSite/content/sykkelverksted/reparasjon.md). Its [project layout](exampleSite/layouts/repair.html) places Markdown beside the contact form and links back to the service choices. Try entering directly at `/sykkelverksted/reparasjon/`.
+The example site documents components and patterns. Full-site experiments and research evidence belong in [the research repository](https://github.com/andreasbalevik/hugo-design-patterns-research).
 
 ### Page sections
 
@@ -155,19 +155,3 @@ For the optional button contrast test, install Python Playwright and its Chromiu
 ## Customer site upgrades
 
 Point the site's root AGENTS.md to [the installed theme instructions](AGENTS.md) under `themes/balevikit-designsystemet/`. Keep customer decisions in the site. Review [changes for customer sites](CHANGELOG.md) alongside the actual guide and component differences. With `p-balevikit`, request a read-only audit, a technical upgrade or an upgrade with design and content adaptation.
-
-### Three independent pilot sites
-
-From `exampleSite`, run `npm ci`, `npm run design:generate`, then `python3 tests/pilots.py /tmp/balevikit-pilots` with Hugo Extended 0.160.1 or newer. Choose a new output directory. Serve each subdirectory separately, e.g. `python3 -m http.server --directory /tmp/balevikit-pilots/fag`. The three roots are `bil` (inspection), `camp` (accommodation) and `fag` (supplier evidence). The examples point to external providers. No transactions are simulated.
-
-With Playwright and Chromium installed, run `python3 tests/pilot_browser.py /tmp/balevikit-pilots`. Set `CHROMIUM_PATH` to a local executable if needed. This checks direct entries and tabs from each home page to one detail at three widths. It does not follow external links or submit forms.
-
-#### How the pilot openings differ
-
-![Mobile views of inspection tasks, a camping choice and supplier projects](docs/openings.jpg)
-
-- [Inspection](exampleSite/pilots/bil/layouts/_default/home.html) puts the deadline lookup beside three routes for visitors at different stages.
-- [Camping](exampleSite/pilots/camp/layouts/camp-home.html) uses a landscape from the theme for atmosphere. It illustrates the guide as a whole. It does not depict a named campsite. A solid panel groups the options. On a phone the photograph moves above them.
-- [Supplier projects](exampleSite/pilots/fag/layouts/fag-home.html) opens directly on the project list, with a short introduction.
-
-The first drafts all used a text hero. These revisions demonstrate choices after review. Reuse an opening where the same relationship recurs.

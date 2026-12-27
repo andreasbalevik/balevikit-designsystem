@@ -38,7 +38,7 @@ Use Digdir Designsystemet on every page. Choose destinations, navigation, openin
 
 Follow a real task across pages, then open the destination directly. Keep enough context to act there. Remove redundant stops. Repeat a layout where it helps comparison.
 
-The three pilot drafts all opened with a text hero. When the opening mostly points to the next block, try placing that content first. In the supplier pilot, a compact introduction and linked project list brought the first project into view on a 390 × 900 screen. This measures position only. The revised [pilot openings](README.md#how-the-pilot-openings-differ) show a task panel, a photo with grouped choices, and an introduction to real projects. Choose what must be visible together before reaching for any variant. A hero can contain the actual choice. If it only links to the same choice below, compare removing that extra step.
+Choose what must be visible together before reaching for any opening variant. A hero can contain the actual choice. If it only links to the same choice below, compare placing that content first. See the [research repository](https://github.com/andreasbalevik/hugo-design-patterns-research) for full-site experiments.
 
 Check the destination after a handoff. If a booking link opens a general search, tell visitors what they need to select again.
 

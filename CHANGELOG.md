@@ -4,12 +4,8 @@ Compare the installed and target commits for the exact changes. This log starts 
 
 ## Unreleased
 
-- **Pilot examples only.** Compare the deadline lookup, landscape with accommodation links and project list. Existing sites keep their opening.
-
+- **Composition guidance.** Customer sites may compose any page using Digdir Designsystemet. The example site focuses on components and patterns; full-site experiments live in the research repository.
 - **Section and list links.** Internal entries now use Hugo relative permalinks to stay on the preview host. Check local overrides that depend on absolute URLs. No content migration required.
-- **Example site only.** The workshop is a section with its own opening and repair page. Three separate pilot sites demonstrate navigation and direct entry with Designsystemet.
-
-- **Example site only.** The bicycle workshop links to a standalone repair page using Digdir controls without a hero. Customer layouts stay unchanged. No migration required.
 
 - **Example site only.** Each pattern now has its own overview, code and accessibility pages. The searchable index links to related alternatives. Existing customer pages need no migration.
 
