@@ -27,6 +27,12 @@ npm run dev
 
 Open `/komponenter/`. The contact example uses an example address and prepares a draft locally. The catalogue lives in the example project and customer sites only include the components they use.
 
+### Project layouts
+
+Use Digdir Designsystemet throughout. The theme supplies optional examples. A project can define its own Hugo layouts and use the shared base, components and profile without a hero, section sequence or catalogue registration. The fields under `layout: landing` apply only to that layout.
+
+The example site documents components and patterns. Full-site experiments and research evidence belong in [the research repository](https://github.com/andreasbalevik/hugo-design-patterns-research).
+
 ### Page sections
 
 See [the complete home layout](exampleSite/layouts/home.html) for working Hugo calls and the catalogue at `/komponenter/#flater`, `/komponenter/#hero` and `/komponenter/#seksjoner` for the rendered variants. Each partial under `layouts/partials/components/` accepts a dictionary with a title and optional section ID (`id`). Use `description` for plain text and pass actions as dictionaries with `label` and `url`.
