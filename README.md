@@ -6,13 +6,15 @@ In the client project, set `params.design_profile` to a generated profile name. 
 
 Use `components/action-link.html` for primary and secondary navigation actions styled as Digdir buttons. Use `components/notice.html` for static editorial notices, and keep the Digdir skip link in the base layout. The page layouts, galleries, responsive images and editorial sections remain Balevikit patterns. Tailwind utilities style layout, and resolve the generated colours through the theme's semantic aliases. Define profile colours in the generator configuration. Verify both theme CSS and contrast in the rendered page after an upgrade.
 
+Use [the research principles](PRINSIPPER.md) with [the design guide](DESIGN.md) when composing whole pages and checking the handoff between pages.
+
 ## Images
 
 See `/bilder/` for four common choices in `components/images/image.html`. Use `preset` set to `banner` for a centred full-width crop, `full` to retain the original proportions, `square` for 1:1 or `thumbnail` for a small 3:2 preview. For an opening banner, `components/photo-opening.html` also sets loading priority. Existing `hero`, `column` and `card` crops remain available.
 
 ## Contact email
 
-Render `components/contact-email.html` with `email` and `subject`. Pass a unique `id` if the page has multiple instances. The reusable component supports English, German, Bokmål and Nynorsk, with labelled Digdir inputs, validation messages and an email draft link. It does not have a submission backend. The visitor reviews and sends the draft from their email app. The existing contact email remains available when JavaScript is disabled.
+Render `components/contact-email.html` with `email` and `subject`. Pass a unique `id` if the page has multiple instances. The reusable component supports English, German, Bokmål and Nynorsk, with labelled Digdir inputs, validation messages and an email draft link. It does not have a submission backend. The visitor reviews and sends the draft from their email app. The email link includes the configured subject even if JavaScript is disabled or the script fails to load. Inspect the recipient and subject in a draft before publishing.
 
 ## Component catalogue
 
@@ -85,6 +87,8 @@ The [reader questions and guidance](data/patterns.yaml) belong to the theme. The
 
 #### Maintaining the pattern catalogue
 
+Catalogue pages demonstrate individual patterns and their closest alternatives in context. Use them to choose components for the site's own content and decisions. Keep full-site comparisons and research evidence in [Hugo Design Patterns Research](https://github.com/andreasbalevik/hugo-design-patterns-research).
+
 1. Apply [the decision guide](DESIGN.md#decide-whether-the-catalogue-needs-a-new-pattern). Keep variants under the existing ID. For a new composition, choose a stable ID in the relevant reader group in `data/patterns.yaml`. Reuse components in the theme renderer.
 2. Map the ID to a complete example page in `exampleSite/content/patterns.md`. The preview and copyable YAML use the first matching entry in that page’s `sections`. If there is no matching entry, supply a working Hugo example in `exampleSite/layouts/partials/patterns/<id>.html`.
 3. In `exampleSite/data/pattern_docs.yaml`, explain the use case in `use`, link the closest alternative by ID in `other`, complete the phrase “Velg … når” in `when` and give a specific accessibility test in `check`. For example, verify that a wrapped link still reads together with its deadline.
@@ -95,7 +99,7 @@ Compare the three example pages at `/fototur/` (photography), `/sykkelverksted/`
 
 ## Draft from one URL
 
-Use p-balevikit with the existing public URL. The skill inventories content, chooses an identity, imports the customer's own [Theme Builder](https://theme.designsystemet.no/no) export and prepares the site. Use one theme with primary, neutral and support scales. The example profiles are for comparison. Generate each customer's CSS locally and keep site content, config and lockfile outside the pinned Hugo theme. Test an upgrade on a copy first.
+Use [p-balevikit](https://github.com/andreasbalevik/balevikit-designsystem/blob/main/.agents/skills/p-balevikit/SKILL.md), stored under `.agents/skills/p-balevikit/` in the theme source repo, with the existing public URL. The skill inventories content, chooses an identity, imports the customer's own [Theme Builder](https://theme.designsystemet.no/no) export and prepares the site. Use one theme with primary, neutral and support scales. The example profiles are for comparison. Generate each customer's CSS locally and keep site content, config and lockfile outside the pinned Hugo theme. Test an upgrade on a copy first.
 
 For either content/_index.md or a detail page, opt in with this front matter. Ordinary Markdown follows the opening and precedes sections. Existing layouts remain available.
 
@@ -124,15 +128,15 @@ The opening uses the page title and description and accepts text (default), spli
 | budskap, malgrupper | Text hero options. Supply audiences for malgrupper. |
 | galleri | images with src and alt from assets or the page bundle. Optional description and carousel preset. |
 | bilde | Text-image options including src, alt, description, optional eyebrow, points and caption |
-| oppgaver | id and items with title, url and optional icon and description. Set `variant: open` to group the title and description beside the icon without card borders. Use `variant: rows` for one task per row, with the description below the link on phones and alongside it on wider screens. Omit the variant for cards. Compare the same items at `/patterns/oppgaver/`. |
+| oppgaver | id and items with title, url and optional icon and description. Set `variant: open` to group the title and description beside the icon without card borders. Use `variant: rows` for one task per row, with the description below the link on phones and alongside it on wider screens. Try `variant: responsive` for compact rows on small screens and open groups on wider ones. Omit the variant for cards. Compare the same items at `/patterns/oppgaver/`. |
 | valg, snarveier, utvalg | Card-section items. Use navigation for shortcuts, metadata for facts, and badge or price for a short pill. |
 | fakta | items with label, value and optional icon and url. Section options include `quiet`, `cards` and `iconPosition` as described above. |
 | steg, svar, aktuelt, mest-brukt | items for steps (markdown links), details-group, content-list or link-list |
 | lenker | groups with title and link-list items |
-| hovedsak | A lead with title, url, src, alt and optional description beside secondary items. Give each item a title and url, with optional src and alt, meta and description. |
+| hovedsak | A lead with title, url, src, alt and optional description beside secondary items. Give each item a title and url, with optional src and alt, meta and description. Secondary photos default to square. Set an item’s `ratio` to `"2/3"` when a portrait composition matters. |
 | bildetema | Two or three items with title, src, alt and links (label and url). Each image introduces a group of links. |
-| bildeliste | Items with title, url, src, alt and optional meta and description. |
-| kalender | Items with title, url and date (YYYY-MM-DD) in reading order. Use meta for time and venue and description for additional details. |
+| bildeliste | Items with title, url, src, alt and optional meta and description. An item can override the default 3/2 thumbnail crop with `ratio`. |
+| kalender | Items with title, url and date (YYYY-MM-DD) in reading order. Use meta for time and venue and description for additional details. Keep the default rows for date lookup. Set `variant: cards` for title-led events. Compare both at `/patterns/kalender/`. |
 | lenkenett | One title and a flat list of items with label and url. The links follow row order across up to three columns. |
 | lenkespalter | Two or three groups, each with title, items and optional all (label and url). Each item takes label, url and optional note for a deadline or condition. Group headings replace the section title. |
 | hovedvalg | One title, a lead card with title and url, and items with label and url for secondary choices. |
@@ -149,3 +153,15 @@ For the optional button contrast test, install Python Playwright and its Chromiu
 ## Customer site upgrades
 
 Point the site's root AGENTS.md to [the installed theme instructions](AGENTS.md) under `themes/balevikit-designsystemet/`. Keep customer decisions in the site. Review [changes for customer sites](CHANGELOG.md) alongside the actual guide and component differences. With `p-balevikit`, request a read-only audit, a technical upgrade or an upgrade with design and content adaptation.
+
+### Keep the service visible through contact
+
+The example workshop uses `data/workshop.yaml` and `content/_content.gotmpl` to generate one contact address per service. Each service links to a page with its own heading, prompt and email subject. Try `/sykkelverksted/#elsykkel`, then open `/sykkelverksted/kontakt/elsykkel/` directly. Keep a separate general action for visitors without a selected service. Use this approach when the choice changes what the visitor needs to provide. Existing sites can keep a single contact page.
+
+### Check the example journey
+
+Serve a production build of exampleSite on localhost. From exampleSite, run `node tests/journey.cjs http://127.0.0.1:1313/` with `CHROMIUM_PATH` set to the browser executable and `puppeteer-core` available to Node. For a sibling research checkout set `NODE_PATH` to the absolute path of its `scripts/screenshots/node_modules`. Optionally set `CAPTURE_DIR` to an existing folder outside the build for screenshots.
+
+The test compares calendar rows and cards, checks the portrait crop, compares task lists at seven widths, checks a long label, keyboard order and link and description contrast, then prepares a local email draft. It also checks the fallback with JavaScript disabled and with scripts blocked. It never opens an email client.
+
+With the same Node and Chromium environment, run `node tests/task_counts.cjs` separately from other Hugo builds. It builds temporary lists of two, four and seven long tasks and checks eight widths at normal and doubled root font size. Check browser zoom separately.

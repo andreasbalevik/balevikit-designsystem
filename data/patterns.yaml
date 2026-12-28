@@ -17,7 +17,7 @@ groups:
     examples:
       - id: oppgaver
         name: Oppgavevalg
-        tip: Beskriv problemet når leseren er usikker på hva tjenesten heter. Prøv en åpen liste når ikon og overskrift er nok til å skille valgene. Velg rader når leseren trenger å se hver forklaring ved siden av oppgaven.
+        tip: Beskriv problemet når leseren er usikker på hva tjenesten heter. Velg rader når leseren trenger å lese forklaringene under hverandre. Prøv den responsive varianten når korte forklaringer kan stå i åpne grupper på bred skjerm og i tette rader på mobil.
         parts: Kort, åpne grupper eller rader
       - id: snarveier
         name: Navigasjonskort
@@ -99,8 +99,8 @@ groups:
     examples:
       - id: kalender
         name: Kalender med datoblokker
-        tip: Bruk datoen som inngang når leseren velger arrangement. Sett nærmeste dato først og oppgi tid og sted ved tittelen.
-        parts: Dag, måned og år i venstre kant ved siden av hver aktivitet
+        tip: Bruk rader når leseren leter etter en dato. Prøv kort når leseren først velger aktivitet og deretter sjekker tid og sted. Sett nærmeste dato først.
+        parts: Arrangementer i rader med datoblokker eller i kort med tid og sted
       - id: aktuelt
         name: Aktuelt
         tip: Sett siste nytt øverst. For frister passer det bedre å vise nærmeste dato først og ta bort utløpte frister.

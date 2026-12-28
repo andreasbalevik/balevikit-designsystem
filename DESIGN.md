@@ -9,6 +9,7 @@ description: Shared design philosophy, tokens and composition rules for Baleviki
 Name: Balevik IT Design System
 Components (19): Digdir component, Button, Alert, Card, Heading, Paragraph, Link, Skip link, Dialog, Details, Divider, Breadcrumbs, Search, Table, Tag, Badge, Chip, List, Pagination, Header and footer, Hero, Actions and forms
 Map: DESIGN.md
+Map: PRINSIPPER.md
 Map: writing-content.md
 Map: assets/css/styles.css
 Map: layouts/partials/design/css.html
@@ -17,6 +18,14 @@ Map: exampleSite/designsystemet.config.json
 Map: layouts/partials/components/section.html
 Map: layouts/partials/components/images/image.html
 Full: .impeccable/design-full.md (read a section when you need its detail)
+
+## Establish the customer profile
+
+Before choosing surfaces, identify a detail specific to this business and its visitors. Compare approved material, signage, logo versions and repeated site elements. A seasonal offer or a strong colour in a photograph can dominate a screenshot. Check which cues remain across pages and at phone width.
+
+Record the source, exact value, intended use and approval status for primary, neutral and support in the customer brief. Explain type, corners, density and image direction. Mark a proposed palette provisional when the evidence is weak. Preserve approved identities on upgrades.
+
+Use one Theme Builder profile. Compare two surface treatments with the same photograph, then change only the subject. Check contrast, focus and recognition below the opening. Research v6, P9 compares three examples in `content/versjoner/v6/identitet.md` in the Hugo research project. The examples describe observed use and do not prescribe customer colours.
 
 ## Surfaces
 
@@ -52,7 +61,7 @@ Keep the same words, links and item order while comparing structures. Then hold 
 | Decision | Structures available in the catalogue | How to choose |
 | --- | --- | --- |
 | Recognise the offer | `text`, `split`, `background`, `overlay` | Use text when the task is clear. Give the photograph space when the place or result is the reason to choose. Use a separate panel when the subject competes with text. |
-| Find a task | `oppgaver` as cards, `open` or `rows` | Cards separate alternatives. Open groups keep related choices together. Rows align each task with its explanation. |
+| Find a task | `oppgaver` as cards, `open`, `rows` or `responsive` | Cards separate alternatives. Open groups keep related choices together. Rows align each task with its explanation. Try `responsive` for short peer choices when the mobile list needs clearer separation and less space. |
 | Compare facts | `fakta` as cards, an open group or an open group with `iconPosition: beside` | Keep units beside values. Put the icon beside multiline content. Use cards when each fact needs a distinct boundary. |
 | Explore a result | `bilde`, `galleri`, `historie` | Use one captioned subject, several views or a documented sequence depending on the evidence. |
 
@@ -85,9 +94,20 @@ Let groups grow independently when a title wraps. Stack whole groups on narrow s
 
 ### Let the subject determine the structure
 
-Compare the sections on `/fotoguide/` with the same three photographs. Choose `hovedsak` when one story deserves a larger image and its own introduction. Use `bildetema` when a photograph identifies a group of destinations. Use `bildeliste` for peers when the reader needs to scan titles. If the next decision is about availability, let a date block lead each row with `kalender`. Keep the date, time and place together at phone width. Use `aktuelt` for a publication date with less visual emphasis.
+Compare the sections on `/fotoguide/` with the same three photographs. Choose `hovedsak` when one story deserves a larger image and its own introduction. Use `bildetema` when a photograph identifies a group of destinations. Use `bildeliste` for peers when the reader needs to scan titles. If the next decision is about availability, let a date block lead each row with `kalender`. Keep the date, time and place together at phone width. For a choice driven by activity, try `kalender` with `variant: cards`. Hold the dates, venues and links fixed. Ask which activity fits a particular date and then when a named activity takes place. Check both tasks before changing the default. Use `aktuelt` for a publication date with less visual emphasis.
 
 Check the focal point at thumbnail size, the reading order in one column and the longest heading at 200% zoom. The section examples use fictional event dates and local photographs. The research notes in `hugo-design-patterns-research/content/seksjonskomposisjoner.md` distinguish observations from these adaptations.
+
+### Compare layouts with the same content
+
+For a service list, write down what separates the choices. Keep titles, explanations, order and destinations fixed while comparing two plausible layouts. Use the longest real translation. Check the group beside the preceding introduction and the next action.
+
+- Names alone identify the destination. Try `lenkenett` or a short link list.
+- One choice has a clear priority. Try `hovedvalg` and explain the priority in the brief.
+- Peers need a sentence each. Try `oppgaver` with `rows` for aligned explanations or `open` for short independent groups. Compare `responsive` when the stacked groups take too much space on a phone. Check the last width before the columns change.
+- Photos show differences that matter to the choice. Compare `valg` with the text-only alternative. Check that the identifying detail survives the mobile crop.
+
+At `/patterns/oppgaver/` expand the alternatives, then follow a link on `/landingsside/`. Record which label the reader chose, what they expected, and what the destination retained. A shorter list measures space saved. Check task success separately with readers.
 
 ### Review a transition
 
@@ -106,6 +126,14 @@ Research v4 examined seven selected transitions on four sites. Each showed more 
 Before repeating the layout, compare two treatments of the weakest transition on the homepage or a representative detail page. Keep the content fixed to see what the layout changes. Review both pages at phone, intermediate and wide widths. Record the visible difference and the reason for the choice. Keep the original when it works better.
 
 ## Review the whole page
+
+Read [the current research principles](PRINSIPPER.md) before choosing the page sequence. P5 gives the check for a visible change of task, and P8 gives the check for a choice carried to its destination.
+
+Use the catalogue to compare available components. Derive the site's sequence from its content and the visitor's decisions. Full-site experiments, competing compositions and their evidence belong in the research repo. In the theme catalogue, use the smallest rendered example that makes a component's purpose, alternatives and behaviour clear.
+
+Keep comparable choices recognisable. At a change of task, review the preceding, current and following sections together. Identify what the reader learns here, what remains familiar and what makes the change visible. Compare one change in heading, image, spacing, grouping or surface at a time when the transition is unclear.
+
+When the visitor chooses a named product, service or place, check that the destination visibly carries the choice into the next action. Verify both the click and direct entry. If an external destination requires another choice, describe what happens at the handoff or provide a verified direct link.
 
 Read the headings and actions in sequence. What decision does each section help the visitor make? Combine a shortcut grid with the answers when both fit on one screen. Keep useful facts near the decision, even if they appeared earlier.
 

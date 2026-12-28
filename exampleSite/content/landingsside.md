@@ -9,7 +9,7 @@ sections:
   - pattern: oppgaver
     id: finn-hjelp
     title: Hva trenger sykkelen?
-    variant: open
+    variant: responsive
     tone: neutral
     surface: subtle
     items:

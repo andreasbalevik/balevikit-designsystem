@@ -36,6 +36,18 @@
         {{ end }}
         {{ partial "components/editorial-rows.html" . }}
       </div>
+    {{ else if and (eq $name "kalender") (eq .variant "cards") }}
+      <ul role="list" class="mt-6 grid list-none gap-4 p-0 {{ partial "components/item-grid.html" .items }}">
+        {{ range .items }}
+          {{ if not (and .title .date .url) }}{{ errorf "kalender: each card needs title, date and url" }}{{ end }}
+          <li class="flex min-w-0">
+            {{ partial "components/card.html" (dict
+              "title" .title "url" .url "headingLevel" 3 "description" .description
+              "eventDate" (time.AsTime .date) "eventMeta" .meta
+            ) }}
+          </li>
+        {{ end }}
+      </ul>
     {{ else }}
       <div class="mt-6">{{ partial "components/editorial-rows.html" . }}</div>
     {{ end }}

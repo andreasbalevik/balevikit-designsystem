@@ -40,7 +40,9 @@
         <a class="ds-link" href="{{ printf "%skode/" $base | relURL }}">Vis {{ if $yaml }}YAML{{ else }}Hugo-kode{{ end }}</a>
       </div>
       <div class="pd-preview">
-        {{ if $yaml }}
+        {{ if $doc.compare }}
+          {{ partial $file (dict "section" (index $examples 0) "page" $source) }}
+        {{ else if $yaml }}
           {{ partial "patterns/render.html" (merge (index $examples 0) (dict "page" $source)) }}
         {{ else }}
           {{ partial $file . }}

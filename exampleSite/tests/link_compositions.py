@@ -9,6 +9,7 @@ class LinkPage(HTMLParser):
         super().__init__()
         self.section = None
         self.links = {}
+        self.lists = {}
         self.headings = []
         self.dates = []
         self.images = []
@@ -24,6 +25,8 @@ class LinkPage(HTMLParser):
             self.links[self.section] = []
         if tag == "a" and self.section:
             self.links[self.section].append(attrs["href"])
+        if tag == "ul" and self.section:
+            self.lists.setdefault(self.section, []).append(attrs)
         if tag == "h2" and self.section:
             self.headings.append(self.section)
         if tag == "time" and self.section:
@@ -79,3 +82,33 @@ for section, pattern, count in [("start", "hovedsak", 3), ("turer", "kalender", 
     assert links[section] == photos.links[section]
     assert any("sections:" in code and f"pattern: {pattern}" in code for code in snippets), pattern
 print("Photo compositions, calendar dates, responsive images and catalogue examples passed")
+
+tasks = LinkPage(root / "patterns/oppgaver/index.html")
+task_ids = ["sykkelhjelp", "sykkelhjelp-open", "sykkelhjelp-rows", "sykkelhjelp-responsive"]
+expected_tasks = tasks.links["sykkelhjelp"]
+for section in task_ids:
+    assert tasks.links[section] == expected_tasks, section
+
+def task_list_classes(page, section):
+    lists = page.lists[section]
+    assert len(lists) == 1, (section, lists)
+    return set(lists[0].get("class", "").split())
+
+default_classes = task_list_classes(tasks, "sykkelhjelp")
+open_classes = task_list_classes(tasks, "sykkelhjelp-open")
+rows_classes = task_list_classes(tasks, "sykkelhjelp-rows")
+responsive_classes = task_list_classes(tasks, "sykkelhjelp-responsive")
+assert "grid" in default_classes and "gap-4" in default_classes
+assert "md:grid-cols-3" in open_classes and "bv-task-links--responsive" not in open_classes
+assert "divide-y" in rows_classes and "sm:divide-y-0" not in rows_classes
+assert {"bv-task-links--responsive", "bv-task-links--responsive-md", "divide-y", "md:divide-y-0", "md:gap-4", "md:grid-cols-3"} <= responsive_classes
+
+landing = LinkPage(root / "landingsside/index.html")
+assert landing.links["finn-hjelp"] == expected_tasks
+assert "bv-task-links--responsive" in task_list_classes(landing, "finn-hjelp")
+print("Task link variants preserve order and responsive row-to-group classes")
+
+calendar = LinkPage(root / "patterns/kalender/index.html")
+assert calendar.links["turer-kort"] == photos.links["turer"]
+assert calendar.dates == photos.dates * 2
+print("Calendar rows and cards preserve destinations and dates")

@@ -19,6 +19,7 @@ sections:
     items:
       - title: Prøv et stående utsnitt
         src: images/photo-walk/river-portrait.jpg
+        ratio: "2/3"
         alt: Lyse åser bak skogen og elva.
         description: Hvor mye himmel vil du ha med?
         url: /fototur/#utsnitt

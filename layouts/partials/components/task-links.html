@@ -3,19 +3,26 @@
 {{ if or (not .id) (not .heading) (not .items) }}
   {{ errorf "components/task-links.html requires id, heading and items" }}
 {{ end }}
-{{ if and (isset . "variant") (not (in (slice "open" "rows") .variant)) }}{{ errorf "oppgaver: variant must be open or rows" }}{{ end }}
+{{ if and (isset . "variant") (not (in (slice "open" "rows" "responsive") .variant)) }}{{ errorf "oppgaver: variant must be open, rows or responsive" }}{{ end }}
 {{ $rows := eq .variant "rows" }}
+{{ $responsive := eq .variant "responsive" }}
+{{ $responsiveWideClasses := "sm:gap-4 sm:divide-y-0" }}
+{{ $responsiveBreakpointClass := "sm" }}
+{{ if eq (len .items) 3 }}
+  {{ $responsiveWideClasses = "md:gap-4 md:divide-y-0" }}
+  {{ $responsiveBreakpointClass = "md" }}
+{{ end }}
 <section {{ partial "layout/section-attrs.html" (merge . (dict "defaultTone" "support" "defaultSurface" "tinted")) | safeHTMLAttr }} aria-labelledby="{{ .id }}-heading">
   <div class="container">
     <h2 id="{{ .id }}-heading" class="ds-heading wrap-anywhere text-balance" data-size="lg">{{ .heading }}</h2>
     {{ with .description }}<p class="ds-paragraph mt-3 max-w-2xl">{{ . }}</p>{{ end }}
-    <ul role="list" class="mt-6 list-none p-0 {{ if $rows }}divide-y divide-current/20{{ else }}grid gap-4 {{ partial "components/item-grid.html" .items }}{{ end }}">
+    <ul role="list" class="mt-6 list-none p-0 {{ if $responsive }}bv-task-links--responsive bv-task-links--responsive-{{ $responsiveBreakpointClass }} grid gap-0 divide-y divide-current/20 {{ $responsiveWideClasses }} {{ partial "components/item-grid.html" .items }}{{ else if $rows }}divide-y divide-current/20{{ else }}grid gap-4 {{ partial "components/item-grid.html" .items }}{{ end }}">
       {{ range .items }}
         {{ if not .title }}{{ errorf "components/task-links.html: title is required" }}{{ end }}
         {{ if not .url }}{{ errorf "components/task-links.html: %q needs a destination" .title }}{{ end }}
         <li class="flex">
           {{ if $.variant }}
-          <div class="bv-task-open wrap-anywhere{{ if $rows }} w-full{{ end }}">
+          <div class="bv-task-open wrap-anywhere{{ if or $rows $responsive }} w-full{{ end }}">
             {{ with .icon }}<span class="bv-task-open__icon" aria-hidden="true">{{ partial "components/icon.html" (dict "name" . "class" "size-6") }}</span>{{ end }}
             <div{{ if $rows }} class="grid flex-1 gap-2 md:grid-cols-[1fr_2fr] md:gap-6"{{ end }}><h3 class="ds-heading" data-size="sm"><a class="ds-link" href="{{ partial "layout/link.html" .url }}">{{ .title }}</a></h3>{{ with .description }}<p class="ds-paragraph{{ if not $rows }} mt-2{{ end }}">{{ . }}</p>{{ end }}</div>
           </div>

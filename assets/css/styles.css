@@ -640,6 +640,16 @@ dialog::backdrop {
 .bv-task-open { display: flex; align-items: flex-start; gap: 1rem; padding-block: 1rem; }
 .bv-task-open__icon { flex: none; }
 
+/* Responsive task links read as compact rows on phones, then use the same
+   equal item-count grid as open groups once the viewport has room. */
+.bv-task-links--responsive .bv-task-open { padding-block: 0.75rem; }
+@media (min-width: 40rem) {
+  .bv-task-links--responsive-sm .bv-task-open { padding-block: 1rem; }
+}
+@media (min-width: 48rem) {
+  .bv-task-links--responsive-md .bv-task-open { padding-block: 1rem; }
+}
+
 @import "./custom.css";
 
 /* Keep the day, localised month and year together when event titles wrap. */

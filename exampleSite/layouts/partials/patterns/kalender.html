@@ -1,0 +1,11 @@
+{{ $calendar := merge .section (dict "page" .page) }}
+{{ partial "patterns/render.html" $calendar }}
+<div class="py-6">
+  <details class="ds-details">
+    <summary>Vis de samme turene som kort</summary>
+    <div class="p-0!">
+      <p class="ds-paragraph p-4">Legg til <code>variant: cards</code> i kalenderseksjonen for å bruke kort.</p>
+      {{ partial "patterns/render.html" (merge $calendar (dict "id" "turer-kort" "variant" "cards")) }}
+    </div>
+  </details>
+</div>

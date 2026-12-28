@@ -4,6 +4,16 @@ Compare the installed and target commits for the exact changes. This log starts 
 
 ## Unreleased
 
+- **Optional photo framing.** Set `ratio` on a secondary photo in `hovedsak` or an item in `bildeliste` to preserve a meaningful composition. Check the crop beside its text on phones. The default crops remain unchanged. No migration is required.
+
+- **Optional calendar cards.** Use `variant: cards` on `kalender` when readers start with the event name. The default date rows stay unchanged. Review title wrapping, date, venue and focus order. No migration is required.
+- **Example site only.** The workshop links each service to a directly accessible contact page with a matching email subject. General contact remains available.
+
+- **Inherited contact fix.** The email link keeps the configured subject if JavaScript is disabled or the script fails to load. No migration is required. Check any customer override of the contact template or script.
+- **Optional task layout.** Try `variant: responsive` on `oppgaver` for compact rows on narrow screens and open groups on wider ones. Compare the same links at `/patterns/oppgaver/` and try the full page at `/landingsside/`. Existing layouts stay unchanged. No migration is required.
+
+- **Design guidance.** The theme includes the research principles in `PRINSIPPER.md`. Review P5 and P8 when composing a journey or revising an existing one.
+
 - **Example site only.** Each pattern now has its own overview, code and accessibility pages. The searchable index links to related alternatives. Existing customer pages need no migration.
 
 - **Optional editorial sections.** Compare `hovedsak`, `kalender`, `bildetema` and `bildeliste` at `/fotoguide/`. Existing customer pages keep their layouts. No migration is required. Review photo crops, dates and link order when adopting the patterns.

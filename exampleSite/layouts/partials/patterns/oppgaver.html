@@ -1,18 +1,12 @@
-{{ $tasks := dict
-  "pattern" "oppgaver" "page" .
-  "id" "sykkelhjelp" "title" "Hva trenger sykkelen?"
-  "items" (slice
-    (dict "title" "Sjekk sykkelen" "icon" "check-badge" "url" "/sykkelverksted/#gjennomgang"
-      "description" "Sykkelen har stått i boden hele vinteren.")
-    (dict "title" "Finn feilen" "icon" "cog-6-tooth" "url" "/sykkelverksted/#reparasjon"
-      "description" "Du hører en ulyd når du tråkker.")
-    (dict "title" "Få hjelp med elsykkel" "icon" "question-mark-circle" "url" "/sykkelverksted/#elsykkel"
-      "description" "Motoren kobler ut i motbakker.")
-  )
-}}
+{{/* Use the full-page example as the single source of link text and targets. */}}
+{{ $tasks := dict "pattern" "oppgaver" "page" .page "id" "sykkelhjelp" "title" .section.title "items" .section.items "tone" .section.tone "surface" .section.surface }}
 {{ partial "patterns/render.html" $tasks }}
 <div class="container py-6!">
-  {{ range slice (dict "variant" "open" "label" "Vis de samme oppgavene uten kortrammer") (dict "variant" "rows" "label" "Vis de samme oppgavene i rader") }}
+  {{ range slice
+    (dict "variant" "responsive" "label" "Prøv rader på mobil og åpne grupper på bred skjerm")
+    (dict "variant" "open" "label" "Vis åpne grupper på alle skjermbredder")
+    (dict "variant" "rows" "label" "Vis rader på alle skjermbredder")
+  }}
     <details class="ds-details">
       <summary>{{ .label }}</summary>
       <div>{{ partial "patterns/render.html" (merge $tasks (dict "id" (printf "sykkelhjelp-%s" .variant) "variant" .variant)) }}</div>

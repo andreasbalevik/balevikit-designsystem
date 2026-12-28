@@ -7,7 +7,7 @@ pages:
   budskap: industri
   malgrupper: sykkelverksted
   bilde: fototur
-  oppgaver: sykkelverksted
+  oppgaver: landingsside
   snarveier: industri
   mest-brukt: sykkelverksted
   lenker: fototur

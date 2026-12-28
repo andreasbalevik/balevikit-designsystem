@@ -14,10 +14,11 @@ bilde:
   when: flere utsnitt må sees i sammenheng.
   check: Kontroller utsnittet på mobil. Beskriv det meningsbærende motivet i alternativteksten.
 oppgaver:
+  compare: true
   use: Leseren kjenner problemet, men kan trenge en forklaring for å velge riktig tjeneste.
   other: lenkenett
   when: navnene alene er nok til å velge.
-  check: Kontroller at hver forklaring følger sin egen lenke ved zoom. Prøv variantene med tastatur.
+  check: Bruk Tab gjennom valgene på smal og bred skjerm. Sjekk at rekkefølgen er den samme, og at hver forklaring følger riktig lenke ved forstørring.
 snarveier:
   use: To eller tre innganger er like viktige og trenger hver sin korte forklaring.
   other: hovedvalg
@@ -104,7 +105,8 @@ kontroll:
   when: et konkret kundeeksempel formidler resultatet bedre.
   check: Kontroller at viktig informasjon kan oppfattes uten farge eller ikon, og står i riktig leserekkefølge.
 kalender:
-  use: Leseren velger et arrangement ut fra dag og tidspunkt.
+  compare: true
+  use: Leseren vil finne en ledig dato eller sjekke når en bestemt aktivitet starter.
   other: aktuelt
   when: datoen forteller når en sak ble publisert.
   check: Sjekk at dag, måned og år leses sammen. Ved zoom må tid og sted fortsatt følge riktig arrangement.

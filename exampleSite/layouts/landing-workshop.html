@@ -8,9 +8,13 @@
 <section id="tjenester" class="container" aria-labelledby="arbeidet">
   <h2 id="arbeidet">Hva trenger sykkelen?</h2>
   <div class="mt-8 grid gap-8 lg:grid-cols-3">
-    <div id="gjennomgang"><h3 class="text-xl">Ettersyn etter vinteren</h3><p class="ds-paragraph mt-3">Har sykkelen stått en stund? Vi ser på bremser, gir, dekk og kjede. Si fra hvis sykkelen føles annerledes når du tråkker eller bremser.</p></div>
-    <div id="reparasjon"><h3 class="text-xl">Reparasjon</h3><p class="ds-paragraph mt-3">Har du flatt dekk, eller hopper giret? Fortell når problemet oppstår. En ulyd i motbakke kan være lettere å finne når vi vet hvilket gir du bruker.</p></div>
-    <div id="elsykkel"><h3 class="text-xl">Feil på elsykkelen</h3><p class="ds-paragraph mt-3">Ta med merke, modell og eventuell feilkode når du tar kontakt. Da kan vi avklare hva verkstedet kan undersøke.</p></div>
+    {{ range hugo.Data.workshop.services }}
+      <div id="{{ .id }}" tabindex="-1" class="flex flex-col items-start">
+        <h3 class="text-xl">{{ .title }}</h3>
+        <p class="ds-paragraph mt-3 mb-4">{{ .description }}</p>
+        <a class="ds-link mt-auto" href="/sykkelverksted/kontakt/{{ .id }}/">{{ .action }}</a>
+      </div>
+    {{ end }}
   </div>
 </section>
 
@@ -23,7 +27,7 @@
       <p class="ds-paragraph mt-4" data-size="sm">Dette er en eksempelside. Adressen kan ikke motta e-post.</p>
     </div>
     <div class="min-w-0">
-      {{ partial "components/contact-email.html" (dict "email" "verksted@example.invalid" "subject" "Sykkelverksted") }}
+      {{ partial "components/contact-email.html" (dict "email" hugo.Data.workshop.email "subject" "Sykkelverksted") }}
     </div>
   </div>
 </section>

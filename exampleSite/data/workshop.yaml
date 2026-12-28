@@ -1,0 +1,20 @@
+email: verksted@example.invalid
+services:
+  - id: gjennomgang
+    topic: Ettersyn
+    title: Ettersyn etter vinteren
+    description: Har sykkelen stått en stund? Vi ser på bremser, gir, dekk og kjede. Si fra hvis sykkelen føles annerledes når du tråkker eller bremser.
+    action: Avtal ettersyn
+    prompt: Fortell hvor lenge sykkelen har stått, og når du ønsker å levere den.
+  - id: reparasjon
+    topic: Reparasjon
+    title: Reparasjon
+    description: Har du flatt dekk, eller hopper giret? Fortell når problemet oppstår. En ulyd i motbakke kan være lettere å finne når vi vet hvilket gir du bruker.
+    action: Spør om reparasjon
+    prompt: Beskriv feilen og når du merker den. Oppgi gjerne når du trenger sykkelen tilbake.
+  - id: elsykkel
+    topic: Elsykkel
+    title: Feil på elsykkelen
+    description: Ta med merke, modell og eventuell feilkode når du tar kontakt. Da kan vi avklare hva verkstedet kan undersøke.
+    action: Få hjelp med elsykkelen
+    prompt: Oppgi merke og modell, og beskriv hva som skjer. Ta med feilkoden hvis du ser en i displayet.

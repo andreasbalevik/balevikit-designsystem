@@ -1,0 +1,16 @@
+{{ define "main" }}
+  {{ $service := .Params.service }}
+  <div class="container">
+    <div class="mx-auto max-w-2xl">
+      <h1 class="ds-heading wrap-anywhere text-balance" data-size="xl">{{ .Title }}</h1>
+      <p class="ds-paragraph mt-4" data-size="lg">{{ .Description }}</p>
+      <p class="ds-paragraph mt-4">
+        <a class="ds-link" href="/sykkelverksted/#arbeidet">Velg en annen tjeneste</a>
+      </p>
+      <p class="ds-paragraph mt-4" data-size="sm">Dette er en eksempelside. Adressen kan ikke motta e-post.</p>
+      {{ partial "components/contact-email.html" (dict
+        "email" hugo.Data.workshop.email "subject" (printf "Sykkelverksted – %s" $service.topic)
+      ) }}
+    </div>
+  </div>
+{{ end }}

@@ -17,3 +17,15 @@
     {{ end }}
   {{ end }}
 {{ end }}
+
+{{/* A direct visit must preserve the same workshop topic as a followed link. */}}
+{{ range hugo.Data.workshop.services }}
+  {{ $.AddPage (dict
+    "path" (printf "verkstedkontakt-%s" .id)
+    "url" (printf "/sykkelverksted/kontakt/%s/" .id)
+    "layout" "workshop-contact"
+    "title" .action "description" .prompt
+    "params" (dict "service" .)
+    "build" (dict "list" "never" "render" "always")
+  ) }}
+{{ end }}

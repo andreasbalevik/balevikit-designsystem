@@ -1,4 +1,5 @@
 for (const form of document.querySelectorAll('form[data-contact-email]')) {
+  const fallback = form.parentElement.querySelector('[data-contact-fallback]');
   const fields = Array.from(form.querySelectorAll('[required]'));
   const result = form.querySelector('[data-contact-result]');
   const draft = form.querySelector('[data-contact-draft]');
@@ -46,4 +47,5 @@ for (const form of document.querySelectorAll('form[data-contact-email]')) {
   });
 
   form.hidden = false;
+  if (fallback) fallback.hidden = true;
 }

@@ -6,6 +6,10 @@
 <section class="mx-auto mt-10 max-w-2xl rounded-lg bg-surface p-5 text-on-surface sm:p-8" aria-labelledby="{{ $id }}-title">
   <h2 id="{{ $id }}-title" class="mb-3 mt-0 text-2xl">{{ i18n "contact-email-title" }}</h2>
   <p class="mb-6">{{ i18n "contact-email-intro" }}</p>
+  {{- $subjectText := .subject | default "" | replaceRE `[\r\n]` " " -}}
+  {{- $subject := $subjectText | urlquery | replaceRE `\+` "%20" -}}
+  {{- $fallbackURL := printf "mailto:%s?subject=%s" $email $subject | safeURL -}}
+  <p data-contact-fallback><a class="ds-link" href="{{ $fallbackURL }}">{{ i18n "contact-email-open" }} ({{ $email }})</a></p>
   <form hidden data-contact-email data-recipient="{{ $email }}" data-subject="{{ .subject }}"
         aria-labelledby="{{ $id }}-title" method="post" novalidate>
     <div class="grid gap-5">
@@ -35,7 +39,6 @@
       </div>
     </div>
   </form>
-  <noscript><p><a class="ds-link" href="mailto:{{ $email }}">{{ i18n "contact-email-open" }} ({{ $email }})</a></p></noscript>
 </section>
 {{ with resources.Get "js/contact-email.js" }}
   {{ $script := . | minify | fingerprint }}
