@@ -16,6 +16,7 @@ serve:
 	hugo server --bind 127.0.0.1 --port 1314
 
 check: pending build
+	python3 scripts/test_release.py
 	ruby scripts/recount.rb
 	python3 scripts/audit_variation.py
 

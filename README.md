@@ -170,7 +170,7 @@ With the same Node and Chromium environment, run `node tests/task_counts.cjs` se
 
 The source checkout contains two Hugo sites. The theme stays at the root, exampleSite demonstrates it and research has its own Hugo configuration and release cycle. Customer snapshots use the explicit file list in `.agents/skills/p-balevikit/scripts/theme.sh`. Use that exporter to keep the research data and pilots out of the customer project. A full Git clone includes the screenshots.
 
-Run `npm ci --prefix exampleSite` and `npm ci --prefix research/scripts/screenshots` in a fresh source checkout. Use Hugo Extended, Node as specified in exampleSite/package.json, Python 3, Ruby and Make. For browser checks set CHROMIUM_PATH if Chrome is outside the default macOS location.
+Clone the source into a directory named `balevikit-designsystemet` to match the theme name in exampleSite/hugo.toml. Run `npm ci --prefix exampleSite` and `npm ci --prefix research/scripts/screenshots` in a fresh source checkout. Use Hugo Extended, Node as specified in exampleSite/package.json, Python 3, Ruby and Make. For browser checks set CHROMIUM_PATH if Chrome is outside the default macOS location.
 
 | Command from the repository root | Purpose |
 | --- | --- |

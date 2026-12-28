@@ -4,7 +4,7 @@
 
 Dette er en kopi av [de løpende forskningsprinsippene](https://github.com/andreasbalevik/balevikit-designsystem/blob/main/research/content/prinsipper.md). Merkingen V7 viser hvilket arbeid rådene kommer fra. Status og begrensninger står ved hvert råd. Kildelenkene går til researchmappen i Balevikit. Lokalt arbeid blir tilgjengelig der når det publiseres.
 
-Revidert 22. desember 2026 etter [gjennomgang av 23 forsider](https://github.com/andreasbalevik/balevikit-designsystem/blob/main/research/content/recipe.md). Prinsippene beskriver hva leseren skal kunne gjøre. [Oppskriften](https://github.com/andreasbalevik/balevikit-designsystem/blob/main/research/content/oppskrift.md) viser hvordan ulike strukturer kan løse samme oppgave.
+Revidert 26. desember 2026 med [23 forsider](https://github.com/andreasbalevik/balevikit-designsystem/blob/main/research/content/recipe.md) og en egen [studie av 15 lenkeveier](https://github.com/andreasbalevik/balevikit-designsystem/blob/main/research/content/brukerreiser.md). Prinsippene beskriver hva leseren skal kunne gjøre. [Oppskriften](https://github.com/andreasbalevik/balevikit-designsystem/blob/main/research/content/oppskrift.md) viser hvordan ulike strukturer kan løse samme oppgave.
 
 ## P1 — Gjør navigasjonen gjenkjennelig
 
@@ -58,7 +58,7 @@ Balevikit bruker `components/link-list.html` og `components/task-links.html`.
 
 La et selvstendig valg ha sin egen lenke. Samle neste steg når flere avsnitt leder til samme handling. Navngitt kontakt hos Kantega og direkte avslutning i footer hos Maxbo er to muligheter.
 
-V7 · Når en lenke bygger på et konkret valg, skal målet gjøre det mulig å kjenne igjen det som fortsatt gjelder. Det kan være en modell, tjeneste, havn eller prisperiode. Følg lenken og åpne samme mål direkte. Kontroller hva leseren ser og hva som blir med til neste handling. Hvis neste system krever et nytt valg, prøv en presis inngang eller forklar hva som må velges på nytt. Når ingen bestemt variant er valgt, kan en generell oversikt være riktig mål. [Observerte overganger og pilotkontroll](https://github.com/andreasbalevik/balevikit-designsystem/blob/main/research/content/sideforlop.md).
+V7 · Når en lenke bygger på et konkret valg, skal målet gjøre det mulig å kjenne igjen det som fortsatt gjelder. Det kan være en modell, tjeneste, havn eller prisperiode. Følg lenken og åpne samme mål direkte. Kontroller hva leseren ser og hva som blir med til neste handling. Hvis neste system krever et nytt valg, prøv en presis inngang eller forklar hva som må velges på nytt. Når ingen bestemt variant er valgt, kan en generell oversikt være riktig mål. [Observerte overganger og pilotkontroll](https://github.com/andreasbalevik/balevikit-designsystem/blob/main/research/content/sideforlop.md). Se også [Mekonomen og Pluscamp i v6](https://github.com/andreasbalevik/balevikit-designsystem/blob/main/research/content/brukerreiser.md).
 
 Balevikit bruker `components/cta.html`, `components/action-link.html` og `layout/footer.html`.
 

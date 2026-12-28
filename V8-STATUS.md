@@ -63,6 +63,6 @@ Testene passerte ved 320, 390, 640, 767, 768, 1024 og 1440 px. Testen følger ta
 
 ## Runde 5 · Samlet arbeidsområde
 
-Arbeid i temaroten på grenen `integrer-research`. Researchen ligger i `research/` med egne Hugo-innstillinger og egne versjoner. Begge skills er samlet i `.agents/skills/`. Kjør `make check`, `make visual-test` og ved behov `make pilot-test`. Se README for forutsetninger. V8 er fortsatt et forsøk.
+Arbeid i temaroten på `main`. Researchen ligger i `research/` med egne Hugo-innstillinger og egne versjoner. Begge skills er samlet i `.agents/skills/`. Kjør `make check`, `make visual-test` og ved behov `make pilot-test`. Se README for forutsetninger. V8 er fortsatt et forsøk.
 
-Importen bygger på arbeidskopien til `andreasbalevik/hugo-design-patterns-research` ved `e3b42ea81f646a66c19aab31a28e2f001bf64aa7` inkludert lokale researchendringer og upubliserte filer. Den gamle mappen beholdes for historikk. Ikke rediger begge kopiene. Det separate prosjektet skytemaal ble igjen der. Nye V7-testopptak legges i den ignorerte byggmappen. Opprinnelige skjermbilder og versjonsfiler er bevart.
+Importen bygger på arbeidskopien til `andreasbalevik/hugo-design-patterns-research` ved `e3b42ea81f646a66c19aab31a28e2f001bf64aa7` inkludert lokale researchendringer og upubliserte filer. Ved sammenslåingen tok vi også inn GitHub-versjonen `9aabe62`, inkludert den publiserte V6-studien og utgivelsestesten. V6 følger det publiserte arkivet. Det tidligere identitetsutkastet ligger i research/notes. Se det gamle GitHub-repoet for historikk og andreasbalevik/skytemaal for det separate prosjektet. Nye V7-testopptak legges i den ignorerte byggmappen. Opprinnelige skjermbilder og versjonsfiler er bevart.

@@ -1,8 +1,8 @@
 ---
-title: Ni prinsipper for Balevikit
+title: Åtte prinsipper for Balevikit
 ---
 
-Revidert 22. desember 2026 etter [gjennomgang av 23 forsider](/recipe/). Prinsippene beskriver hva leseren skal kunne gjøre. [Oppskriften](/oppskrift/) viser hvordan ulike strukturer kan løse samme oppgave.
+Revidert 26. desember 2026 med [23 forsider](/recipe/) og en egen [studie av 15 lenkeveier](../brukerreiser/). Prinsippene beskriver hva leseren skal kunne gjøre. [Oppskriften](/oppskrift/) viser hvordan ulike strukturer kan løse samme oppgave.
 
 ## P1 — Gjør navigasjonen gjenkjennelig
 
@@ -54,10 +54,6 @@ Balevikit bruker `components/link-list.html` og `components/task-links.html`.
 
 La et selvstendig valg ha sin egen lenke. Samle neste steg når flere avsnitt leder til samme handling. Navngitt kontakt hos Kantega og direkte avslutning i footer hos Maxbo er to muligheter.
 
+Ved overgang til en annen side eller leverandør, sjekk om tjeneste, sted og språk følger med. Åpne målet direkte også. Hvis kunden må velge på nytt, fortell hva som venter ved lenken. Se [Mekonomen og Pluscamp](../brukerreiser/).
+
 Balevikit bruker `components/cta.html`, `components/action-link.html` og `layout/footer.html`.
-
-## P9 — La kjennetegn følge leseren mellom seksjonene
-
-V6 · Hos Kantega, Digdir og Maxbo går en farge igjen i flere roller på begge skjermbredder. Velg et gjenkjennelig trekk fra kundens materiale og prøv det i både åpning og innhold. Undersøk hvilken funksjon fargen har før du velger primærfarge. [Se kildegrunnlag og begrensninger](/identitet/).
-
-Balevikit bruker profilens primary, neutral og support med `layout/section-attrs.html` og `components/action-link.html`.

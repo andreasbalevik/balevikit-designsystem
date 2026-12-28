@@ -1,6 +1,6 @@
 # Til Muse Code – fra v6 til v7
 
-Overlevert 23. desember 2026
+Historisk avlevering fra 23. desember 2026. Lokalt utkast på dette tidspunktet. Gjeldende plan ligger i [PLAN-V7.md](PLAN-V7.md).
 
 **Oppdraget er å vise hva brukeren får igjen for neste klikk.** Bruk Jostedal Industrier og Røyrvik Bygg og Betong til å prøve om samme designsystem kan gi to ulike og godt begrunnede sideforløp. Før du bruker mønstertallene til å velge utforming, må du avklare et avvik i hvordan kort registreres.
 
@@ -8,7 +8,7 @@ Les [prosjektreglene](AGENTS.md), [v7-planen](PLAN-V7.md) og [arbeidsfordelingen
 
 ## Hva har blitt bedre?
 
-[V6](content/versjoner/v6/status.json) har ni prinsipper og samme 23 nettsteder som v5. Det nye prinsippet P9 viser hvordan et visuelt kjennetegn kan følge leseren gjennom flere seksjoner. [Identitetsanalysen](content/identitet.md) viser hvordan Kantega, Digdir og Maxbo bruker farger i ulike roller på mobil og bred skjerm. Dette gir et bedre grunnlag for profilvalg. Brukereffekten er fortsatt ukjent.
+Det lokale identitetsutkastet hadde ni prinsipper og samme 23 nettsteder som v5. Den senere publiserte [v6-utgaven](content/versjoner/v6/status.json) dokumenterte brukerreiser og beholdt åtte prinsipper. Det nye prinsippet P9 viser hvordan et visuelt kjennetegn kan følge leseren gjennom flere seksjoner. [Identitetsanalysen](content/identitet.md) viser hvordan Kantega, Digdir og Maxbo bruker farger i ulike roller på mobil og bred skjerm. Dette gir et bedre grunnlag for profilvalg. Brukereffekten er fortsatt ukjent.
 
 [Arbeidsgrunnlaget](content/recipe.md) har nå 28 analyserte nettsteder. Sogn Snikkarlag, XL-BYGG, Gjensidige, If og Fremtind er allerede registrert. Gjenbruk opptakene der de dekker oppgaven, og sjekk hvilke klikk som mangler. De fem nettstedene inngår også i v7-planen og skal bare telles én gang hver.
 

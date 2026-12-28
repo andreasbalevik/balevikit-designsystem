@@ -48,9 +48,8 @@ Kjør `python3 scripts/audit_variation.py` separat for nabopar. Sammenlign bare 
 
 ## Steg 6 — Release (`make release`)
 
-Frys analysen: kopierer oppskrift/prinsipper/relasjoner/`sites.yml` til
-`content/versjoner/vN/`, stiller `status.json` (skjema under), bumpen
-`data/latest.json`. Fyll `status.json` (statuser, kandidater, notater),
+Kommandoen kopierer analysekapitlene rett under `content/` og `sites.yml` til
+`content/versjoner/vN/`, oppretter `status.json` og oppdaterer `data/latest.json`. Fyll `status.json` (statuser, kandidater, notater),
 bygg med `hugo --gc`. Publiserte versjoner redigeres aldri.
 
 ### status.json-skjema (`scripts/status-schema.json`)

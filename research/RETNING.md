@@ -33,6 +33,8 @@ Katalogen i `balevikit-designsystemet` har ved dette tidspunktet 25 mønstre for
 
 ## Neste gjennomgang
 
+[Undersøk hele nettstedet](content/nettsted.md). Følg en konkret oppgave mellom sider og prøv direkte inngang. Vurder om en side kan utgå eller om et svar trenger en egen adresse. La sidens oppgave avgjøre struktur, åpning og rekkefølge. I Balevikit bruker vi Digdirs designsystem gjennom hele reisen.
+
 Begynn med to mønstre som er vanskelige å skille. Be en leser finne en konkret tjeneste eller riktig frist i begge versjoner med samme innhold. Noter feilvalg og hvor leseren nøler. Bruk resultatet til å skjerpe valghjelpen eller justere strukturen.
 
 Følg [forskningsløpet](LOOP.md) for tellinger, terskler og versjoner. [Siste versjon](data/latest.json) peker på det fryste grunnlaget. Overføring til designsystemet krever en egen vurdering. Kontrollen av komponentstier kan ikke avgjøre om en side henger visuelt sammen.

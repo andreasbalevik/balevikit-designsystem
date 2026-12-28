@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Freeze the current analysis as a published version.
 
-Reads data/latest.json ({"latest": N}), copies recipe/prinsipper/relations +
+Reads data/latest.json ({"latest": N}), copies all top-level analysis pages and
 sites.yml into content/versjoner/v<N+1>/, scaffolds status.json (agent fills
 changes/candidates), bumps data/latest.json. Agent then edits status.json,
 rebuilds, and the version is published with the site.
@@ -27,12 +27,20 @@ if len(sys.argv) > 1:
 dest = VERSIONS / f"v{version}"
 if dest.exists():
     sys.exit(f"content/versjoner/v{version} exists already")
+if version != latest + 1:
+    sys.exit(f"expected v{latest + 1}")
+content = ROOT / "content"
+pages = sorted(p for p in content.glob("*.md") if not p.name.startswith("_"))
+required = {"recipe.md", "prinsipper.md", "nettsted.md", "brukerreiser.md",
+            "informasjonsarkitektur.md", "sidekomposisjon.md", "visuell-identitet.md",
+            "komposisjonsvalg.md", "relations.md", "oppskrift.md", "komposisjon.md",
+            "seksjonskomposisjoner.md"}
+missing = required - {p.name for p in pages}
+if missing:
+    sys.exit(f"missing release pages: {sorted(missing)}")
 dest.mkdir(parents=True)
-
-for name in ["recipe.md", "prinsipper.md", "relations.md", "oppskrift.md", "komposisjon.md", "seksjonskomposisjoner.md", "identitet.md"]:
-    src = ROOT / "content" / name
-    if src.is_file():
-        shutil.copy(src, dest / name)
+for page in pages:
+    shutil.copy(page, dest / page.name)
 shutil.copy(ROOT / "sites.yml", dest / "sites.yml")
 
 # scaffold structured status from prinsipper.md (## P<n> sections; mapping from

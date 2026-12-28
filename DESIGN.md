@@ -25,7 +25,7 @@ Before choosing surfaces, identify a detail specific to this business and its vi
 
 Record the source, exact value, intended use and approval status for primary, neutral and support in the customer brief. Explain type, corners, density and image direction. Mark a proposed palette provisional when the evidence is weak. Preserve approved identities on upgrades.
 
-Use one Theme Builder profile. Compare two surface treatments with the same photograph, then change only the subject. Check contrast, focus and recognition below the opening. Research v6, P9 compares three examples in `content/versjoner/v6/identitet.md` in the Hugo research project. The examples describe observed use and do not prescribe customer colours.
+Use one Theme Builder profile. Compare two surface treatments with the same photograph, then change only the subject. Check contrast, focus and recognition below the opening. The living research principle P9 compares three examples in `research/content/identitet.md`. The examples describe observed use and do not prescribe customer colours.
 
 ## Surfaces
 

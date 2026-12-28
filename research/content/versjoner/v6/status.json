@@ -1,6 +1,6 @@
 {
   "version": 6,
-  "date": "2026-12-22",
+  "date": "2026-12-26",
   "sites_analyzed": 23,
   "principles": [
     {
@@ -70,24 +70,26 @@
     },
     {
       "id": "P8",
-      "status": "unchanged",
+      "status": "changed",
       "mapping": [
         "components/action-link.html",
         "components/cta.html",
         "layout/footer.html"
       ],
       "theme_status": "covered"
-    },
-    {
-      "id": "P9",
-      "status": "new",
-      "mapping": [
-        "components/action-link.html",
-        "layout/section-attrs.html"
-      ],
-      "theme_status": "covered"
     }
   ],
-  "candidates": [],
-  "notes": "P9 bygger på Kantega, Digdir og Maxbo i to bredder. Identitet er nytt forskningsområde. Bruk eksisterende profil og seksjonsflater. Ingen nye komponenter, endringer i tellinger eller målt brukereffekt."
+  "candidates": [
+    {
+      "id": "C-overgang",
+      "evidence": "Mekonomen viser valgt EU-kontroll. Den generelle Book-lenken fra Kinsarvik viste flere steder.",
+      "recommendation": "Kontroller valgt tjeneste, språk og sted på målet. Prøv også direkte inngang."
+    },
+    {
+      "id": "C-prosjektinngang",
+      "evidence": "Tre piloter startet med tekstbasert hero. I fagpiloten kom første prosjektlenke innenfor 900 px på tre bredder etter ombygging.",
+      "recommendation": "Prøv direkte inngang til arbeidet før du velger åpning. Effekten på faktisk bruk må undersøkes."
+    }
+  ],
+  "notes": "23 forsider i opprinnelig register. Egen studie av 15 andre nettsteder med 30 lenkevalg og 15 sluttmål på to bredder. 3 Hugo-piloter med til sammen 14 sider. P8 er presisert. Ingen ny kategori eller obligatorisk mal. Ingen brukertest eller gjennomført bestilling."
 }

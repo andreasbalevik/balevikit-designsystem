@@ -45,3 +45,9 @@ Legge til en ny side? Én blokk i `sites.yml` med `slug`, `name`, `url`,
 Minimal Hugo uten tema (internt verktøy; bytt til balevikit-tema om det skal
 publiseres). `make build` bygger til `public/`, `make serve` serverer på
 127.0.0.1:1314.
+
+## v6 · Fra første valg til riktig sted
+
+[Studien](content/nettsted.md) skiller de 23 forsidene i registeret fra [15 nye lenkeveier](content/brukerreiser.md). De fem bransjene er utvalg for denne studien. De endrer ikke taksonomien i sites.yml.
+
+Kjør `make check` og `python3 scripts/check_designsystem.py`. Ved neste versjon kopierer `make release` alle analysekapitler rett under content/ unntatt filer med innledende understrek. Det omfatter nettsted.md og nye kapitler. Fyll ut status.json før publisering. Testen bruker en midlertidig kopi og lar tidligere versjoner ligge.

@@ -16,7 +16,7 @@ args = parser.parse_args()
 source_url = "https://github.com/andreasbalevik/balevikit-designsystem/blob/main/research/content/"
 _, front_matter, body = (root / "content/prinsipper.md").read_text().split("---\n", 2)
 title = re.search(r"^title: (.+)$", front_matter, re.M).group(1)
-body = re.sub(r"\]\(/([a-z][a-z0-9-]*)/\)", rf"]({source_url}\1.md)", body)
+body = re.sub(r"\]\((?:\.\.)?/([a-z][a-z0-9-]*)/\)", rf"]({source_url}\1.md)", body)
 expected = (
     "<!-- Generated from research/content/prinsipper.md. Run make principles-sync at the repository root. -->\n\n"
     f"# {title}\n\n"

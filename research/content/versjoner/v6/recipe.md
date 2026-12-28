@@ -17,7 +17,7 @@ title: Slik velger du struktur
 
 ## Hva forteller analysene?
 
-Av 23 forsider er 11 offentlige, 9 nettbutikker, 2 redaksjonelle reiselivssider og 1 B2B-side. Reiseliv er fortsatt en foreløpig kategorisering. Nettapotek og byggevarebutikker gir belegg for handel. Vi mangler egne analyser av lokale tjenester.
+Av 23 forsider er 11 offentlige, 9 nettbutikker, 2 redaksjonelle reiselivssider og 1 B2B-side. Reiseliv er fortsatt en foreløpig kategorisering. Nettapotek og byggevarebutikker gir belegg for handel. Lokale tjenester er undersøkt separat i [studien av lenkeveier](../brukerreiser/).
 
 I 17 av 75 sammenlignbare nabopar er layoutkoden lik. 10 av 17 sider med minst ett slikt par har en gjentakelse. I v3 var tallet 26 av 82. Forskjellen kommer fra korrigert koding av de samme nettstedene. Se [målinger og eksempler](/komposisjon/). Vi hopper aldri over en ukjent seksjon for å få et par. Visuell tyngde, opplevd særpreg og oppgavesuksess er ikke målt.
 

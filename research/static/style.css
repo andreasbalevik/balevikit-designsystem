@@ -10,3 +10,9 @@ code { font-size: .92em; }
 pre { overflow-x: auto; padding: .75rem; background: color-mix(in srgb, currentColor 8%, transparent); }
 table { border-collapse: collapse; }
 th, td { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); padding: .35rem .6rem; text-align: left; }
+body { overflow-wrap: anywhere; }
+.site-header { flex-wrap: wrap; }
+@media (max-width: 40rem) {
+  table { display: block; overflow-x: auto; }
+  th, td { min-width: 8rem; }
+}
