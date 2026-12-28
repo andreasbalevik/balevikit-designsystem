@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- Sidetype: PRODUKT-/PRISSIDE. Øver på Helhet 3+5+6: CTA-hero, sammenligningstabell, FAQ, gjentatt CTA, samme metadata i samme rekkefølge. -->
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trygg Forsikring – Bilforsikring</title>
+<style>
+:root{--ink:#17202b;--muted:#5a6675;--line:#e2e7ed;--blue:#1b4fd8;--navy:#0e2a5c;--soft:#f2f6fb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);line-height:1.55}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+/* Helhet 1: samme header som på forsiden — logo, segment, søk, handling */
+header{border-bottom:1px solid var(--line);background:#fff}
+.toprow{display:flex;align-items:center;gap:16px;padding:12px 20px}
+.logo{font-weight:800;font-size:22px;color:var(--blue)}
+.toprow nav{display:flex;gap:14px;margin-left:24px;font-size:15px}
+.toprow nav a{color:var(--ink);text-decoration:none}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:11px 24px;border-radius:24px;border:0;font-size:15px;font-weight:600;cursor:pointer}
+/* Helhet 3: produktside åpner med CTA-hero, ikke stemning */
+.hero{background:var(--navy);color:#fff;padding:44px 0}
+.hero h1{margin:0 0 8px;font-size:34px}
+.hero p{color:#c9d6ea;max-width:600px}
+.hero .btn{margin-top:14px}
+/* Helhet 5: USP-rad med samme egenskaper i samme rekkefølge */
+.usp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:26px 0}
+.usp div{border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center}
+/* Helhet 5: sammenligningstabell der vilkår skal sammenlignes */
+table{width:100%;border-collapse:collapse;margin:8px 0 26px;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left}
+th{background:var(--soft)}
+td.c{text-align:center}
+/* Helhet 3: FAQ som åpne svar for valgfrie detaljer */
+details{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+.pill{background:var(--navy);color:#fff;border-radius:12px;padding:30px;text-align:center;margin:26px 0}
+.pill .btn{margin-top:10px}
+/* Helhet 1: samme grupperte footer, ingen CTA-banner */
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--muted);margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:720px){.usp,footer .wrap{grid-template-columns:1fr}.toprow nav{display:none}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap toprow">
+<div class="logo">TRYGG</div>
+<nav><a href="#">Privat</a><a href="#">Bedrift</a><a href="#">Meld skade</a></nav>
+<span style="margin-left:auto"></span><a class="btn" href="#pris">Logg inn</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<h1>Bilforsikring som dekker det du faktisk treng</h1>
+<p>Velg mellom Ansvar, Delkasko, Kasko og Super. Same eigenskapar i same rekkjefølge under, så du kan samanlikne.</p>
+<a class="btn" href="#pris">Sjekk pris og kjøp</a>
+</div></div>
+
+<div class="wrap">
+<div class="usp">
+<div><strong>Raskt oppgjør</strong><br>Skade meldt i dag, svar innen to dager.</div>
+<div><strong>Leiebil inkludert</strong><br>I Kasko og Super, uten egenandel.</div>
+<div><strong>Elbil-fordel</strong><br>Lader og batteri dekket i alle nivå.</div>
+</div>
+
+<h2 id="pris">Sammenlign dekningene</h2>
+<table>
+<tr><th>Dekning</th><th>Ansvar</th><th>Delkasko</th><th>Kasko</th><th>Super</th></tr>
+<tr><td>Ansvar overfor andre</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td></tr>
+<tr><td>Brann, tyveri, glass</td><td class="c">–</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td></tr>
+<tr><td>Skade på egen bil</td><td class="c">–</td><td class="c">–</td><td class="c">✓</td><td class="c">✓</td></tr>
+<tr><td>Leiebil</td><td class="c">–</td><td class="c">–</td><td class="c">✓</td><td class="c">✓</td></tr>
+<tr><td>Pris fra per mnd</td><td class="c">189,–</td><td class="c">249,–</td><td class="c">312,–</td><td class="c">429,–</td></tr>
+</table>
+
+<h2>Spørsmål og svar</h2>
+<details><summary>Hva skjer etter at jeg trykker Sjekk pris?</summary><p>Du svarer på noen spørsmål og får pris med en gang. Kjøpet er ikke bindende før du signerer.</p></details>
+<details><summary>Kan jeg endre avtalen senere?</summary><p>Ja. Egenandel, dekning og forfallsdato endrer du selv på Mine sider.</p></details>
+<details><summary>Hvordan melder jeg skade?</summary><p>Logg inn og følg stegene. Du får kvittering og saksnummer med en gang.</p></details>
+
+<!-- Helhet 6, steg 4: gjentatt CTA der leseren har fått nok informasjon -->
+<div class="pill">
+<h2 style="margin-top:0">Klar for pris på din bil?</h2>
+<p>Tar to minutter. Ingen binding.</p>
+<a class="btn" href="#pris">Sjekk pris og kjøp</a>
+</div>
+</div>
+
+<footer><div class="wrap">
+<div><strong>Trenger du hjelp?</strong><br>800 12 345<br>Chat alle hverdager 8–16</div>
+<div><strong>Om Trygg</strong><br>Jobb · Presse · Bærekraft</div>
+<div><strong>Populært</strong><br>Bilforsikring · Reise · Vilkår</div>
+<div><strong>Land</strong><br>Norge · Sverige · Danmark</div>
+</div></footer>
+</body>
+</html>

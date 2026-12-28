@@ -1,0 +1,31 @@
+{
+  "slug": "kantega",
+  "front": "https://www.kantega.no/",
+  "captured_at": "2026-12-22",
+  "subpages": [
+    {
+      "url": "https://www.kantega.no/det-vi-gjor",
+      "label": "",
+      "base": "kantega--det-vi-gjor",
+      "ok": true
+    },
+    {
+      "url": "https://www.kantega.no/prosjekter",
+      "label": "",
+      "base": "kantega--prosjekter",
+      "ok": true
+    },
+    {
+      "url": "https://www.kantega.no/blogg-og-artikler",
+      "label": "",
+      "base": "kantega--blogg-og-artikler",
+      "ok": true
+    },
+    {
+      "url": "https://www.kantega.no/om-oss",
+      "label": "",
+      "base": "kantega--om-oss",
+      "ok": true
+    }
+  ]
+}

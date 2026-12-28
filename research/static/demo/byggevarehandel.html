@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- Sidetype: KATEGORILISTING. Øver på Helhet 3+4+5: filter-sidefelt, gjenbrukte kort, SEO-panel, pris+lager i samme rekkefølge. -->
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bygg og Bevar – Gulv</title>
+<style>
+:root{--ink:#191919;--muted:#5c5c5c;--line:#e3e3e3;--red:#c8102e;--beige:#f3ede1;--dark:#141414}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);line-height:1.5}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+/* Helhet 1: samme mørke header på alle sider */
+header{background:var(--dark);color:#fff}
+header .row{display:flex;align-items:center;gap:16px;padding:12px 20px}
+.logo{font-weight:800;font-size:22px}
+.search{flex:1;background:#fff;border-radius:20px;padding:8px 16px;color:#888;font-size:14px}
+nav.cats{display:flex;gap:16px;padding:10px 20px;font-size:14px;border-top:1px solid #333;flex-wrap:wrap}
+nav.cats a{color:#fff;text-decoration:none}
+.crumb{font-size:14px;color:var(--muted);padding:16px 0 0}
+h1{font-size:30px;margin:6px 0 4px}
+/* Helhet 3: listing = filter-sidefelt + kortgrid */
+.layout{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:18px 0 30px}
+.filters{border:1px solid var(--line);border-radius:8px;padding:16px;font-size:14px;align-self:start}
+.filters h3{margin:0 0 8px;font-size:15px}
+.filters label{display:block;margin:6px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+/* Helhet 5: kortanatomien er identisk med forsiden — bilde, merke, pris, lager, én knapp */
+.prod{border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.prod .img{height:150px;background:linear-gradient(135deg,#cfd8de,#9fb0bc)}
+.prod .b{padding:12px;font-size:14px}
+.prod .price{font-weight:800;font-size:18px;margin:6px 0}
+.prod .stock{color:#1c7a2e;font-size:13px}
+.prod button{background:var(--dark);color:#fff;border:0;border-radius:6px;padding:10px;margin:0 12px 12px;cursor:pointer;font-size:14px}
+/* Helhet 3: SEO-panel nederst på listing */
+.seo{background:var(--beige);border-radius:8px;padding:24px;margin:0 0 30px}
+/* Helhet 1: samme footer, ingen CTA-banner */
+footer{background:var(--dark);color:#ddd;padding:36px 0;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+@media(max-width:820px){.layout,.grid3,footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.layout,.grid3,footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="logo">BYGG&amp;BEVAR</div><div class="search">Søk etter vare, kategori eller guide …</div>
+</div><div class="wrap"><nav class="cats">
+<a href="#">Kampanje</a><a href="#">Trelast</a><a href="#">Gulv</a><a href="#">Kjøkken</a><a href="#">Bad</a><a href="#">Maling</a><a href="#">Råd og inspirasjon</a>
+</nav></div></header>
+
+<div class="wrap">
+<p class="crumb">Hjem / Kategorier / Gulv</p>
+<h1>Gulv til hele huset</h1>
+<p style="color:var(--muted)">5 203 produkter. Pris per enhet og lagerstatus per varehus står åpent på hvert kort.</p>
+<div class="layout">
+<aside class="filters">
+<h3>Kategori</h3>
+<label><input type="checkbox" checked> Parkett</label>
+<label><input type="checkbox"> Laminat</label>
+<label><input type="checkbox"> Vinyl</label>
+<h3>Merke</h3>
+<label><input type="checkbox"> SolidStep</label>
+<label><input type="checkbox"> NordicCraft</label>
+<h3>Lager</h3>
+<label><input type="checkbox" checked> På lager i mitt varehus</label>
+</aside>
+<div class="grid3">
+<div class="prod"><div class="img"></div><div class="b">SolidStep · Eikeparkett matt 14 mm<br><span class="price">499,– / m²</span><br><span class="stock">På lager i 2 varehus</span></div><button>Legg i handlevogn</button></div>
+<div class="prod"><div class="img"></div><div class="b">SolidStep · Ask hvitpigmentert<br><span class="price">549,– / m²</span><br><span class="stock">På lager i 4 varehus</span></div><button>Legg i handlevogn</button></div>
+<div class="prod"><div class="img"></div><div class="b">NordicCraft · Laminat eik rustikk<br><span class="price">249,– / m²</span><br><span class="stock">På lager i 5 varehus</span></div><button>Legg i handlevogn</button></div>
+<div class="prod"><div class="img"></div><div class="b">NordicCraft · Vinyl klikk grå<br><span class="price">329,– / m²</span><br><span class="stock">På lager i 3 varehus</span></div><button>Legg i handlevogn</button></div>
+<div class="prod"><div class="img"></div><div class="b">SolidStep · Stavparkett røkt eik<br><span class="price">899,– / m²</span><br><span class="stock">Bestillingsvare</span></div><button>Legg i handlevogn</button></div>
+<div class="prod"><div class="img"></div><div class="b">NordicCraft · Korkgulv natur<br><span class="price">399,– / m²</span><br><span class="stock">På lager i 1 varehus</span></div><button>Legg i handlevogn</button></div>
+</div>
+</div>
+<div class="seo">
+<h2>Legge gulv? Tenk på dette først</h2>
+<p>Underlag, fuktsperre og leggemønster avgjør resultatet. Våre guider viser hva du trenger til 20 m² stue, og varehusene kapper listverk på mål. <a href="#">Les gulvguiden →</a></p>
+</div>
+</div>
+
+<footer><div class="wrap">
+<div><strong>BYGG&amp;BEVAR</strong><br>Byggevare på nett og i 12 varehus over hele landet.</div>
+<div><strong>Byggtjenester</strong><br>Kapp · Utleie · Proff · Montasje</div>
+<div><strong>Om oss</strong><br>Varehus · Jobb · Presse · Bærekraft</div>
+<div><strong>Kundeservice</strong><br>Frakt · Retur · Kontakt · 800 00 000</div>
+</div></footer>
+</body>
+</html>

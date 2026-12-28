@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "date": "2026-12-22",
+  "sites_analyzed": 14,
+  "principles": [
+    {
+      "id": "P1",
+      "status": "new",
+      "mapping": [
+        "layout/footer.html",
+        "layout/header.html"
+      ],
+      "theme_status": "covered"
+    },
+    {
+      "id": "P2",
+      "status": "new",
+      "mapping": [],
+      "theme_status": "covered"
+    },
+    {
+      "id": "P3",
+      "status": "new",
+      "mapping": [
+        "components/hero.html",
+        "components/hero/banner.html",
+        "components/hero/image.html"
+      ],
+      "theme_status": "covered"
+    },
+    {
+      "id": "P4",
+      "status": "new",
+      "mapping": [
+        "components/card.html",
+        "components/images/image.html"
+      ],
+      "theme_status": "covered"
+    },
+    {
+      "id": "P5",
+      "status": "new",
+      "mapping": [],
+      "theme_status": "covered"
+    },
+    {
+      "id": "P6",
+      "status": "new",
+      "mapping": [],
+      "theme_status": "covered"
+    },
+    {
+      "id": "P7",
+      "status": "new",
+      "mapping": [
+        "components/icon.html"
+      ],
+      "theme_status": "covered"
+    },
+    {
+      "id": "P8",
+      "status": "new",
+      "mapping": [],
+      "theme_status": "covered"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "tabs",
+      "evidence": "1/11 (Kystverket)",
+      "recommendation": "defer — for tynt"
+    },
+    {
+      "id": "audience-toggle",
+      "evidence": "3/11",
+      "recommendation": "local recipe, no shared partial"
+    },
+    {
+      "id": "date-rows",
+      "evidence": "4/11",
+      "recommendation": "implemented as components/dated-list.html"
+    },
+    {
+      "id": "stats-bar",
+      "evidence": "3/11",
+      "recommendation": "implemented as components/stats.html"
+    },
+    {
+      "id": "newsletter-block",
+      "evidence": "3/11",
+      "recommendation": "implemented as components/newsletter.html"
+    }
+  ],
+  "notes": "Forste frosne versjon. P1-P8 etablert fra 14 sider (11 KOMMUNE_STAT, 1 KONSULENT_B2B, 2 REISELIV provisiorisk). Visuell verifisering 2026-12-22 korrigerte mattilsynet (fotohero + ikonetiketter) og kartverket (kort oppå hero)."
+}

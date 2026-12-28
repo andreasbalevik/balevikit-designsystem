@@ -63,6 +63,12 @@ async function compareCalendar(page, width) {
   await tabTo(page, '.pd-preview summary');
   await page.keyboard.press('Enter');
   await page.waitForSelector('#turer-kort a', {visible: true, timeout:3000});
+  // Chrome can report a link box before the opening disclosure accepts Tab.
+  await page.waitForFunction(() => {
+    const details = document.querySelector('.pd-preview details[open]');
+    const section = document.querySelector('#turer-kort');
+    return details && details.getBoundingClientRect().bottom >= section.getBoundingClientRect().bottom - 1;
+  }, {timeout: 3000});
   const rows = await measure(page, '#turer');
   const cards = await measure(page, '#turer-kort');
   assert.deepEqual(cards.links, rows.links);

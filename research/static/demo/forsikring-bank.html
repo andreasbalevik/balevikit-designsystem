@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- Sidetype: SKJEMAOPPGAVE. Øver på Helhet 3+1: overskrift + lenkeliste, samme footer. Ingen bilder, ingen kort. -->
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samhold Forsikring – Skjemaoppgaver</title>
+<style>
+:root{--ink:#1d242e;--muted:#5c6672;--line:#e3e7ec;--dark:#101418}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);line-height:1.6}
+.wrap{max-width:800px;margin:0 auto;padding:0 20px}
+/* Helhet 1: samme enkle header */
+header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line);max-width:100%}
+.logo{font-weight:800;font-size:20px}
+header .sp{margin-left:auto;display:flex;gap:14px;font-size:15px}
+section{padding:28px 0}
+h1{font-size:30px;margin:6px 0 4px}
+.lede{color:var(--muted);max-width:600px}
+/* Helhet 3: skjemaoppgave = lenkeliste. Hver rad er ett mål. */
+.tasklist{margin-top:18px;border-top:1px solid var(--line)}
+.tasklist a{display:flex;justify-content:space-between;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.tasklist a strong{font-size:17px}
+.tasklist a span{color:var(--muted);font-size:14px;display:block}
+.tasklist a i{font-style:normal;color:var(--muted)}
+.note{background:#f4f6f8;border-radius:8px;padding:18px;margin-top:22px;font-size:15px}
+/* Helhet 1: samme footer med eierlinje */
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted);margin-top:20px}
+footer .fw{max-width:800px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}
+@media(max-width:640px){footer .fw{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">SAMHOLD</div><div class="sp"><span>Søk</span><span>Meny ☰</span></div></header>
+
+<div class="wrap"><section>
+<h1>Skjemaoppgaver</h1>
+<p class="lede">Meld inn det banken trenger før forsikringen gjelder. Logg inn med BankID der skjemaet ber om det — du får kvittering med en gang.</p>
+<div class="tasklist">
+<a href="#"><span><strong>Egenerklæring om helse</strong><span>Fylles ut før personforsikring trer i kraft.</span></span><i>→</i></a>
+<a href="#"><span><strong>Helseerklæring ved utvidelse</strong><span>Når du øker dekning eller legger til familie.</span></span><i>→</i></a>
+<a href="#"><span><strong>Skademelding</strong><span>Meld og følg saken din med saksnummer.</span></span><i>→</i></a>
+<a href="#"><span><strong>Endre forfallsdato</strong><span>Flytt trekket til lønningsdag uten gebyr.</span></span><i>→</i></a>
+<a href="#"><span><strong>Fullmakt for rådgiver</strong><span>La banken hente opplysninger for deg.</span></span><i>→</i></a>
+</div>
+<div class="note"><strong>Trenger du hjelp?</strong> Ring 800 45 000 alle hverdager 8–16, eller send melding fra Mine sider.</div>
+</section></div>
+
+<footer><div class="fw">
+<div><strong>SAMHOLD FORSIKRING AS</strong><br>Org.nr 123 456 789 · Eid av SpareBank 1, DNB og Eika.</div>
+<div><a href="#">Forsikringene dine</a><br><a href="#">Meld skade</a><br><a href="#">Kontakt</a></div>
+<div>LinkedIn · Instagram</div>
+</div></footer>
+</body>
+</html>

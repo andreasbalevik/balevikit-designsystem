@@ -4,6 +4,8 @@ Compare the installed and target commits for the exact changes. This log starts 
 
 ## Unreleased
 
+- **Source checkout.** Research now lives under `research/` with its own Hugo site. The snapshot exporter keeps research files out of customer projects. The generated principles link to the new source location. No customer migration is required.
+
 - **Optional photo framing.** Set `ratio` on a secondary photo in `hovedsak` or an item in `bildeliste` to preserve a meaningful composition. Check the crop beside its text on phones. The default crops remain unchanged. No migration is required.
 
 - **Optional calendar cards.** Use `variant: cards` on `kalender` when readers start with the event name. The default date rows stay unchanged. Review title wrapping, date, venue and focus order. No migration is required.

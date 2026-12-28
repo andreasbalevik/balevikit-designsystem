@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }} · {{ site.Title }}</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a href="/">{{ site.Title }}</a>
+  <nav><a href="/patterns/">Mønstre per side</a> · <a href="/recipe/">Oppskrift</a> · <a href="/oppskrift/">Oppskrift</a> · <a href="/prinsipper/">Prinsipper</a></nav>
+</header>
+<main>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <ul class="page-list">
+    {{ range .Pages }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ with .Params.category }}<code>{{ . }}</code>{{ end }}
+      {{ with .Params.source_url }}<span class="url">{{ . }}</span>{{ end }}
+    </li>
+    {{ end }}
+  </ul>
+</main>
+</body>
+</html>

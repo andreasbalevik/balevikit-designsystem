@@ -1,0 +1,53 @@
+---
+title: Åtte prinsipper for Balevikit
+---
+
+Revidert 22. desember 2026 etter [gjennomgang av 23 forsider](/recipe/). Prinsippene beskriver hva leseren skal kunne gjøre. [Oppskriften](/oppskrift/) viser hvordan ulike strukturer kan løse samme oppgave.
+
+## P1 — Gjør navigasjonen gjenkjennelig
+
+Behold logo, meny og nyttige kontaktveier på samme sted gjennom nettstedet. Velg søk, språk og innlogging etter behov. Søk i toppfeltet er registrert på 7 av 11 offentlige sider.
+
+Balevikit bruker `layout/header.html` og `layout/footer.html`.
+
+## P2 — Prioriter grunnen til besøket
+
+9 av 11 offentlige forsider har en registrert oppgaveinngang eller snarvei før nyheter. På Kystverket kommer nyhetene før tjenestekortene, men etter søk. Bruk rekkefølgen som en redaksjonell beslutning.
+
+Balevikit bruker rekkefølgen i landingssidens innhold.
+
+## P3 — Vis hva siden tilbyr
+
+Velg mellom tekst, todeling, eget tekstpanel og foto med tekst over. Bruk inntil to handlinger i et samlet budskap. Flere likeverdige innganger kan få en egen gruppe. 12 av 23 filer registrerer 0–2 handlinger på selve åpningen. Enkeltkort i Maxbo og Tolletaten er utelatt fra denne tellingen.
+
+Balevikit bruker `components/hero.html` og `components/hero/intro.html`.
+
+## P4 — Gjør like valg sammenlignbare
+
+Vis de samme egenskapene i samme rekkefølge. En lenket flate skal ha ett mål. Behold dato for kurs, pris for varer og sted for annonser når dette skiller valgene. FINN viser hvorfor vurderingsstjerner ikke er et generelt krav.
+
+Balevikit bruker `components/card.html`, `components/card-section.html` og `components/facts.html`.
+
+## P5 — La motiv og struktur bidra hver for seg
+
+Behold en nyttig struktur når motivet gir seksjonen særpreg. Bytt struktur når det gjør neste oppgave lettere å forstå. 18 av 23 har todeling. 26 av 82 målbare nabopar har lik layoutkode. Boots bruker portrett og konsultasjonsfoto i samme todeling. Se [bildevalgene](/relations/).
+
+Balevikit bruker `components/text-image.html`, `components/images/image.html` og `layout/section-attrs.html`.
+
+## P6 — Grupper etter hva som skal leses sammen
+
+Velg rader når datoen styrer valget, kort når flere egenskaper må sammenlignes og steg når rekkefølgen er avgjørende. Arbeidstilsynet bruker også kort til arrangementer.
+
+Balevikit bruker `components/content-list.html`, `components/card-section.html` og `components/steps.html`.
+
+## P7 — Gi hver inngang nok forklaring
+
+Korte, kjente navn kan stå i en lenkeliste. Når leseren må kjenne igjen en situasjon, behold tittel, forklaring og mål sammen i kort, åpne grupper eller rader. Radvarianten er et designvalg til utprøving. Vi har ikke målt hvilken variant som fungerer best.
+
+Balevikit bruker `components/link-list.html` og `components/task-links.html`.
+
+## P8 — Legg handlingen ved beslutningen
+
+La et selvstendig valg ha sin egen lenke. Samle neste steg når flere avsnitt leder til samme handling. Navngitt kontakt hos Kantega og direkte avslutning i footer hos Maxbo er to muligheter.
+
+Balevikit bruker `components/cta.html`, `components/action-link.html` og `layout/footer.html`.

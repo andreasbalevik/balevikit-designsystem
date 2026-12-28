@@ -96,7 +96,7 @@ Let groups grow independently when a title wraps. Stack whole groups on narrow s
 
 Compare the sections on `/fotoguide/` with the same three photographs. Choose `hovedsak` when one story deserves a larger image and its own introduction. Use `bildetema` when a photograph identifies a group of destinations. Use `bildeliste` for peers when the reader needs to scan titles. If the next decision is about availability, let a date block lead each row with `kalender`. Keep the date, time and place together at phone width. For a choice driven by activity, try `kalender` with `variant: cards`. Hold the dates, venues and links fixed. Ask which activity fits a particular date and then when a named activity takes place. Check both tasks before changing the default. Use `aktuelt` for a publication date with less visual emphasis.
 
-Check the focal point at thumbnail size, the reading order in one column and the longest heading at 200% zoom. The section examples use fictional event dates and local photographs. The research notes in `hugo-design-patterns-research/content/seksjonskomposisjoner.md` distinguish observations from these adaptations.
+Check the focal point at thumbnail size, the reading order in one column and the longest heading at 200% zoom. The section examples use fictional event dates and local photographs. The research notes in `research/content/seksjonskomposisjoner.md` distinguish observations from these adaptations.
 
 ### Compare layouts with the same content
 
@@ -115,7 +115,7 @@ Read three neighbouring sections together. Name the decision that changes, the v
 
 At phone width, check whether the last item still belongs visually to its own group. Compare the space inside that group with the pause before the next heading. A change of surface may already mark the boundary. Adjust one cue at a time and keep the original if it reads more clearly.
 
-Research v4 examined seven selected transitions on four sites. Each showed more space after the group than between rows. The ratios varied across sites and widths. Use this as a review question. Keep the existing spacing scale. See `hugo-design-patterns-research/content/versjoner/v4/komposisjon.md` for the measurements and limits.
+Research v4 examined seven selected transitions on four sites. Each showed more space after the group than between rows. The ratios varied across sites and widths. Use this as a review question. Keep the existing spacing scale. See `research/content/versjoner/v4/komposisjon.md` for the measurements and limits.
 
 ### Two ways to compose a journey
 

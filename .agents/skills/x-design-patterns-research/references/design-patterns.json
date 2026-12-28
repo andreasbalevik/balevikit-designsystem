@@ -1,0 +1,1208 @@
+{
+  "meta": {
+    "version": "0.1",
+    "last_updated": "2026-12-22",
+    "total_sites_analyzed": 12,
+    "counts": {
+      "PUBLIC_INFO/KOMMUNE_STAT": 11,
+      "SAAS_PRODUCT/KONSULENT_B2B": 1
+    },
+    "method": "Workflow fetch (web_fetch text extraction) for 11 sites + manual parent fetch for toll.no; visuals/spacing inferred from DOM order/grouping, not screenshot-verified. Synthesis evidence from workflow synthesis child was lost (schema); counts recomputed deterministically from per-site evidence.",
+    "status": "partial: JS-rendered states, exact pixels/columns unverified on all sites (see per-site unresolved)",
+    "pareto": "5 vital rules (recipe.md) carry the skeleton; other patterns are conditional modules chosen by content job, never stacked by habit.",
+    "visual_verification": "2026-12-22, 9 screenshots: confirmed P1,P3-P5,P7; corrected mattilsynet (photo hero + overlay alert card, icon topic cards, outlined CTA buttons) and kartverket (service cards overlap hero, solid date blocks, tinted cards); subpage grammar reuses front grammar (toll/bedrift); reiseliv screenshots blocked by bot walls"
+  },
+  "design_system_mapping": {
+    "_comment": "Generic semantic mapping pending a real project design system; replace tokens/components before Design mode.",
+    "tokens": {
+      "spacing_tight": "tight",
+      "spacing_medium": "medium",
+      "spacing_section": "generous section padding"
+    },
+    "components": {
+      "service_grid": "service_grid + news_grid",
+      "service_grid/icon_card": "service_grid/icon_card",
+      "card_grid": "card_grid + spacing_medium",
+      "split_promo": "split_promo + spacing_section",
+      "news_grid/card_media_top": "news_grid/card_media_top",
+      "sectioned_lists": "sectioned_lists",
+      "footer_columns": "footer_columns + link_list",
+      "header_nav/mega_menu": "header_nav/mega_menu",
+      "hero_search": "hero_search + spacing_section",
+      "audience_tabs": "audience_tabs",
+      "stats_bar": "stats_bar",
+      "newsletter_cta": "newsletter_cta",
+      "promo_banner": "promo_banner + spacing_section",
+      "link_list": "link_list distribution",
+      "event_list": "event_list + report_list",
+      "alert_cta_banner": "alert_cta_banner",
+      "hero_*": "hero_* maxCtas={2}"
+    }
+  },
+  "core_principles": [
+    {
+      "id": "pat_three_col_card_grid",
+      "rule": "Use 3-column card grids (medium spacing) for task, news, event and featured-card groups; typically 3–8 cards.",
+      "anti": "Never a dense paragraph wall for services/news; group into repeated cards.",
+      "design_system_ref": "card_grid + spacing_medium",
+      "confidence_score": 9,
+      "seen_count": 9,
+      "scope": "ALL"
+    },
+    {
+      "id": "pat_two_col_split_alternation",
+      "rule": "Alternate grids with 2-column splits (text/media) to vary visual weight between sections.",
+      "anti": "Never stack two identical grids or two full-bleed banners back to back.",
+      "design_system_ref": "split_promo + spacing_section",
+      "confidence_score": 11,
+      "seen_count": 11,
+      "scope": "ALL"
+    },
+    {
+      "id": "pat_news_card_anatomy",
+      "rule": "News/story cards: image on top, title as link, short excerpt, date; exactly 1 CTA per card.",
+      "anti": "Never card without image+title+excerpt pattern; never mixed news/events/reports in one feed.",
+      "design_system_ref": "news_grid/card_media_top",
+      "confidence_score": 4,
+      "seen_count": 4,
+      "scope": "ALL"
+    },
+    {
+      "id": "pat_no_second_fullbleed_banner",
+      "rule": "At most one full-bleed/promo banner in the flow; place it between grids, never two in a row.",
+      "anti": "Never two full-bleed banners in a row; never duplicate hero banner.",
+      "design_system_ref": "promo_banner + spacing_section",
+      "confidence_score": 5,
+      "seen_count": 5,
+      "scope": "ALL"
+    },
+    {
+      "id": "pat_hero_max_two_cta",
+      "rule": "Hero carries at most 2 CTAs (often 0: title/search/task cards carry navigation instead).",
+      "anti": "Never a hero CTA cluster; never repeat the hero CTA pair down the page.",
+      "design_system_ref": "hero_* maxCtas={2}",
+      "confidence_score": 8,
+      "seen_count": 8,
+      "scope": "ALL"
+    }
+  ],
+  "categories": {
+    "KOMMUNE_STAT": {
+      "archetype": "PUBLIC_INFO",
+      "sites_count": 11,
+      "recommended_flow": [
+        "header",
+        "hero",
+        "task_grid",
+        "quick_links",
+        "promo_split",
+        "events",
+        "news",
+        "footer"
+      ],
+      "standard_rules": [
+        {
+          "id": "pat_utility_before_news",
+          "rule": "Put task/service entry (grid, list or hero service cards) before news/editorial sections.",
+          "anti": "Never lead the homepage with Aktuelt/news before tasks on a public front page (HI/Kystverket are noted contradictions).",
+          "design_system_ref": "service_grid + news_grid",
+          "confidence_score": 9,
+          "seen_count": 9,
+          "scope": "PUBLIC_INFO"
+        },
+        {
+          "id": "pat_service_cards_icon_title_desc",
+          "rule": "Service/task cards: icon or illustration above title, title + one short line, whole card is the link, 1 CTA per card.",
+          "anti": "Never text-only service navigation in main content; never icon-less task rows (Mattilsynet topic labels are the contradiction).",
+          "design_system_ref": "service_grid/icon_card",
+          "confidence_score": 6,
+          "seen_count": 6,
+          "scope": "PUBLIC_INFO"
+        },
+        {
+          "id": "pat_three_col_card_grid",
+          "rule": "Use 3-column card grids (medium spacing) for task, news, event and featured-card groups; typically 3–8 cards.",
+          "anti": "Never a dense paragraph wall for services/news; group into repeated cards.",
+          "design_system_ref": "card_grid + spacing_medium",
+          "confidence_score": 8,
+          "seen_count": 8,
+          "scope": "ALL"
+        },
+        {
+          "id": "pat_two_col_split_alternation",
+          "rule": "Alternate grids with 2-column splits (text/media) to vary visual weight between sections.",
+          "anti": "Never stack two identical grids or two full-bleed banners back to back.",
+          "design_system_ref": "split_promo + spacing_section",
+          "confidence_score": 10,
+          "seen_count": 10,
+          "scope": "ALL"
+        },
+        {
+          "id": "pat_news_card_anatomy",
+          "rule": "News/story cards: image on top, title as link, short excerpt, date; exactly 1 CTA per card.",
+          "anti": "Never card without image+title+excerpt pattern; never mixed news/events/reports in one feed.",
+          "design_system_ref": "news_grid/card_media_top",
+          "confidence_score": 4,
+          "seen_count": 4,
+          "scope": "ALL"
+        },
+        {
+          "id": "pat_homogeneous_sections",
+          "rule": "Give news, events, reports, blog, deadlines, vacancies each their own headed section; do not merge into one feed.",
+          "anti": "Never one mixed Aktuelt wall combining content types.",
+          "design_system_ref": "sectioned_lists",
+          "confidence_score": 7,
+          "seen_count": 7,
+          "scope": "PUBLIC_INFO"
+        },
+        {
+          "id": "pat_grouped_footer_columns",
+          "rule": "End with grouped footer link columns (3–4 groups: about the site / about the authority / contact / shortcuts) plus social where present.",
+          "anti": "Never a single-row footer link dump.",
+          "design_system_ref": "footer_columns + link_list",
+          "confidence_score": 7,
+          "seen_count": 7,
+          "scope": "PUBLIC_INFO"
+        },
+        {
+          "id": "pat_header_controls_search_menu_lang",
+          "rule": "Keep search, menu and language as header controls; header carries logo + search + menu (+ language, + login/account where relevant).",
+          "anti": "Never bury language/login in the footer only (Toll/Enova/Landbruk audience+lang live in header).",
+          "design_system_ref": "header_nav/mega_menu",
+          "confidence_score": 7,
+          "seen_count": 7,
+          "scope": "PUBLIC_INFO"
+        },
+        {
+          "id": "pat_audience_toggle",
+          "rule": "When two audiences exist, separate them with a header toggle/tabs (PRIVAT/BEDRIFT, Forbruker/Bedrift, Landbruket/Forvaltningen) — never mix their cards.",
+          "anti": "Never mixed-audience cards without a toggle.",
+          "design_system_ref": "audience_tabs",
+          "confidence_score": 3,
+          "seen_count": 3,
+          "scope": "PUBLIC_INFO"
+        },
+        {
+          "id": "pat_stats_numbers_only",
+          "rule": "Proof/stats as bare number+label rows (3–6 facts), no prose paragraph, no CTA on the stat block itself.",
+          "anti": "Never prose-paragraph stats.",
+          "design_system_ref": "stats_bar",
+          "confidence_score": 3,
+          "seen_count": 3,
+          "scope": "PUBLIC_INFO"
+        },
+        {
+          "id": "pat_compact_newsletter_near_end",
+          "rule": "Newsletter as one compact block near the end: short prompt (~5–12 words) + email field + 1 subscribe CTA.",
+          "anti": "Never a second newsletter/notice banner duplicated in the body flow.",
+          "design_system_ref": "newsletter_cta",
+          "confidence_score": 3,
+          "seen_count": 3,
+          "scope": "PUBLIC_INFO"
+        },
+        {
+          "id": "pat_no_second_fullbleed_banner",
+          "rule": "At most one full-bleed/promo banner in the flow; place it between grids, never two in a row.",
+          "anti": "Never two full-bleed banners in a row; never duplicate hero banner.",
+          "design_system_ref": "promo_banner + spacing_section",
+          "confidence_score": 5,
+          "seen_count": 5,
+          "scope": "ALL"
+        },
+        {
+          "id": "pat_equal_weight_links_no_single_hero_cta",
+          "rule": "No single dominant marketing CTA on public front pages; many equal-weight task links distributed across sections, each section links onward once.",
+          "anti": "Never one repeated hero CTA down the whole page.",
+          "design_system_ref": "link_list distribution",
+          "confidence_score": 6,
+          "seen_count": 6,
+          "scope": "PUBLIC_INFO"
+        },
+        {
+          "id": "pat_events_reports_dated_lists",
+          "rule": "Events and reports as dated list rows (date block/tag + title link + meta), separate from news cards.",
+          "anti": "Never merge events/reports into the news card grid.",
+          "design_system_ref": "event_list + report_list",
+          "confidence_score": 4,
+          "seen_count": 4,
+          "scope": "PUBLIC_INFO"
+        },
+        {
+          "id": "pat_alert_task_prominent",
+          "rule": "Safety/reporting tasks (Varsle, alerts) get a prominent banner or header menu entry, repeated where the task is critical.",
+          "anti": "Never bury alert/reporting links in the footer only.",
+          "design_system_ref": "alert_cta_banner",
+          "confidence_score": 3,
+          "seen_count": 3,
+          "scope": "PUBLIC_INFO"
+        },
+        {
+          "id": "pat_hero_max_two_cta",
+          "rule": "Hero carries at most 2 CTAs (often 0: title/search/task cards carry navigation instead).",
+          "anti": "Never a hero CTA cluster; never repeat the hero CTA pair down the page.",
+          "design_system_ref": "hero_* maxCtas={2}",
+          "confidence_score": 7,
+          "seen_count": 7,
+          "scope": "ALL"
+        }
+      ],
+      "below_threshold_observations": [
+        {
+          "id": "pat_hero_search_question",
+          "rule": "Variant: hero is a question heading + search field (or tool cards under the question), generous spacing.",
+          "anti": "Never marketing pitch copy before the search/task entry on public front pages.",
+          "design_system_ref": "hero_search + spacing_section",
+          "seen_count": 2,
+          "scope": "PUBLIC_INFO"
+        }
+      ]
+    },
+    "KONSULENT_B2B": {
+      "archetype": "SAAS_PRODUCT",
+      "sites_count": 1,
+      "recommended_flow": [
+        "hero",
+        "intro",
+        "service_grid",
+        "project_grid",
+        "quote",
+        "cta",
+        "blog_grid",
+        "careers_split",
+        "contact_person"
+      ],
+      "standard_rules": [],
+      "note": "Single-site category (Kantega); no pattern promoted. Below threshold: own-section blog, named-person final CTA, no consecutive conversion banners."
+    }
+  },
+  "analyzed_sites": [
+    {
+      "url": "https://www.kantega.no/",
+      "archetype": "SAAS_PRODUCT",
+      "category": "KONSULENT_B2B",
+      "source": "workflow",
+      "flow": "hero > intro_positioning > service_grid > project_grid > quote_person > summer_cta > blog_grid > careers_split > events > contact_person_cta",
+      "flow_raw": "hero > intro_positioning > service_grid > project_grid > quote_person > summer_cta > blog_grid > careers_split > courses_events > contact_person_cta",
+      "evidence": [
+        "CLASSIFY archetype=SAAS_PRODUCT category=KONSULENT_B2B confidence=high",
+        "FLOW hero > intro_positioning > service_grid > project_grid > quote_person > summer_cta > blog_grid > careers_split > courses_events > contact_person_cta",
+        "PRIMITIVE hero layout=single-col-narrow density=~26w/0cta/2img spacing=generous",
+        "PRIMITIVE intro_positioning layout=single-col-narrow density=~42w/2cta spacing=generous",
+        "PRIMITIVE service_grid layout=3-col-card-grid density=6cards/1section-cta spacing=medium",
+        "PRIMITIVE project_grid layout=list density=4cases/1explicit-cta spacing=medium",
+        "PRIMITIVE quote_person layout=single-col-narrow density=~22w/0cta spacing=generous",
+        "PRIMITIVE summer_cta layout=2-col-split density=~42w/2cta spacing=generous",
+        "PRIMITIVE blog_grid layout=3-col-card-grid density=3cards/1section-cta spacing=medium",
+        "PRIMITIVE careers_split layout=2-col-split density=~50w/2cta spacing=generous",
+        "PRIMITIVE courses_events layout=2-col-split density=2cards/2cta spacing=medium",
+        "PRIMITIVE contact_person_cta layout=single-col-narrow density=~35w/2cta spacing=generous",
+        "ANATOMY hero icons=none ctas=0 note=H1+subcopy+2 people photos",
+        "ANATOMY intro_positioning icons=none ctas=2 note=heading+para+dual text links",
+        "ANATOMY service_grid icons=none ctas=7 note=5 service title+desc links+section link+contact card",
+        "ANATOMY project_grid icons=none ctas=1 note=4 cases client-tag+title+desc; only first explicit CTA in fetch",
+        "ANATOMY quote_person icons=none ctas=0 note=blockquote+name/role attribution",
+        "ANATOMY summer_cta icons=none ctas=2 note=eyebrow+heading+para+photo",
+        "ANATOMY blog_grid icons=none ctas=1 note=3 cards Blogg-tag+title+excerpt+author/date",
+        "ANATOMY careers_split icons=none ctas=2 note=eyebrow+heading+para+photo",
+        "ANATOMY courses_events icons=none ctas=2 note=2 image cards Arrangementer/Kurs each 1 CTA",
+        "ANATOMY contact_person_cta icons=none ctas=2 note=named sales director email+phone no form in fetch",
+        "ANTI never blog/editorial before service+project proof in flow",
+        "ANTI never service list ending without contact CTA card",
+        "ANTI never consecutive conversion banners without intervening proof/content section",
+        "ANTI never generic unnamed final CTA; final contact names person+role+direct contacts",
+        "ANTI never pricing/cart/search hero on this consultancy homepage",
+        "ANTI never dense paragraph wall for services/projects/blog; each grouped into repeated cards/list items",
+        "MAP hero -> hero_people + spacing_section",
+        "MAP intro_positioning -> intro_cta_pair",
+        "MAP service_grid -> service_grid + service_contact_card",
+        "MAP project_grid -> project_grid + case_card",
+        "MAP quote_person -> quote_person",
+        "MAP summer_cta -> cta_banner",
+        "MAP blog_grid -> blog_grid + editorial_card",
+        "MAP careers_split -> careers_split",
+        "MAP courses_events -> event_course_cards",
+        "MAP contact_person_cta -> contact_person_cta"
+      ],
+      "unresolved": [
+        "Header/nav/footer not present in fetched markdown, so FLOW starts at observed hero; header/footer existence not invented.",
+        "Exact visual column counts, spacing scale, and icon rendering not verifiable from markdown fetch; layouts/spacing inferred from content grouping/order in fetched text.",
+        "Possible JS-rendered carousel/interaction for 2 hero images and any hero primary CTA not present in fetched text cannot be confirmed or excluded.",
+        "Image-to-text grouping for quote_person/summer_cta inferred from markdown order around blockquote and photo."
+      ]
+    },
+    {
+      "url": "https://www.mattilsynet.no/",
+      "archetype": "PUBLIC_INFO",
+      "category": "KOMMUNE_STAT",
+      "source": "workflow",
+      "flow": "header > promo_split > task_grid > quick_links > news > footer",
+      "flow_raw": "header > cta-banner > service-grid > quick-links > news-grid > footer-about-site > footer-about-authority",
+      "evidence": [
+        "CLASSIFY archetype=PUBLIC_INFO category=KOMMUNE_STAT confidence=high",
+        "FLOW header > cta-banner > service-grid > quick-links > news-grid > footer-about-site > footer-about-authority",
+        "PRIMITIVE header layout=list density=9-top-links+language+search ctaspacing=medium",
+        "PRIMITIVE cta-banner layout=single-col-narrow density=heading+~8-word-subtext+1-cta spacing=medium",
+        "PRIMITIVE service-grid layout=list density=6-topic-links-1to2-words-each ctaspacing=medium",
+        "PRIMITIVE quick-links layout=list density=4-links-Nyheter/Skjemaer/Regelverk/Tilbakekallinger spacing=tight",
+        "PRIMITIVE news-grid layout=list density=4-Aktuelt-items-2-title-links+2-explicit-ctas spacing=medium",
+        "PRIMITIVE footer layout=list density=4-about-site-links+4-about-authority-links spacing=medium",
+        "ANATOMY header icons=none ctas=9 note=text-labels-Sok/Meny+English-link-in-extraction",
+        "ANATOMY cta-banner icons=none ctas=1 note=Varsle-Mattilsynet-heading+short-subtext-whole-block-link",
+        "ANATOMY service-grid icons=none ctas=6 note=topic-labels-only-Dyr/Mat/Fisk/Planter/Vann/Kosmetikk",
+        "ANATOMY news-grid icons=none ctas=2 note=2-items-title-link+summary-2-items-heading+summary+button-link",
+        "ANATOMY footer icons=none ctas=8 note=Om-nettstedet-4-links+Om-Mattilsynet-4-links+cookie-consent-text",
+        "ANTI no-marketing-hero-copy-H1-is-only-Forside-before-Varsle-banner",
+        "ANTI no-task-delay-task-topics-and-quick-links-precede-Aktuelt-news",
+        "ANTI no-ecommerce-or-testimonial-or-pricing-sections-in-fetched-homepage",
+        "ANTI no-single-cta-repetition-each-section-has-distinct-links",
+        "MAP Varsle-banner -> alert_cta_banner+spacing_section",
+        "MAP Hva-kan-vi-hjelpe-deg-med-6-topics -> service_grid/topic_grid",
+        "MAP Nyheter/Skjemaer/Regelverk/Tilbakekallinger -> utility_link_row/quick_links",
+        "MAP Aktuelt-4-items -> news_grid/current_card_grid",
+        "MAP expanded-topic-submenus -> mega_menu_navigation",
+        "MAP Om-nettstedet+Om-Mattilsynet-link-lists -> footer_link_columns"
+      ],
+      "unresolved": [
+        "Text extraction via web_fetch (200 OK, 92068 bytes) does not show visual column counts, icon positions, spacing, or full-bleed/image treatment - layout values for grids inferred from list/card structure only, spacing is estimated",
+        "Header mega-menu appears expanded in extraction; collapsed/JS-rendered menu and search interaction state not observed",
+        "Fetched content ended at footer Om Mattilsynet links (Varsle oss); any address, contact, social or legal footer below that was not in processed output"
+      ]
+    },
+    {
+      "url": "https://digdir.no/",
+      "archetype": "PUBLIC_INFO",
+      "category": "KOMMUNE_STAT",
+      "source": "workflow",
+      "flow": "header > hero > promo_split > task_grid > news > events > blog-grid > reports > footer",
+      "flow_raw": "header > hero-split > featured-promo > task-grid > news-grid > events-list > blog-grid > reports-list > footer",
+      "evidence": [
+        "CLASSIFY archetype=PUBLIC_INFO category=KOMMUNE_STAT confidence=high",
+        "FLOW header > hero-split > featured-promo > task-grid > news-grid > events-list > blog-grid > reports-list > footer",
+        "PRIMITIVE header layout=list density=8-topic-groups/2-controls spacing=medium",
+        "PRIMITIVE hero-split layout=2-col-split density=H1+mission+intro/0-CTA spacing=generous",
+        "PRIMITIVE featured-promo layout=2-col-split density=image+title+excerpt/1-CTA spacing=medium",
+        "PRIMITIVE task-grid layout=3-col-card-grid density=6-cards/6-links spacing=medium",
+        "PRIMITIVE news-grid layout=3-col-card-grid density=3-cards/2-section-CTAs spacing=medium",
+        "PRIMITIVE events-list layout=list density=3-items/2-section-CTAs spacing=tight",
+        "PRIMITIVE blog-grid layout=3-col-card-grid density=3-cards/1-section-CTA spacing=medium",
+        "PRIMITIVE reports-list layout=list density=3-items/1-section-CTA spacing=medium",
+        "PRIMITIVE footer layout=list density=3-groups/14-links spacing=medium",
+        "ANATOMY header icons=none ctas=2 note=logo-link+Search+Menu-controls",
+        "ANATOMY hero icons=none ctas=0 note=H1-mission+H2-intro+header-illustration",
+        "ANATOMY task-card icons=pos ctas=1 note=icon-above-title+1-sentence-description",
+        "ANATOMY news-card icons=none ctas=1 note=16-9-image+date+title-link+excerpt",
+        "ANATOMY event-item icons=none ctas=1 note=date-title-link+time/place/topic-meta",
+        "ANATOMY blog-card icons=none ctas=1 note=image+date+comment-count+excerpt",
+        "ANATOMY report-item icons=none ctas=1 note=text-only-title-link+excerpt-no-image-in-extraction",
+        "ANATOMY footer icons=none ctas=14 note=3-grouped-link-lists+orgnr+social-text-links",
+        "ANTI no-hero-search-observed search-is-header-control-only-not-hero-field",
+        "ANTI no-mixed-feed-observed news/events/blog/reports-each-own-homogeneous-section",
+        "ANTI no-second-hero-banner-observed single-featured-promo-between-hero-and-task-grid",
+        "ANTI no-text-only-tasks-observed all-6-tasks-have-icon+title+description",
+        "ANTI no-single-row-footer-observed footer-grouped-Direktoratet/Kontakt/Om-nettstedet",
+        "MAP hero-text+illustration -> hero_split + spacing_section",
+        "MAP 8-group Temaoversikt nav -> mega_menu/nav_topic_overview",
+        "MAP 6 icon task cards -> service_grid/task_grid/icon_list",
+        "MAP 3 news cards -> news_grid",
+        "MAP 3 dated events -> event_list",
+        "MAP 3 blog cards with comments -> blog_grid/editorial_grid",
+        "MAP 3 text reports -> report_list",
+        "MAP 3-group footer -> footer_columns"
+      ],
+      "unresolved": [
+        "Initial https://digdir.no/ fetch redirected to https://www.digdir.no/; followed redirect, original URL itself returned no content.",
+        "web_fetch strips CSS/visuals: column counts, spacing tiers, full-bleed/contained and icon position inferred from DOM order/grouping/counts, not pixel-observed.",
+        "Header Sok/Meny and expanded Temaoversikt mega-menu appear in extracted DOM; collapsed/JS-rendered interactive states not observed.",
+        "Cookie-consent banner appears first in extraction; visual overlay placement not observed and excluded from main FLOW.",
+        "Footer social icons render as text links in extraction; icon treatment not verified."
+      ]
+    },
+    {
+      "url": "https://www.arbeidstilsynet.no/",
+      "archetype": "PUBLIC_INFO",
+      "category": "KOMMUNE_STAT",
+      "source": "workflow",
+      "flow": "header > hero > task_grid > contact-actions > events > news > reports > promo_split > footer",
+      "flow_raw": "header > hero-title > most-visited-grid > contact-actions > events-grid > news-grid > reports-stats-split > campaign-split > footer",
+      "evidence": [
+        "CLASSIFY archetype=PUBLIC_INFO category=KOMMUNE_STAT confidence=high",
+        "FLOW header > hero-title > most-visited-grid > contact-actions > events-grid > news-grid > reports-stats-split > campaign-split > footer",
+        "PRIMITIVE header layout=full-bleed density=logo+search+menu+language CTA=2 spacing=tight",
+        "PRIMITIVE hero-title layout=single-col-narrow density=H1+chatbot-CTA ~5w spacing=generous",
+        "PRIMITIVE most-visited-grid layout=3-col-card-grid density=8-cards ~8w+1CTA/card spacing=medium",
+        "PRIMITIVE contact-actions layout=3-col-card-grid density=3-text-cards ~15w+1CTA/card spacing=medium",
+        "PRIMITIVE events-grid layout=3-col-card-grid density=3-cards date/time/place+1-see-all-CTA spacing=medium",
+        "PRIMITIVE news-grid layout=3-col-card-grid density=3-cards photo+title+~25w+date spacing=medium",
+        "PRIMITIVE reports-stats-split layout=2-col-split density=2-panels ~15w+1CTA/panel spacing=generous",
+        "PRIMITIVE campaign-split layout=2-col-split density=2-cards image+~25w+1CTA/card spacing=generous",
+        "PRIMITIVE footer layout=list density=4-link-columns text-only spacing=medium",
+        "ANATOMY header_search icons=none ctas=1 note=search-and-menu-in-header-not-hero",
+        "ANATOMY mega_menu icons=pos ctas=8 note=8-category-groups-with-4-5-links-each-closed-by-default",
+        "ANATOMY chatbot_cta icons=none ctas=1 note=start-chat-button-directly-under-H1",
+        "ANATOMY most_visited_card icons=pos ctas=1 note=illustration-above-title+one-line-description-whole-card-link",
+        "ANATOMY event_card icons=none ctas=1 note=title+format+date/time/place-as-text-block",
+        "ANATOMY news_card icons=pos ctas=1 note=photo-above-title+intro+date-below",
+        "ANATOMY reports_panel icons=none ctas=1 note=heading+description+single-text-link",
+        "ANATOMY campaign_card icons=pos ctas=1 note=image-illustration+heading+paragraph+button-link",
+        "ANATOMY footer_link_col icons=pos ctas=4 note=social-icons-only-in-follow-us-column",
+        "ANTI no-full-bleed-photo-hero-before-service-links title-and-chatbot-only",
+        "ANTI service-grid-before-news utility-content-precedes-editorial-Aktuelt",
+        "ANTI no-single-hero-CTA most-visited-grid-carries-navigation-instead",
+        "ANTI no-marketing-banner-stack sections-alternate-grid-and-split-layouts",
+        "MAP most-visited-illustrated-cards -> service_grid spacing_section icon_card",
+        "MAP title-plus-chatbot-hero -> hero_search chatbot_cta",
+        "MAP events-date-time-cards -> event_grid list_item_meta",
+        "MAP news-photo-cards -> news_grid card_media_top",
+        "MAP reports-statistics-two-panel -> split_panels 2-col-split",
+        "MAP campaign-product-cards-with-button -> promo_split cta_button",
+        "MAP four-column-footer-link-lists -> footer_nav link_list spacing_section"
+      ],
+      "unresolved": [
+        "Visual layout, colours, exact spacing, responsive breakpoints and column counts inferred from processed text order only; no screenshot inspected",
+        "JS-rendered/interactive parts not verified in fetch: chatbot widget behaviour, search overlay, mega-menu expand/collapse, menu illustration",
+        "Duplicate image/title links in extraction suggest whole-card links but visual affordance unconfirmed",
+        "Exact density word counts approximate from extracted text"
+      ]
+    },
+    {
+      "url": "https://enova.no/",
+      "archetype": "PUBLIC_INFO",
+      "category": "KOMMUNE_STAT",
+      "source": "workflow",
+      "flow": "header > hero > task_grid > promo_split > stats > knowledge-links > news > footer",
+      "flow_raw": "header > hero > popular-measures > advice-split > stats-bar > knowledge-links > stories-grid > footer",
+      "evidence": [
+        "CLASSIFY archetype=PUBLIC_INFO category=KOMMUNE_STAT confidence=high",
+        "FLOW header > hero > popular-measures > advice-split > stats-bar > knowledge-links > stories-grid > footer",
+        "PRIMITIVE header layout=list density=~10w/5cta spacing=tight",
+        "PRIMITIVE hero layout=full-bleed density=~12w/2cta spacing=generous",
+        "PRIMITIVE popular-measures layout=3-col-card-grid density=~12w/1cta-per-card spacing=medium",
+        "PRIMITIVE advice-split layout=2-col-split density=~25w/1cta spacing=medium",
+        "PRIMITIVE stats-bar layout=list density=~8w/0cta spacing=medium",
+        "PRIMITIVE knowledge-links layout=list density=~15w/5cta spacing=medium",
+        "PRIMITIVE stories-grid layout=3-col-card-grid density=~30w/1cta-per-card spacing=medium",
+        "PRIMITIVE footer layout=list density=~30w/6cta spacing=tight",
+        "ANATOMY header icons=none ctas=5 note=text-nav Forbruker Bedrift Kunnskap Om-Enova Logg-inn",
+        "ANATOMY hero icons=none ctas=2 note=H1 subhead image Powerhouse dual audience CTAs",
+        "ANATOMY measure_card icons=none ctas=1 note=title-link short-desc price-line Opptil-X",
+        "ANATOMY advice_banner icons=none ctas=1 note=image plus heading desc Se-radene",
+        "ANATOMY stats icons=none ctas=0 note=4 number-label-unit blocks no prose CTA",
+        "ANATOMY knowledge_links icons=none ctas=5 note=heading desc CTA plus 4 report/tool links",
+        "ANATOMY story_card icons=none ctas=1 note=image eyebrow title excerpt link",
+        "ANATOMY footer icons=pos ctas=6 note=address Snarveier-list social-icons-before-label",
+        "ANTI only-one-dual-CTA-hero-not-repeated-down-page",
+        "ANTI never-mixed-audience-cards-without-Forbruker-Bedrift-toggle",
+        "ANTI never-prose-paragraph-stats-numbers-only",
+        "ANTI never-service-cards-without-uniform-price-line",
+        "MAP dual-audience-hero -> hero_split_audience",
+        "MAP popular-measures-6-cards -> service_grid",
+        "MAP advice-image-text -> split_promo spacing_section",
+        "MAP 4-stat-row -> stats_bar trust_bar",
+        "MAP knowledge-report-links -> quick_links link_list",
+        "MAP 3-story-cards -> story_grid news_grid",
+        "MAP footer-shortcuts-social -> footer_links icon_list"
+      ],
+      "unresolved": [
+        "Visual spacing, exact column counts, and hero image position inferred from text/DOM grouping in fetch, not rendered screenshot",
+        "Bedrift tab content under Forbruker/Bedrift toggle not fetched, only Forbruker cards observed",
+        "Card icons, responsive breakpoints, and JS-rendered/interactive states not visible in web_fetch text extraction",
+        "Extractor placed footer content before hero; footer-last flow inferred from conventional section content, treat final order as medium confidence",
+        "Fetch processed output ends at third story card; any sections after stories-grid beyond footer not observed"
+      ]
+    },
+    {
+      "url": "https://www.kartverket.no/",
+      "archetype": "PUBLIC_INFO",
+      "category": "KOMMUNE_STAT",
+      "source": "workflow",
+      "flow": "header > hero > task_grid > promo_split > news > events > footer",
+      "flow_raw": "header > hero-image > service-nav > notice-banner > featured-news > events-list > news-list > newsletter-cta > footer",
+      "evidence": [
+        "CLASSIFY archetype=PUBLIC_INFO category=KOMMUNE_STAT confidence=high",
+        "FLOW header > hero-image > service-nav > notice-banner > featured-news > events-list > news-list > newsletter-cta > footer",
+        "PRIMITIVE header layout=list density=2-utility-links+2-languages spacing=medium",
+        "PRIMITIVE hero-image layout=full-bleed density=0-words/0-cta spacing=medium",
+        "PRIMITIVE service-nav layout=list density=3-groups-x5-links+3-links spacing=medium",
+        "PRIMITIVE notice-banner layout=single-col-narrow density=12-words/1-cta spacing=tight",
+        "PRIMITIVE featured-news layout=2-col-split density=1-featured+3-teasers/4-cta spacing=medium",
+        "PRIMITIVE events-list layout=list density=4-events/5-cta spacing=medium",
+        "PRIMITIVE news-list layout=list density=3-news/4-cta spacing=medium",
+        "PRIMITIVE newsletter-cta layout=single-col-narrow density=9-words/1-cta spacing=medium",
+        "PRIMITIVE footer layout=list density=4-groups/17-links spacing=medium",
+        "ANATOMY header icons=none ctas=2 note=logo search contact language selector",
+        "ANATOMY hero-image icons=none ctas=0 note=image-only desktop/mobile variants no headline extracted",
+        "ANATOMY service-nav icons=none ctas=18 note=Eiendom Til lands Til sjøs groups plus Geodataarbeid API og data Om Kartverket",
+        "ANATOMY notice-banner icons=none ctas=1 note=single property-update sentence link",
+        "ANATOMY featured-news icons=none ctas=4 note=large image card plus 3 smaller image teasers",
+        "ANATOMY events-list icons=none ctas=5 note=date tags title summary per row plus view-all",
+        "ANATOMY news-list icons=none ctas=4 note=text headline+summary rows plus view-all",
+        "ANATOMY newsletter-cta icons=none ctas=1 note=short prompt plus Meld meg på",
+        "ANATOMY footer icons=none ctas=17 note=contact help current social legal link groups",
+        "ANTI no hero search form or headline over hero image in fetched content",
+        "ANTI no commerce pricing or product cards despite external service links",
+        "ANTI only one notice-banner and one newsletter-cta in body flow",
+        "ANTI news split featured teasers then events then news list not one uninterrupted news wall",
+        "ANTI no duplicate full-bleed banner hero image appears once with desktop/mobile variants",
+        "MAP full-bleed image-only hero -> hero_image + spacing_section",
+        "MAP header Sok link -> header_search_link",
+        "MAP 3-group service mega-nav -> mega_menu + service_grid",
+        "MAP single-sentence notice -> alert_banner",
+        "MAP featured news plus 3 teasers -> featured_news_grid + news_grid",
+        "MAP dated tagged event rows -> event_list",
+        "MAP text news rows plus view-all -> news_list + link_list",
+        "MAP newsletter prompt -> newsletter_cta",
+        "MAP grouped footer links -> footer_columns + link_list"
+      ],
+      "unresolved": [
+        "Menu requires JavaScript (observed text 'Meny trenger javascript') so collapsed/expanded mega-menu visual grouping and hero/nav overlap not observed in fetched markdown",
+        "Visual spacing, exact column widths, and icon placement not in fetched markdown; icons=none means no icons in extracted text, not proof of none visually; layout assignments for featured-news/footer inferred from grouping and image sizes",
+        "Hero headline is an empty h1 in extraction; search overlay at /sok not fetched as task scoped to homepage URL",
+        "External linked services (Eiendomsregisteret, Norgeskart.no, mineiendom etc.) not fetched"
+      ]
+    },
+    {
+      "url": "https://www.hi.no/hi",
+      "archetype": "PUBLIC_INFO",
+      "category": "KOMMUNE_STAT",
+      "source": "workflow",
+      "flow": "header > news > events > reports > service-links > about-institute > footer",
+      "flow_raw": "header > featured-articles > featured-articles-2 > events-list > latest-by-category > reports-list > service-links > about-institute > newsletter-subscribe > footer",
+      "evidence": [
+        "CLASSIFY archetype=PUBLIC_INFO category=KOMMUNE_STAT confidence=high",
+        "FLOW header > featured-articles > featured-articles-2 > events-list > latest-by-category > reports-list > service-links > about-institute > newsletter-subscribe > footer",
+        "PRIMITIVE header layout=list density=~7-top-nav-parents+search+English ctas=8 spacing=tight",
+        "PRIMITIVE featured-articles layout=3-col-card-grid density=3-cards-excerpt~20w-each ctas=3 spacing=medium",
+        "PRIMITIVE featured-articles-2 layout=3-col-card-grid density=3-cards-kicker+title+date+excerpt~10w ctas=3 spacing=medium",
+        "PRIMITIVE events-list layout=list density=2-items-date-time-place ctas=1-go-to-events spacing=tight",
+        "PRIMITIVE latest-by-category layout=list density=3-groups-x6-items-title+date ctas=3-show-more+archive-link spacing=tight",
+        "PRIMITIVE reports-list layout=list density=3-items-label+date+long-title ctas=1-go-to-reports spacing=tight",
+        "PRIMITIVE service-links layout=2-col-split density=2-image-links-no-excerpt ctas=2 spacing=medium",
+        "PRIMITIVE about-institute layout=single-col-narrow density=~40w-2-paragraphs ctas=1-heading-link spacing=generous",
+        "PRIMITIVE newsletter-subscribe layout=single-col-narrow density=~12w-intro+email-field ctas=1-subscribe+4-social spacing=medium",
+        "PRIMITIVE footer layout=list density=multi-column-nav+contact-block+legal-links ctas=many spacing=tight",
+        "ANATOMY header icons=pos ctas=8 note=logo-left hamburger+search-icon English-link skip-to-content-link",
+        "ANATOMY article-featured-card icons=none ctas=1 note=image-top category|date excerpt title-as-link",
+        "ANATOMY article-secondary-card icons=none ctas=1 note=image-top kicker-label title category|date short-excerpt",
+        "ANATOMY event-item icons=none ctas=1 note=date-block day-month time place title-link",
+        "ANATOMY latest-article-item icons=none ctas=1 note=optional-thumb title category|date no-excerpt-most",
+        "ANATOMY report-item icons=none ctas=1 note=rapport-label date title-as-link",
+        "ANATOMY service-link-card icons=none ctas=1 note=image+bold-label-only no-excerpt",
+        "ANATOMY newsletter-form icons=none ctas=1 note=email-input subscribe social-icon-links x4",
+        "ANATOMY footer icons=none ctas=many note=white-logo columns-mirror-top-nav contact+org-nr+legal",
+        "ANTI no-marketing-hero before-content page goes header straight to featured articles",
+        "ANTI no-single-primary-cta many equal-weight article/report links distributed by category",
+        "ANTI no-pricing-or-product-card-grid services appear as nav text + 2 bottom image links",
+        "ANTI no-trust-logo-strip-or-stat-counters credibility via dated news reports categories",
+        "MAP featured-articles -> news_grid article_card_grid spacing_section",
+        "MAP events-list -> event_list date_block",
+        "MAP latest-by-category -> categorized_article_list show_more_toggle archive_link",
+        "MAP reports-list -> report_list",
+        "MAP service-links -> service_grid_2col image_link_card",
+        "MAP about-institute -> about_section single_col_narrow",
+        "MAP newsletter-subscribe -> newsletter_cta subscribe_form social_icon_list",
+        "MAP footer-mega-nav -> footer_nav footer_grid contact_block"
+      ],
+      "unresolved": [
+        "Fetch succeeded (200 OK, text extraction) but visual columns/spacing/full-bleed inferred from document order/grouping only - no rendered screenshot or CSS inspected, so layout/spacing values are medium confidence",
+        "JS/interactive states not observed: main-nav dropdowns (javascript:void), search toggle, Vis flere/Vis færre expanders - content present statically, behaviour unverified",
+        "Duplicate 'Abonner pa nyheter' heading in extracted text, likely responsive duplicate - unresolved whether one or two rendered blocks",
+        "EDITORIAL is a secondary reading (homepage is news-heavy) but taxonomy locks categories only under PUBLIC_INFO/LOCAL_SERVICE/SAAS/ECOMMERCE; KOMMUNE_STAT chosen as institute/etat with org-nr, accessibility statement, skip-link, English version"
+      ]
+    },
+    {
+      "url": "https://www.kystverket.no/",
+      "archetype": "PUBLIC_INFO",
+      "category": "KOMMUNE_STAT",
+      "source": "workflow",
+      "flow": "header > hero > news > task_grid > promo_split > status-grid > featured-link > expansion-grid > alert-list > culture-grid > footer",
+      "flow_raw": "header > hero-search > news-grid > service-tabs > service-grid > cta-banner > status-grid > newsletter > featured-link > expansion-grid > alert-list > culture-grid > footer",
+      "evidence": [
+        "CLASSIFY archetype=PUBLIC_INFO category=KOMMUNE_STAT confidence=high",
+        "FLOW header > hero-search > news-grid > service-tabs > service-grid > cta-banner > status-grid > newsletter > featured-link > expansion-grid > alert-list > culture-grid > footer",
+        "PRIMITIVE header layout=list density=8-alert-links+2cta+11-nav spacing=medium",
+        "PRIMITIVE hero-search layout=single-col-narrow density=~30w+1search spacing=generous",
+        "PRIMITIVE news-grid layout=3-col-card-grid density=7cards~45w-each spacing=medium",
+        "PRIMITIVE service-grid layout=3-col-card-grid density=8cards-per-tab~10w-each+1cta spacing=medium",
+        "PRIMITIVE cta-banner layout=2-col-split density=~10w+4links spacing=generous",
+        "PRIMITIVE status-grid layout=3-col-card-grid density=10cards~35w-each spacing=medium",
+        "PRIMITIVE newsletter layout=single-col-narrow density=5w+1cta spacing=tight",
+        "PRIMITIVE expansion-grid layout=3-col-card-grid density=5cards~40w-each spacing=medium",
+        "PRIMITIVE alert-list layout=list density=7links spacing=medium",
+        "PRIMITIVE culture-grid layout=3-col-card-grid density=5cards~30w-each spacing=medium",
+        "PRIMITIVE footer layout=2-col-split density=contact+~15links spacing=generous",
+        "ANATOMY header-alert-menu icons=none ctas=8 note=Varsle dropdown repeated desktop/mobile",
+        "ANATOMY hero-search icons=none ctas=1 note=welcome heading plus search plus KI-helper text",
+        "ANATOMY news-card icons=top ctas=1 note=image-1600-featured-or-400-thumb title excerpt",
+        "ANATOMY service-card icons=top ctas=1 note=svg-icon title linked 1-line description",
+        "ANATOMY service-tabs icons=none ctas=5 note=5 categories Populaere-tjenester farer nav sjotransport fritidsbat",
+        "ANATOMY kystdatahuset-promo icons=none ctas=4 note=video-block heading 4 outbound links",
+        "ANATOMY newsletter-block icons=left ctas=1 note=newsletter icon heading form-not-captured",
+        "ANATOMY footer-contact icons=none ctas=5 note=vertical-logo address phone orgnr socials-5",
+        "ANTI never-alert-links-only-in-footer-repeated-in-header-and-midpage",
+        "ANTI never-services-before-hero-search-and-news-on-hompage",
+        "ANTI never-service-card-without-icon-title-and-short-description",
+        "ANTI never-grid-card-without-image-title-excerpt-pattern",
+        "ANTI never-two-full-bleed-banners-in-a-row-news-and-services-separate-promokit",
+        "ANTI never-marketing-pricing-or-product-conversion-blocks-observed",
+        "MAP hero-search -> hero_search + search_input + helper_text",
+        "MAP tabbed-service-cards -> service_tabs + service_grid + service_card_icon_top",
+        "MAP featured-plus-thumb-news -> news_grid_featured_first + card_image_title_excerpt",
+        "MAP alert-link-list -> alert_menu + icon_list + link_list",
+        "MAP kystdatahuset-video-promo -> promo_split_video + cta_link_list",
+        "MAP newsletter-single-line -> newsletter_block + spacing_section",
+        "MAP footer-contact-social -> footer_columns + contact_block + social_list"
+      ],
+      "unresolved": [
+        "web_fetch returned processed Markdown, not CSS/rendered layout: exact column counts, pixel spacing, alignment and icon positions inferred from grouping/image sizes (1600x900 featured vs 400x275 thumbs), not visually verified",
+        "JS-rendered parts not captured: search behaviour, service tab active panel (Markdown repeats all tab panels twice), newsletter form input/button, video playback (only fallback text 'Nettleseren din stotter ikke videoavspilling')",
+        "Header alert menu and Selvbetjening/Siste Nytt duplicated in fetched text, presumably desktop/mobile variants; visible single instance counts uncertain"
+      ]
+    },
+    {
+      "url": "https://www.landbruksdirektoratet.no/nb/",
+      "archetype": "PUBLIC_INFO",
+      "category": "KOMMUNE_STAT",
+      "source": "workflow",
+      "flow": "header > task_grid > promo_split > quick_links > deadlines > news > stats > about-jobs > footer",
+      "flow_raw": "header > sector-grid > featured-cards > quick-links > deadlines > aktuelt > statistics-facts > about-jobs > footer",
+      "evidence": [
+        "CLASSIFY archetype=PUBLIC_INFO category=KOMMUNE_STAT confidence=high",
+        "FLOW header > sector-grid > featured-cards > quick-links > deadlines > aktuelt > statistics-facts > about-jobs > footer",
+        "PRIMITIVE header layout=list density=logo+2 tabs+Språk/Søk/Meny spacing=medium",
+        "PRIMITIVE sector-grid layout=3-col-card-grid density=8 icon tiles x1-2w spacing=medium",
+        "PRIMITIVE featured-cards layout=3-col-card-grid density=8 cards x~15w headline+dek spacing=medium",
+        "PRIMITIVE quick-links layout=list density=8 links+Alle ordninger spacing=tight",
+        "PRIMITIVE deadlines layout=3-col-card-grid density=3 date+label+title spacing=medium",
+        "PRIMITIVE aktuelt layout=3-col-card-grid density=3 cols x3 headlines spacing=medium",
+        "PRIMITIVE statistics-facts layout=list density=6 fact bullets+1 CTA spacing=tight",
+        "PRIMITIVE about-jobs layout=2-col-split density=2 blocks x~30w+Les mer spacing=medium",
+        "PRIMITIVE footer layout=list density=3 link cols 5+6+2 spacing=medium",
+        "ANATOMY header icons=none ctas=2 note=audience tabs Landbruket/Forvaltningen + language/search/menu",
+        "ANATOMY sector_grid icons=above ctas=8 note=icon+label Jordbruk Skogbruk Reindrift Industri Miljø Eiendom Prosjektmidler Jakt",
+        "ANATOMY featured_cards icons=none ctas=8 note=headline+short dek conference/survey/news/hearing cards",
+        "ANATOMY quick_links icons=none ctas=9 note=Ofte besøkte ordninger text-link list",
+        "ANATOMY deadlines icons=none ctas=4 note=Kommende frister date+frist-type+title x3",
+        "ANATOMY aktuelt icons=none ctas=3 note=Nyheter/Kunngjøringer/Rapporter columns x3 headlines each",
+        "ANATOMY statistics_facts icons=none ctas=1 note=Visste du at? numbered facts list",
+        "ANATOMY about_jobs icons=none ctas=2 note=Vårt samfunnsoppdrag + Jobbe hos oss short text + Les mer",
+        "ANATOMY footer icons=none ctas=13 note=Direktoratet/Snarveier/Nyttige lenker + copyright",
+        "ANTI no full-bleed hero/search banner before sector navigation; search in header panel only",
+        "ANTI no single dominant marketing CTA; equal-weight link lists and deadline blocks instead",
+        "ANTI no prose intro; facts as stat list and about as short paragraph + Les mer",
+        "ANTI deadlines not buried in footer; placed mid-page before Aktuelt",
+        "MAP sector icon tiles -> sector_grid / icon_card_grid tokens spacing_section",
+        "MAP audience tabs Landbruket/Forvaltningen -> audience_tabs + header_search_panel",
+        "MAP featured headline+dek cards -> featured_card / news_grid",
+        "MAP Ofte besøkte ordninger list -> quick_links_list / link_list",
+        "MAP Kommende frister date blocks -> deadline_list / date_badge",
+        "MAP Aktuelt Nyheter/Kunngjøringer/Rapporter -> three_col_link_columns",
+        "MAP Visste du at? facts -> fact_list / stat_list",
+        "MAP samfunnsoppdrag+Jobbe hos oss -> two_col_split_text_cta",
+        "MAP footer 3 link columns -> footer_link_columns"
+      ],
+      "unresolved": [
+        "Text-only web_fetch (200 OK, 10486 chars processed): visual CSS, exact grid column counts, and spacing values inferred from DOM order/content density, not screenshot-verified",
+        "JS-rendered/interactive parts not visually confirmed: mega-menu, search panel, language panel, featured-card carousel behaviour, KI/AI-search widget after footer",
+        "Sector tiles appear twice in fetched DOM (likely responsive variants); counted as 8 unique sectors once"
+      ]
+    },
+    {
+      "url": "https://lanekassen.no/nb-NO/#samtykke-banner",
+      "archetype": "PUBLIC_INFO",
+      "category": "KOMMUNE_STAT",
+      "source": "workflow",
+      "flow": "header > mega-nav > hero > quick_links > rate-widget > promo_split > news > footer",
+      "flow_raw": "header > mega-nav > hero-split > quick-links > rate-widget > featured-guide > news-grid > footer",
+      "evidence": [
+        "CLASSIFY archetype=PUBLIC_INFO category=KOMMUNE_STAT confidence=high",
+        "FLOW header > mega-nav > hero-split > quick-links > rate-widget > featured-guide > news-grid > footer",
+        "PRIMITIVE header layout=list density=logo+lang-switch+2-account-CTAs spacing=tight",
+        "PRIMITIVE mega-nav layout=list density=30+ links 0 CTA spacing=medium",
+        "PRIMITIVE hero-split layout=2-col-split density=2 image cards 2 CTA spacing=medium",
+        "PRIMITIVE quick-links layout=3-col-card-grid density=3 heading+1-line cards 3 CTA spacing=medium",
+        "PRIMITIVE rate-widget layout=single-col-narrow density=label+4,707%+sublabel 1 CTA spacing=medium",
+        "PRIMITIVE featured-guide layout=2-col-split density=~45 words 2 CTA spacing=generous",
+        "PRIMITIVE news-grid layout=3-col-card-grid density=3 cards date+excerpt 4 CTA spacing=medium",
+        "PRIMITIVE footer layout=list density=4 link groups 20+ links 0 CTA spacing=medium",
+        "ANATOMY header icons=none ctas=2 note=logo+Dine sider/Logg inn+language Bokmal/Nynorsk/English+Search/Menu",
+        "ANATOMY mega-nav icons=none ctas=0 note=Norge/Norden/Utland/Gjeld og betaling grouped links",
+        "ANATOMY hero-split icons=top ctas=2 note=2 image-led cards Stipend og lan / Gjeld og betaling under H1",
+        "ANATOMY quick-links icons=none ctas=3 note=heading+1-sentence link cards Nar far du svar/omgjoring/nedbetalingsplan",
+        "ANATOMY rate-widget icons=none ctas=1 note=Dagens rente er 4,707% Flytende nominell rente+Les mer",
+        "ANATOMY featured-guide icons=none ctas=2 note=Veileder frister/H2 Du kan utsette regningen/H3 36 utsettelser+Pass pa dette bullet+CTA",
+        "ANATOMY news-grid icons=top ctas=4 note=image+date+H2+excerpt x3 + Nyheter link",
+        "ANATOMY footer icons=none ctas=0 note=4 groups Om L.aanekassen/Hjelp/Regler/Folg oss incl Endre samtykke JS link",
+        "ANTI no marketing hero pitch/search before service entry - main opens H1 + 2 service cards",
+        "ANTI no news before core service/guide tasks - Nyheter sits after hero/quick-links/rate/guide",
+        "ANTI no repeated login/language/search CTAs in body - confined to header in fetched text",
+        "ANTI no generic CTA cluster - CTAs are specific task links e.g. Les mer om renter/Sok om betalingsutsettelse",
+        "MAP 2 image-led service entry cards -> hero_service_split / service_grid",
+        "MAP 3 heading+1-line quick link cards -> quick_link_cards / info_card_grid",
+        "MAP interest-rate stat widget -> stat_widget / trust_bar",
+        "MAP featured deferral guide with mid CTA -> featured_guide / spacing_section",
+        "MAP 3 dated news cards with images -> news_grid",
+        "MAP geography-grouped mega-nav Norge/Norden/Utland+Gjeld -> mega_menu_grouped_nav",
+        "MAP footer 4 link groups incl consent-settings link -> footer_columns / link_group_list"
+      ],
+      "unresolved": [
+        "#samtykke-banner consent banner not in fetched processed text; footer only shows JS link Endre samtykke (window.visSamtykkeBanner()) - banner content/JS-rendered part unobserved, not invented",
+        "web_fetch visual layout not rendered: column counts/spacing/icons inferred from text grouping/DOM order in full 10461-char persisted fetch, not measured visually; images lacked alt text"
+      ]
+    },
+    {
+      "url": "https://www.lillestrom.kommune.no/",
+      "archetype": "PUBLIC_INFO",
+      "category": "KOMMUNE_STAT",
+      "source": "workflow",
+      "flow": "header > hero > task_grid > promo_split > news > announcements > jobs-split > contact > footer",
+      "flow_raw": "header > hero-search > service-grid > promo-banner > news-grid > announcements > jobs-split > contact > footer",
+      "evidence": [
+        "CLASSIFY archetype=PUBLIC_INFO category=KOMMUNE_STAT confidence=high",
+        "FLOW header > hero-search > service-grid > promo-banner > news-grid > announcements > jobs-split > contact > footer",
+        "PRIMITIVE header layout=list density=~5w/2CTA spacing=tight",
+        "PRIMITIVE hero-search layout=single-col-narrow density=~10w/1CTA spacing=generous",
+        "PRIMITIVE service-grid layout=3-col-card-grid density=15cards/~18w-per-card/15CTA spacing=medium",
+        "PRIMITIVE promo-banner layout=full-bleed density=~20w/1CTA spacing=gloomy-generous",
+        "PRIMITIVE news-grid layout=3-col-card-grid density=6cards/~25w-per-card/7CTA spacing=medium",
+        "PRIMITIVE announcements layout=3-col-card-grid density=2cards+1CTA-cell/3CTA spacing=medium",
+        "PRIMITIVE jobs-split layout=2-col-split density=promo~15w+6vacancy-links/7CTA spacing=medium",
+        "PRIMITIVE contact layout=3-col-card-grid density=3blocks/~30w/2CTA spacing=medium",
+        "PRIMITIVE footer layout=list density=10links+3social/13CTA spacing=tight",
+        "ANATOMY header icons=none ctas=2 note=logo + Min side + Meny",
+        "ANATOMY hero_search icons=none ctas=1 note=question heading only no body copy captured",
+        "ANATOMY service_grid icons=top ctas=15 note=color-icon above title and short description whole-card link",
+        "ANATOMY promo_banner icons=none ctas=1 note=seasonal image above heading text and single link",
+        "ANATOMY news_grid icons=none ctas=7 note=image+title+summary cards plus les-flere link",
+        "ANATOMY announcements icons=none ctas=3 note=2 consultation cards plus se-flere text cell",
+        "ANATOMY vacancy_list icons=none ctas=7 note=deadline+title rows plus se-flere link",
+        "ANATOMY contact_block icons=none ctas=2 note=phone visit-address email sub-blocks",
+        "ANATOMY footer icons=top ctas=13 note=snarveier list ansatte list social icons",
+        "ANTI never marketing-hero copy before search prompt hero is a question heading first",
+        "ANTI never two full-bleed promo banners in a row only one seasonal banner between service-grid and news-grid",
+        "ANTI never text-only service navigation in main content services always icon+title+description cards",
+        "ANTI never mixes news announcements and vacancies into one feed each has its own headed section",
+        "ANTI never buries emergency help 24h-guard-services is first service card and contact repeats in footer area",
+        "MAP hero-search prompt -> hero_search + spacing_section",
+        "MAP icon service cards emergency-first -> service_grid + icon_list",
+        "MAP seasonal image banner single CTA -> promo_banner + spacing_section",
+        "MAP aktuelt image cards -> news_grid + card_grid",
+        "MAP kunngjoringer cards plus text CTA cell -> announcement_grid + cta_cell",
+        "MAP recruitment promo beside vacancy list -> jobs_split + link_list",
+        "MAP phone/visit/write triple -> contact_triple + spacing_section",
+        "MAP shortcuts plus staff links plus social row -> footer_links + icon_list"
+      ],
+      "unresolved": [
+        "Search input rendered blank in text extraction (likely JS) - hero-search CTA count inferred from heading only",
+        "Meny overlay content (15 services + planer + organisasjon lists) appears in DOM text before hero; visual collapsed/expanded state not observed via fetch",
+        "Service list duplicated in DOM (likely responsive variants) counted once in flow",
+        "No CSS or screenshot inspected via web_fetch: 3-col/2-col layouts and spacing values inferred from heading/card grouping and DOM order not measured pixels",
+        "Outdated-browser notice at very top treated as non-content banner and excluded from flow"
+      ]
+    },
+    {
+      "url": "https://www.toll.no/",
+      "archetype": "PUBLIC_INFO",
+      "category": "KOMMUNE_STAT",
+      "source": "manual-parent-fetch",
+      "flow": "header > hero > quick_links > promo_split > report-split > about-split > news",
+      "flow_raw": "header > hero-tools > shortcut-list > cta-banner > report-split > about-split > news-grid",
+      "evidence": [
+        "CLASSIFY archetype=PUBLIC_INFO category=KOMMUNE_STAT confidence=high",
+        "FLOW header > hero-tools > shortcut-list > cta-banner > report-split > about-split > news-grid",
+        "PRIMITIVE header layout=list density=logo+PRIVAT/BEDRIFT toggle+language NO/EN/DE+MENY spacing=tight",
+        "PRIMITIVE hero-tools layout=full-bleed density=H1-question+2-verktok-cards spacing=generous",
+        "PRIMITIVE shortcut-list layout=list density=5-items-title+desc+LES-MER spacing=medium",
+        "PRIMITIVE cta-banner layout=single-col-narrow density=heading+1-cta spacing=medium",
+        "PRIMITIVE report-split layout=2-col-split density=image+eyebrow+heading+1-cta spacing=generous",
+        "ANATOMY header icons=none ctas=3 note=audience-toggle PRIVAT/BEDRIFT language MENY",
+        "ANATOMY hero-tool-card icons=none ctas=1 note=VERKTOY-label+title+1-line-desc+CTA",
+        "ANATOMY shortcut-item icons=none ctas=1 note=title+1-2line-desc+LES-MER",
+        "ANTI never mixed audience content without PRIVAT/BEDRIFT toggle header-separates audiences",
+        "MAP hero-tools -> hero_search_tool_cards + spacing_section",
+        "MAP shortcut-list -> quick_links_list",
+        "MAP report-split -> promo_split"
+      ],
+      "unresolved": [
+        "Fetch truncated after AKTUELT heading: footer and remaining sections unobserved, not invented",
+        "Visual columns/spacing/icons inferred from text grouping only, not screenshot-verified"
+      ]
+    }
+  ],
+  "recipe": {
+    "reference": "references/recipe.md",
+    "vital_few": [
+      {
+        "id": "v1_shell",
+        "rule": "Header: logo+search+menu(+language/login/audience toggle). Footer: 3-4 grouped link columns.",
+        "evidence": "header controls 7/11 public; grouped footer 7/11; footer present 10/11"
+      },
+      {
+        "id": "v2_hero_task_entry",
+        "rule": "Hero is question/title/mission entry with 0-2 CTAs; primary task entry in or directly under hero.",
+        "evidence": "hero max2cta 8/12 all; hero-search only 2/11 (variant, not default)"
+      },
+      {
+        "id": "v3_tasks_before_editorial",
+        "rule": "Task/service entry before news on public front pages; news-first is a deliberate editorial exception.",
+        "evidence": "9/11 public; contradictions HI, Kystverket"
+      },
+      {
+        "id": "v4_fixed_card_anatomy",
+        "rule": "Card = media/icon top -> title link -> <=~30 words -> date/meta; exactly 1 CTA/card; presentation rotates.",
+        "evidence": "icon service cards 6/11; 3-col grids 8/11 public, 9/12 all"
+      },
+      {
+        "id": "v5_rhythm_no_twins",
+        "rule": "Alternate primitive+weight between adjacent sections; max one full-bleed/promo banner, never two in a row.",
+        "evidence": "2-col split alternation 11/12; no-second-banner 5/12 stated"
+      }
+    ],
+    "partial_order": "header > hero/task entry > tasks > [proof+editorial by visitor decision] > one quiet close > footer",
+    "anti_repetition": [
+      "One signature section per page (full-bleed promo, featured split, or stat bar); rest quiet",
+      "No adjacent twins: neighbours differ in primitive AND weight",
+      "Rotate variants (hero/task/close), never card anatomy or counts",
+      "Conditional modules (audience toggle, hero search, stats, alerts, deadlines, vacancies, newsletter) only when content has that job",
+      "Density budget: cards <=~30w, hero <=~25w, one section-link per section beyond card links"
+    ],
+    "conditional_modules": [
+      "audience_toggle 3/11",
+      "stats_numbers_only 3/11",
+      "newsletter_compact 3/11",
+      "alert_prominent 3/11",
+      "events_reports_dated 4/11",
+      "hero_search_question 2/11"
+    ],
+    "qa_gates": [
+      "tasks before news",
+      "hero CTA<=2 no cluster",
+      "no adjacent twins, <=1 full-bleed",
+      "card anatomy+1CTA",
+      "homogeneous sections, dated lists",
+      "one signature only",
+      "grouped footer, header controls"
+    ]
+  },
+  "relations": {
+    "reference": "references/relations.md",
+    "method": "Keyword matchers over per-site evidence (see relations.py run); public=KOMMUNE_STAT n=11, consultant=KONSULENT_B2B n=1",
+    "patterns": [
+      {
+        "id": "rel_img_fullbleed",
+        "label": "Bilde: fullbredde (hero/promo-banner)",
+        "public": 5,
+        "consultant": 0,
+        "total": 5,
+        "sources_public": [
+          "https://www.arbeidstilsynet.no/",
+          "https://enova.no/",
+          "https://www.kartverket.no/",
+          "https://www.lillestrom.kommune.no/",
+          "https://www.toll.no/"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_img_media_top_card",
+        "label": "Bilde: media øverst på kort (nyheter/historier)",
+        "public": 6,
+        "consultant": 0,
+        "total": 6,
+        "sources_public": [
+          "https://digdir.no/",
+          "https://www.arbeidstilsynet.no/",
+          "https://enova.no/",
+          "https://www.hi.no/hi",
+          "https://www.kystverket.no/",
+          "https://lanekassen.no/nb-NO/#samtykke-banner"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_img_split_media_text",
+        "label": "Bilde: 2-kolonne split tekst/media",
+        "public": 10,
+        "consultant": 1,
+        "total": 11,
+        "sources_public": [
+          "https://digdir.no/",
+          "https://www.arbeidstilsynet.no/",
+          "https://enova.no/",
+          "https://www.kartverket.no/",
+          "https://www.hi.no/hi",
+          "https://www.kystverket.no/",
+          "https://www.landbruksdirektoratet.no/nb/",
+          "https://lanekassen.no/nb-NO/#samtykke-banner",
+          "https://www.lillestrom.kommune.no/",
+          "https://www.toll.no/"
+        ],
+        "sources_consultant": [
+          "https://www.kantega.no/"
+        ]
+      },
+      {
+        "id": "rel_img_featured_first",
+        "label": "Bilde: featured først (1 stor + små)",
+        "public": 2,
+        "consultant": 0,
+        "total": 2,
+        "sources_public": [
+          "https://www.kartverket.no/",
+          "https://www.kystverket.no/"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_img_icon_illustration_top",
+        "label": "Ikon/illustrasjon over tittel på tjenestekort",
+        "public": 6,
+        "consultant": 0,
+        "total": 6,
+        "sources_public": [
+          "https://digdir.no/",
+          "https://www.arbeidstilsynet.no/",
+          "https://www.kystverket.no/",
+          "https://www.landbruksdirektoratet.no/nb/",
+          "https://lanekassen.no/nb-NO/#samtykke-banner",
+          "https://www.lillestrom.kommune.no/"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_img_link_only_no_text",
+        "label": "Bilde: kun bildelenke med fet lbl, ingen tekst",
+        "public": 1,
+        "consultant": 0,
+        "total": 1,
+        "sources_public": [
+          "https://www.hi.no/hi"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_img_people",
+        "label": "Bilde: mennesker/folk på bilde (hero/sitat)",
+        "public": 0,
+        "consultant": 1,
+        "total": 1,
+        "sources_public": [],
+        "sources_consultant": [
+          "https://www.kantega.no/"
+        ]
+      },
+      {
+        "id": "rel_img_banner_above_heading",
+        "label": "Bilde: bannerbilde over overskrift i promo",
+        "public": 1,
+        "consultant": 0,
+        "total": 1,
+        "sources_public": [
+          "https://www.lillestrom.kommune.no/"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_link_topic_labels_only",
+        "label": "Lenker: temetiketter uten tekst (1-2 ord)",
+        "public": 2,
+        "consultant": 0,
+        "total": 2,
+        "sources_public": [
+          "https://www.mattilsynet.no/",
+          "https://www.landbruksdirektoratet.no/nb/"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_link_icon_cards_1line",
+        "label": "Lenker: ikonkort med tittel + én linje (hele kortet er lenke)",
+        "public": 5,
+        "consultant": 0,
+        "total": 5,
+        "sources_public": [
+          "https://digdir.no/",
+          "https://www.arbeidstilsynet.no/",
+          "https://www.kystverket.no/",
+          "https://lanekassen.no/nb-NO/#samtykke-banner",
+          "https://www.lillestrom.kommune.no/"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_link_whole_card",
+        "label": "Lenker: hele kortet er klikkbart",
+        "public": 2,
+        "consultant": 0,
+        "total": 2,
+        "sources_public": [
+          "https://www.arbeidstilsynet.no/",
+          "https://www.lillestrom.kommune.no/"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_link_quick_cards",
+        "label": "Lenker: hurtigkort (overskrift + 1 setning)",
+        "public": 1,
+        "consultant": 0,
+        "total": 1,
+        "sources_public": [
+          "https://lanekassen.no/nb-NO/#samtykke-banner"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_link_text_list_meta",
+        "label": "Lenker: tekstliste med dato/meta (ingen bilde)",
+        "public": 3,
+        "consultant": 0,
+        "total": 3,
+        "sources_public": [
+          "https://digdir.no/",
+          "https://www.kartverket.no/",
+          "https://www.hi.no/hi"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_link_tabbed_grid",
+        "label": "Lenker: faneinndelt tjenestegrid",
+        "public": 1,
+        "consultant": 0,
+        "total": 1,
+        "sources_public": [
+          "https://www.kystverket.no/"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_link_section_close",
+        "label": "Lenker: seksjonen lukkes med «se alle / vis flere»",
+        "public": 4,
+        "consultant": 0,
+        "total": 4,
+        "sources_public": [
+          "https://www.arbeidstilsynet.no/",
+          "https://www.kartverket.no/",
+          "https://www.hi.no/hi",
+          "https://www.lillestrom.kommune.no/"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_link_grouped_columns",
+        "label": "Lenker: grupperte kolonner med gruppeoverskrifter",
+        "public": 7,
+        "consultant": 0,
+        "total": 7,
+        "sources_public": [
+          "https://digdir.no/",
+          "https://www.arbeidstilsynet.no/",
+          "https://www.kartverket.no/",
+          "https://www.hi.no/hi",
+          "https://www.kystverket.no/",
+          "https://www.landbruksdirektoratet.no/nb/",
+          "https://lanekassen.no/nb-NO/#samtykke-banner"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_dated_rows",
+        "label": "Datoelementer: datoblokk + tittel + meta som listerader",
+        "public": 4,
+        "consultant": 0,
+        "total": 4,
+        "sources_public": [
+          "https://www.kartverket.no/",
+          "https://www.hi.no/hi",
+          "https://www.landbruksdirektoratet.no/nb/",
+          "https://www.lillestrom.kommune.no/"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_icon_list_items",
+        "label": "Liste: punktmarkør per punkt (nummer/bullet)",
+        "public": 2,
+        "consultant": 0,
+        "total": 2,
+        "sources_public": [
+          "https://www.landbruksdirektoratet.no/nb/",
+          "https://lanekassen.no/nb-NO/#samtykke-banner"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_cta_one_per_card",
+        "label": "CTA: nøyaktig 1 per kort",
+        "public": 10,
+        "consultant": 1,
+        "total": 11,
+        "sources_public": [
+          "https://digdir.no/",
+          "https://www.arbeidstilsynet.no/",
+          "https://enova.no/",
+          "https://www.kartverket.no/",
+          "https://www.hi.no/hi",
+          "https://www.kystverket.no/",
+          "https://www.landbruksdirektoratet.no/nb/",
+          "https://lanekassen.no/nb-NO/#samtykke-banner",
+          "https://www.lillestrom.kommune.no/",
+          "https://www.toll.no/"
+        ],
+        "sources_consultant": [
+          "https://www.kantega.no/"
+        ]
+      },
+      {
+        "id": "rel_cta_section_level",
+        "label": "CTA: på seksjonsnivå («se alle») i tillegg til kort",
+        "public": 1,
+        "consultant": 1,
+        "total": 2,
+        "sources_public": [
+          "https://digdir.no/"
+        ],
+        "sources_consultant": [
+          "https://www.kantega.no/"
+        ]
+      },
+      {
+        "id": "rel_cta_named_person",
+        "label": "CTA: navngitt person med direkte kontakt",
+        "public": 0,
+        "consultant": 1,
+        "total": 1,
+        "sources_public": [],
+        "sources_consultant": [
+          "https://www.kantega.no/"
+        ]
+      },
+      {
+        "id": "rel_cta_chat_helper",
+        "label": "CTA: hjelpeknapp rett under H1 (chatbot/KI)",
+        "public": 2,
+        "consultant": 0,
+        "total": 2,
+        "sources_public": [
+          "https://www.arbeidstilsynet.no/",
+          "https://www.kystverket.no/"
+        ],
+        "sources_consultant": []
+      },
+      {
+        "id": "rel_cta_dual_hero",
+        "label": "CTA: to publikums-CTAer i hero",
+        "public": 2,
+        "consultant": 0,
+        "total": 2,
+        "sources_public": [
+          "https://enova.no/",
+          "https://lanekassen.no/nb-NO/#samtykke-banner"
+        ],
+        "sources_consultant": []
+      }
+    ]
+  },
+  "principles_ref": "research/content/prinsipper.md (P1-P9, generic, Balevikit-mapped)"
+}

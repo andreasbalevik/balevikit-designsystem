@@ -1,0 +1,31 @@
+{
+  "slug": "lillestrom",
+  "front": "https://www.lillestrom.kommune.no/",
+  "captured_at": "2026-12-22",
+  "subpages": [
+    {
+      "url": "https://www.lillestrom.kommune.no/avfall-og-gjenvinning/",
+      "label": "Avfall og gjenvinning",
+      "base": "lillestrom--avfall-og-gjenvinning",
+      "ok": true
+    },
+    {
+      "url": "https://www.lillestrom.kommune.no/barnehage/",
+      "label": "Barnehage",
+      "base": "lillestrom--barnehage",
+      "ok": true
+    },
+    {
+      "url": "https://www.lillestrom.kommune.no/bolig-og-sosiale-tjenester/",
+      "label": "Bolig og sosiale tjenester",
+      "base": "lillestrom--bolig-og-sosiale-tjenester",
+      "ok": true
+    },
+    {
+      "url": "https://www.lillestrom.kommune.no/bygg-og-eiendom/",
+      "label": "Bygg og eiendom",
+      "base": "lillestrom--bygg-og-eiendom",
+      "ok": true
+    }
+  ]
+}

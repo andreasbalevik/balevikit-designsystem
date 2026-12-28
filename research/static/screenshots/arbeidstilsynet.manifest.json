@@ -1,0 +1,31 @@
+{
+  "slug": "arbeidstilsynet",
+  "front": "https://www.arbeidstilsynet.no/",
+  "captured_at": "2026-12-22",
+  "subpages": [
+    {
+      "url": "https://www.arbeidstilsynet.no/lonn-og-ansettelse/ansettelse/",
+      "label": "Ansettelse",
+      "base": "arbeidstilsynet--lonn-og-ansettelse--ansettelse",
+      "ok": true
+    },
+    {
+      "url": "https://www.arbeidstilsynet.no/lonn-og-ansettelse/arbeidsavtale/",
+      "label": "Arbeidsavtale",
+      "base": "arbeidstilsynet--lonn-og-ansettelse--arbeidsavtale",
+      "ok": true
+    },
+    {
+      "url": "https://www.arbeidstilsynet.no/lonn-og-ansettelse/lonn/",
+      "label": "Lønn",
+      "base": "arbeidstilsynet--lonn-og-ansettelse--lonn",
+      "ok": true
+    },
+    {
+      "url": "https://www.arbeidstilsynet.no/lonn-og-ansettelse/oppsigelse/",
+      "label": "Oppsigelse",
+      "base": "arbeidstilsynet--lonn-og-ansettelse--oppsigelse",
+      "ok": true
+    }
+  ]
+}

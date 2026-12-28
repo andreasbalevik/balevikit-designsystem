@@ -1,0 +1,31 @@
+{
+  "slug": "monter",
+  "front": "https://www.monter.no/",
+  "captured_at": "2026-12-22",
+  "subpages": [
+    {
+      "url": "https://www.monter.no/tilbud/outlet",
+      "label": "Outlet",
+      "base": "monter--tilbud--outlet",
+      "ok": true
+    },
+    {
+      "url": "https://www.monter.no/byggeprosjekter",
+      "label": "Byggeprosjekter",
+      "base": "monter--byggeprosjekter",
+      "ok": true
+    },
+    {
+      "url": "https://www.monter.no/tips-og-inspirasjon",
+      "label": "Inspirasjon",
+      "base": "monter--tips-og-inspirasjon",
+      "ok": true
+    },
+    {
+      "url": "https://www.monter.no/tjenester",
+      "label": "Tjenester",
+      "base": "monter--tjenester",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "enova",
+  "front": "https://enova.no/",
+  "captured_at": "2026-12-22",
+  "subpages": [
+    {
+      "url": "https://enova.no/nb/privat",
+      "label": "Gå til forbruker",
+      "base": "enova--nb--privat",
+      "ok": true
+    },
+    {
+      "url": "https://enova.no/nb/bedrift",
+      "label": "Gå til bedrift",
+      "base": "enova--nb--bedrift",
+      "ok": true
+    }
+  ]
+}

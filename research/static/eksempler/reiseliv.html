@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit Fjordvik (eksempel)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { natt: {900:'#0c1524',800:'#14243d'}, bre: {400:'#7fd1c0',600:'#2b8f7f'} },
+  fontFamily: { sans: ['system-ui','sans-serif'] }
+}}}
+</script>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+<!-- P1: header -->
+<header class="absolute inset-x-0 top-0 z-10 text-white">
+  <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-4">
+    <a href="#" class="text-lg font-bold">Visit Fjordvik</a>
+    <nav class="ml-6 hidden gap-5 text-sm md:flex"><a href="#" class="underline">Opplev</a><a href="#" class="underline">Overnatte</a><a href="#" class="underline">Planlegg</a></nav>
+    <a href="#" class="ml-auto rounded-full border border-white/60 px-4 py-1 text-sm font-bold">NO</a>
+  </div>
+</header>
+<main>
+  <!-- P3-variant reiseliv: stemningshero, 0 CTA -->
+  <section class="relative flex min-h-[70vh] items-end bg-natt-900 text-white">
+    <img src="https://picsum.photos/seed/fjordhero/1600/900" alt="Fjordlandskap i kveldssol" class="absolute inset-0 h-full w-full object-cover opacity-70">
+    <div class="relative mx-auto w-full max-w-6xl px-4 pb-14">
+      <h1 class="max-w-xl text-5xl font-bold">Opplev Fjordvik</h1>
+      <p class="mt-2 max-w-xl text-white/85">Fjord, fjell og bygder — den lengste armen av Sognefjorden.</p>
+    </div>
+  </section>
+  <!-- Booking-høgdepunkt: kort med bestilling per kort -->
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <h2 class="text-2xl font-bold">Våre høydepunkt — bestill nå</h2>
+    <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <li><a href="#" class="block h-full overflow-hidden rounded-lg border border-slate-200"><img src="https://picsum.photos/seed/bre1/500/300" alt="Brevandring" class="h-36 w-full object-cover"><div class="p-4"><h3 class="font-bold underline underline-offset-4">Brevandring</h3><p class="mt-1 text-sm text-slate-600">Blåtur med guide, 5 timer.</p><p class="mt-3 text-sm font-bold text-bre-600">Bestill her →</p></div></a></li>
+      <li><a href="#" class="block h-full overflow-hidden rounded-lg border border-slate-200"><img src="https://picsum.photos/seed/kajakk1/500/300" alt="Kajakk på fjorden" class="h-36 w-full object-cover"><div class="p-4"><h3 class="font-bold underline underline-offset-4">Kajakk på fjorden</h3><p class="mt-1 text-sm text-slate-600">Rolig padling med badstue etterpå.</p><p class="mt-3 text-sm font-bold text-bre-600">Bestill her →</p></div></a></li>
+      <li><a href="#" class="block h-full overflow-hidden rounded-lg border border-slate-200"><img src="https://picsum.photos/seed/rib1/500/300" alt="RIB-safari" class="h-36 w-full object-cover"><div class="p-4"><h3 class="font-bold underline underline-offset-4">RIB-safari</h3><p class="mt-1 text-sm text-slate-600">Fart og fossefall på 2 timer.</p><p class="mt-3 text-sm font-bold text-bre-600">Bestill her →</p></div></a></li>
+      <li><a href="#" class="block h-full overflow-hidden rounded-lg border border-slate-200"><img src="https://picsum.photos/seed/flam1/500/300" alt="Fjellbane" class="h-36 w-full object-cover"><div class="p-4"><h3 class="font-bold underline underline-offset-4">Fjellbanen</h3><p class="mt-1 text-sm text-slate-600">Verdens bratteste åpne bane.</p><p class="mt-3 text-sm font-bold text-bre-600">Bestill her →</p></div></a></li>
+    </ul>
+  </section>
+  <!-- P5: story-split som rytmebryter -->
+  <section class="bg-slate-100">
+    <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 md:grid-cols-2">
+      <img src="https://picsum.photos/seed/støl1/700/460" alt="Støl i fjellet over fjorden" class="w-full rounded-xl object-cover">
+      <div><h2 class="text-2xl font-bold">Sommer på stølen</h2><p class="mt-2 text-slate-600">Bli med på seterdrift i juli — melk geitene, smak fersk ost, sov i tømmerhytte.</p><a href="#" class="mt-4 inline-block underline">Les historien →</a></div>
+    </div>
+  </section>
+  <!-- Stedportal: bildet ER navigasjonen -->
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <h2 class="text-2xl font-bold">Klikk og utforsk bygdene</h2>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <li><a href="#" class="relative block h-44 overflow-hidden rounded-lg"><img src="https://picsum.photos/seed/bygd1/500/320" alt="Vik" class="h-full w-full object-cover"><span class="absolute bottom-3 left-3 rounded bg-black/60 px-3 py-1 font-bold text-white">Vik</span></a></li>
+      <li><a href="#" class="relative block h-44 overflow-hidden rounded-lg"><img src="https://picsum.photos/seed/bygd2/500/320" alt="Balestrand" class="h-full w-full object-cover"><span class="absolute bottom-3 left-3 rounded bg-black/60 px-3 py-1 font-bold text-white">Balestrand</span></a></li>
+      <li><a href="#" class="relative block h-44 overflow-hidden rounded-lg"><img src="https://picsum.photos/seed/bygd3/500/320" alt="Fjærland" class="h-full w-full object-cover"><span class="absolute bottom-3 left-3 rounded bg-black/60 px-3 py-1 font-bold text-white">Fjærland</span></a></li>
+      <li><a href="#" class="relative block h-44 overflow-hidden rounded-lg"><img src="https://picsum.photos/seed/bygd4/500/320" alt="Undredal" class="h-full w-full object-cover"><span class="absolute bottom-3 left-3 rounded bg-black/60 px-3 py-1 font-bold text-white">Undredal</span></a></li>
+    </ul>
+  </section>
+  <!-- Inspirasjonsgrid -->
+  <section class="bg-natt-900 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="text-2xl font-bold">La oss inspirere deg</h2>
+      <ul class="mt-6 grid gap-5 md:grid-cols-3">
+        <li><a href="#" class="block overflow-hidden rounded-lg bg-natt-800"><img src="https://picsum.photos/seed/mat1/600/340" alt="Lokalmat ved fjorden" class="h-40 w-full object-cover"><div class="p-5"><h3 class="font-bold underline underline-offset-4">Spis deg gjennom fjorden</h3><p class="mt-1 text-sm text-white/70">Geitost, sider og rakfisk — guide til det lokale kjøkkenet.</p></div></a></li>
+        <li><a href="#" class="block overflow-hidden rounded-lg bg-natt-800"><img src="https://picsum.photos/seed/tur1/600/340" alt="Fottur på fjellet" class="h-40 w-full object-cover"><div class="p-5"><h3 class="font-bold underline underline-offset-4">Topp 10 fotturer</h3><p class="mt-1 text-sm text-white/70">Fra familievennlig til krevende, med kart og tider.</p></div></a></li>
+        <li><a href="#" class="block overflow-hidden rounded-lg bg-natt-800"><img src="https://picsum.photos/seed/sove1/600/340" alt="Overnatting med utsikt" class="h-40 w-full object-cover"><div class="p-5"><h3 class="font-bold underline underline-offset-4">Sov med utsikt</h3><p class="mt-1 text-sm text-white/70">Tretopphytter, fyr og historiske hotell.</p></div></a></li>
+      </ul>
+    </div>
+  </section>
+  <!-- P8: booking samlet nederst + én-linjes nyhetsbrev -->
+  <section class="mx-auto max-w-6xl px-4 py-12 text-center">
+    <h2 class="text-2xl font-bold">Klar for tur?</h2>
+    <p class="mt-2 text-slate-600">Bestill aktiviteter, overnatting og transport samlet.</p>
+    <a href="#" class="mt-5 inline-block rounded-full bg-bre-600 px-8 py-3 font-bold text-white">Start bestillingen →</a>
+    <p class="mt-8 text-sm text-slate-500"><a href="#" class="underline">Få nyhetsbrevet vårt</a> — én e-post i måneden, ingen spam.</p>
+  </section>
+</main>
+<!-- P1: footer -->
+<footer class="bg-natt-900 text-white">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div><h3 class="font-bold">Visit Fjordvik</h3><p class="mt-2 text-sm text-white/70">Bærekraftig reisemål</p></div>
+    <nav><h3 class="font-bold">Om oss</h3><ul class="mt-2 space-y-1 text-sm text-white/70"><li><a href="#" class="underline">Kontakt</a></li><li><a href="#" class="underline">Presse</a></li></ul></nav>
+    <nav><h3 class="font-bold">Praktisk</h3><ul class="mt-2 space-y-1 text-sm text-white/70"><li><a href="#" class="underline">Slik kommer du hit</a></li><li><a href="#" class="underline">Personvern</a></li></ul></nav>
+    <div><h3 class="font-bold">Følg oss</h3><p class="mt-2 text-sm text-white/70">Instagram · Facebook · YouTube</p></div>
+  </div>
+</footer>
+</body>
+</html>

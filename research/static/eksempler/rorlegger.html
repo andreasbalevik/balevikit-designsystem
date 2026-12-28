@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vik Rørleggerservice (eksempel)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { navy: {900:'#101c33',800:'#16294d',700:'#1f3a68'}, oransje: {500:'#e9701f',600:'#c95a12'} },
+  fontFamily: { sans: ['system-ui','sans-serif'] }
+}}}
+</script>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+<!-- P1: header med direkte kontakt -->
+<header class="bg-navy-900 text-white">
+  <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
+    <a href="#" class="text-lg font-bold">Vik Rørleggerservice</a>
+    <nav class="ml-6 hidden gap-5 text-sm md:flex"><a href="#" class="underline">Tjenester</a><a href="#" class="underline">Priser</a><a href="#" class="underline">Om oss</a></nav>
+    <a href="tel:+4755000000" class="ml-auto rounded-full bg-oransje-500 px-5 py-2 text-sm font-bold text-white">☎ 55 00 00 00</a>
+  </div>
+</header>
+<main>
+  <!-- P3: hero-split med maks 2 CTA-er -->
+  <section class="bg-navy-800 text-white">
+    <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 md:grid-cols-2">
+      <div>
+        <h1 class="text-4xl font-bold">Rørlegger i Sogn — vakt hele døgnet</h1>
+        <p class="mt-3 text-white/80">Akutt hjelp, baderom og varmeanlegg. Fast pris avtalt på forhånd.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="tel:+4755000000" class="rounded-full bg-oransje-500 px-6 py-3 font-bold text-white">Ring 55 00 00 00</a>
+          <a href="#tjenester" class="rounded-full border border-white/50 px-6 py-3 font-bold">Se tjenester</a>
+        </div>
+      </div>
+      <img src="https://picsum.photos/seed/rorbilder/800/520" alt="Rørlegger i arbeid på bad" class="w-full rounded-xl object-cover">
+    </div>
+  </section>
+  <!-- P2+P4: tjenester først; ikonkort; nødhjelp først -->
+  <section id="tjenester" class="mx-auto max-w-6xl px-4 py-12">
+    <h2 class="text-2xl font-bold">Tjenester</h2>
+    <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <li><a href="#" class="block h-full rounded-lg border-2 border-oransje-500 bg-orange-50 p-6"><div class="text-3xl">🚨</div><h3 class="mt-3 font-bold underline underline-offset-4">Akutt rørhjelp — døgnåpent</h3><p class="mt-1 text-sm text-slate-600">Vakttelefon hele døgnet, alle dager.</p></a></li>
+      <li><a href="#" class="block h-full rounded-lg border border-slate-200 p-6 hover:border-navy-700"><div class="text-3xl">🚿</div><h3 class="mt-3 font-bold underline underline-offset-4">Baderom</h3><p class="mt-1 text-sm text-slate-600">Nytt bad eller oppussing, komplett levert.</p></a></li>
+      <li><a href="#" class="block h-full rounded-lg border border-slate-200 p-6 hover:border-navy-700"><div class="text-3xl">🔥</div><h3 class="mt-3 font-bold underline underline-offset-4">Varmepumper</h3><p class="mt-1 text-sm text-slate-600">Montering og service av alle merker.</p></a></li>
+      <li><a href="#" class="block h-full rounded-lg border border-slate-200 p-6 hover:border-navy-700"><div class="text-3xl">💧</div><h3 class="mt-3 font-bold underline underline-offset-4">Vann og avløp</h3><p class="mt-1 text-sm text-slate-600">Lekkasjesøk, tette rør og trykk.</p></a></li>
+      <li><a href="#" class="block h-full rounded-lg border border-slate-200 p-6 hover:border-navy-700"><div class="text-3xl">🏠</div><h3 class="mt-3 font-bold underline underline-offset-4">Våtromskontroll</h3><p class="mt-1 text-sm text-slate-600">Tilstandsrapport før kjøp og salg.</p></a></li>
+      <li><a href="#" class="block h-full rounded-lg border border-slate-200 p-6 hover:border-navy-700"><div class="text-3xl">🔧</div><h3 class="mt-3 font-bold underline underline-offset-4">Serviceavtale</h3><p class="mt-1 text-sm text-slate-600">Fast årlig sjekk for borettslag.</p></a></li>
+    </ul>
+  </section>
+  <!-- P5: rytmebryter — statistikk, bare tall -->
+  <section class="bg-navy-900 text-white">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 text-center md:grid-cols-4">
+      <div><p class="text-3xl font-bold">24/7</p><p class="text-sm text-white/70">døgnvakt</p></div>
+      <div><p class="text-3xl font-bold">18 år</p><p class="text-sm text-white/70">i faget</p></div>
+      <div><p class="text-3xl font-bold">1 900+</p><p class="text-sm text-white/70">utførte oppdrag</p></div>
+      <div><p class="text-3xl font-bold">4,9/5</p><p class="text-sm text-white/70">på 300+ meldinger</p></div>
+    </div>
+  </section>
+  <!-- P4-variant: prosjektliste + sitat (tillit via ansikter) -->
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <div class="grid items-center gap-8 md:grid-cols-2">
+      <img src="https://picsum.photos/seed/rorbad/700/460" alt="Ferdigstilt baderom" class="w-full rounded-xl object-cover">
+      <div>
+        <p class="text-lg italic text-slate-700">«Røret sprakk klokka to på natta. Klokka fire var alt tett, og prisen var akkurat det han sa på telefonen.»</p>
+        <p class="mt-3 text-sm text-slate-500">— Kari B., Sogndal</p>
+        <a href="#" class="mt-5 inline-block rounded-full border border-navy-700 px-5 py-2 font-bold text-navy-800">Se flere jobber →</a>
+      </div>
+    </div>
+  </section>
+  <!-- P8: stille avslutning — navngitt kontaktperson -->
+  <section class="bg-slate-100">
+    <div class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-12 md:flex-row md:items-center">
+      <img src="https://picsum.photos/seed/rorlars/200/200" alt="Daglig leder" class="h-24 w-24 rounded-full object-cover">
+      <div class="flex-1">
+        <h2 class="text-2xl font-bold">Snakk direkte med Lars</h2>
+        <p class="mt-1 text-slate-600">Daglig leder og rørleggermester — svarer på vakttelefonen.</p>
+      </div>
+      <div class="flex flex-col gap-1 text-right">
+        <a href="tel:+4755000000" class="text-xl font-bold text-navy-800">55 00 00 00</a>
+        <a href="mailto:lars@example.no" class="underline">lars@example.no</a>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- P1: gruppert footer -->
+<footer class="bg-navy-900 text-white">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div><h3 class="font-bold">Vik Rørleggerservice AS</h3><p class="mt-2 text-sm text-white/70">Org.nr 111 222 333 · Mesterbrev</p></div>
+    <nav><h3 class="font-bold">Tjenester</h3><ul class="mt-2 space-y-1 text-sm text-white/70"><li><a href="#" class="underline">Akutt hjelp</a></li><li><a href="#" class="underline">Baderom</a></li></ul></nav>
+    <nav><h3 class="font-bold">Praktisk</h3><ul class="mt-2 space-y-1 text-sm text-white/70"><li><a href="#" class="underline">Priser</a></li><li><a href="#" class="underline">Kontakt</a></li></ul></nav>
+    <div><h3 class="font-bold">Åpningstider</h3><p class="mt-2 text-sm text-white/70">Man–fre 07–16 · vakt 24/7</p></div>
+  </div>
+</footer>
+</body>
+</html>

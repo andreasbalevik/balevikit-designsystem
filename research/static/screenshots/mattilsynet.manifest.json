@@ -1,0 +1,31 @@
+{
+  "slug": "mattilsynet",
+  "front": "https://www.mattilsynet.no/",
+  "captured_at": "2026-12-22",
+  "subpages": [
+    {
+      "url": "https://www.mattilsynet.no/drikkevannsforsyning",
+      "label": "Drikkevannsforsyning",
+      "base": "mattilsynet--drikkevannsforsyning",
+      "ok": true
+    },
+    {
+      "url": "https://www.mattilsynet.no/dyr",
+      "label": "Alt om dyr og dyrehold",
+      "base": "mattilsynet--dyr",
+      "ok": true
+    },
+    {
+      "url": "https://www.mattilsynet.no/dyr/dyresykdommer",
+      "label": "Dyrehelse og dyresykdommer",
+      "base": "mattilsynet--dyr--dyresykdommer",
+      "ok": true
+    },
+    {
+      "url": "https://www.mattilsynet.no/dyr/dyrehelsepersonell",
+      "label": "Dyrehelsepersonell",
+      "base": "mattilsynet--dyr--dyrehelsepersonell",
+      "ok": true
+    }
+  ]
+}

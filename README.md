@@ -87,7 +87,7 @@ The [reader questions and guidance](data/patterns.yaml) belong to the theme. The
 
 #### Maintaining the pattern catalogue
 
-Catalogue pages demonstrate individual patterns and their closest alternatives in context. Use them to choose components for the site's own content and decisions. Keep full-site comparisons and research evidence in [Hugo Design Patterns Research](https://github.com/andreasbalevik/hugo-design-patterns-research).
+Catalogue pages demonstrate individual patterns and their closest alternatives in context. Use them to choose components for the site's own content and decisions. Keep full-site comparisons and research evidence in [Hugo Design Patterns Research](https://github.com/andreasbalevik/balevikit-designsystem/tree/main/research).
 
 1. Apply [the decision guide](DESIGN.md#decide-whether-the-catalogue-needs-a-new-pattern). Keep variants under the existing ID. For a new composition, choose a stable ID in the relevant reader group in `data/patterns.yaml`. Reuse components in the theme renderer.
 2. Map the ID to a complete example page in `exampleSite/content/patterns.md`. The preview and copyable YAML use the first matching entry in that page’s `sections`. If there is no matching entry, supply a working Hugo example in `exampleSite/layouts/partials/patterns/<id>.html`.
@@ -160,8 +160,28 @@ The example workshop uses `data/workshop.yaml` and `content/_content.gotmpl` to 
 
 ### Check the example journey
 
-Serve a production build of exampleSite on localhost. From exampleSite, run `node tests/journey.cjs http://127.0.0.1:1313/` with `CHROMIUM_PATH` set to the browser executable and `puppeteer-core` available to Node. For a sibling research checkout set `NODE_PATH` to the absolute path of its `scripts/screenshots/node_modules`. Optionally set `CAPTURE_DIR` to an existing folder outside the build for screenshots.
+Serve a production build of exampleSite on localhost. From exampleSite, run `node tests/journey.cjs http://127.0.0.1:1313/` with `CHROMIUM_PATH` set to the browser executable and `puppeteer-core` available to Node. Set `NODE_PATH` to the absolute path of `research/scripts/screenshots/node_modules`. Optionally set `CAPTURE_DIR` to an existing folder outside the build for screenshots.
 
 The test compares calendar rows and cards, checks the portrait crop, compares task lists at seven widths, checks a long label, keyboard order and link and description contrast, then prepares a local email draft. It also checks the fallback with JavaScript disabled and with scripts blocked. It never opens an email client.
 
 With the same Node and Chromium environment, run `node tests/task_counts.cjs` separately from other Hugo builds. It builds temporary lists of two, four and seven long tasks and checks eight widths at normal and doubled root font size. Check browser zoom separately.
+
+## Working on the theme and research together
+
+The source checkout contains two Hugo sites. The theme stays at the root, exampleSite demonstrates it and research has its own Hugo configuration and release cycle. Customer snapshots use the explicit file list in `.agents/skills/p-balevikit/scripts/theme.sh`. Use that exporter to keep the research data and pilots out of the customer project. A full Git clone includes the screenshots.
+
+Run `npm ci --prefix exampleSite` and `npm ci --prefix research/scripts/screenshots` in a fresh source checkout. Use Hugo Extended, Node as specified in exampleSite/package.json, Python 3, Ruby and Make. For browser checks set CHROMIUM_PATH if Chrome is outside the default macOS location.
+
+| Command from the repository root | Purpose |
+| --- | --- |
+| `make research` | Report the research queue and show the collection prompt. |
+| `make research-check` | Build research and check coverage, counts and variation. |
+| `make research-serve` | Preview research on 127.0.0.1 port 1314. |
+| `make theme-build` | Build exampleSite/public. |
+| `make theme-test` | Test the example site in a fresh directory. |
+| `make check` | Check both sites, principle mappings and all four task presentations. |
+| `make visual-test` | Build and test the example journeys and task layouts in Chrome. |
+| `make pilot-test` | Run the pinned V7 comparison with the local customer copies listed in research/experiments/v7/README.md. |
+| `make principles-sync` | Regenerate PRINSIPPER.md from research/content/prinsipper.md after an approved handoff. |
+
+Use research/notes for working studies. Follow research/LOOP.md for release steps. The routine checks never create a research release.

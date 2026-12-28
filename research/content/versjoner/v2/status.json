@@ -1,0 +1,85 @@
+{
+  "version": 2,
+  "date": "2026-12-22",
+  "sites_analyzed": 17,
+  "principles": [
+    {
+      "id": "P1",
+      "status": "unchanged",
+      "mapping": [
+        "layout/footer.html",
+        "layout/header.html"
+      ],
+      "theme_status": "covered"
+    },
+    {
+      "id": "P2",
+      "status": "unchanged",
+      "mapping": [],
+      "theme_status": "covered"
+    },
+    {
+      "id": "P3",
+      "status": "unchanged",
+      "mapping": [
+        "components/hero.html",
+        "components/hero/banner.html",
+        "components/hero/image.html"
+      ],
+      "theme_status": "covered"
+    },
+    {
+      "id": "P4",
+      "status": "changed",
+      "mapping": [
+        "components/card.html",
+        "components/images/image.html"
+      ],
+      "theme_status": "covered"
+    },
+    {
+      "id": "P5",
+      "status": "unchanged",
+      "mapping": [],
+      "theme_status": "covered"
+    },
+    {
+      "id": "P6",
+      "status": "unchanged",
+      "mapping": [],
+      "theme_status": "covered"
+    },
+    {
+      "id": "P7",
+      "status": "unchanged",
+      "mapping": [
+        "components/icon.html"
+      ],
+      "theme_status": "covered"
+    },
+    {
+      "id": "P8",
+      "status": "unchanged",
+      "mapping": [],
+      "theme_status": "covered"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "C-ehandel-kort",
+      "evidence": "3/3 nye sider (apotek1, maxbo, finn): pris + rating erstatter utdrag paa produktkort; 1 CTA/kort og 3-kolonne-grid bestaar",
+      "recommendation": "Vurder pris/rating-slot i card.html som opsjonell variant; ellers behold som lokal pattern"
+    },
+    {
+      "id": "C-nye-kategorier",
+      "evidence": "HELSE_VELVAERE, BYGG_HANDVERK, HANDEL_RETAIL har 1 side hver (alle provisional); ingen kan promotes foer n=3",
+      "recommendation": "Legg til 2 sider per kategori foer taksonomiendring; spoer bruker som LOOP krever"
+    },
+    {
+      "id": "C-matcher-reparasjon",
+      "evidence": "pat_header_controls_search_menu_lang og pat_hero_max_two_cta hadde prefix (primitive/anatomy) som ikke finnes i noen fil; reparert til \\n- -ankret regex, reproduserer 7/7 header",
+      "recommendation": "Ingen prinsippendring; metodenotat lagt i LOOP steg 4"
+    }
+  ],
+  "notes": "v2 legger til 3 e-handelssider (apotek1, maxbo, finn) for variasjon mot KOMMUNE_STAT-dominansen. Alle tellinger talt paa nytt fra 17 filer. P4 changed (e-handelsvariant pris+rating). Ingen prinsipper degradert: alle laaste mønstre holder >=3. Samtykke avvist overalt (Maxbo: Kun nødvendige + Oppdater; FINN: Avvis alle i CMP-iframe), aldri Godta. Gjenstaar: 2 sider per provisorisk kategori, faner/datoblokk/nyhetsbrev-patterns, hero_search_question er utenfor tabellen."
+}

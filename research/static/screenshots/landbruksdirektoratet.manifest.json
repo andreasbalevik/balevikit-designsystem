@@ -1,0 +1,31 @@
+{
+  "slug": "landbruksdirektoratet",
+  "front": "https://www.landbruksdirektoratet.no/nb/",
+  "captured_at": "2026-12-22",
+  "subpages": [
+    {
+      "url": "https://www.landbruksdirektoratet.no/nb/forvaltning",
+      "label": "Forvaltningen",
+      "base": "landbruksdirektoratet--nb--forvaltning",
+      "ok": true
+    },
+    {
+      "url": "https://www.landbruksdirektoratet.no/nb/jordbruk",
+      "label": "Jordbruk",
+      "base": "landbruksdirektoratet--nb--jordbruk",
+      "ok": true
+    },
+    {
+      "url": "https://www.landbruksdirektoratet.no/nb/skogbruk",
+      "label": "Skogbruk",
+      "base": "landbruksdirektoratet--nb--skogbruk",
+      "ok": true
+    },
+    {
+      "url": "https://www.landbruksdirektoratet.no/nb/reindrift",
+      "label": "Reindrift",
+      "base": "landbruksdirektoratet--nb--reindrift",
+      "ok": true
+    }
+  ]
+}

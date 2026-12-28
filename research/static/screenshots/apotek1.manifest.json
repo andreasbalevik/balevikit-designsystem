@@ -1,0 +1,31 @@
+{
+  "slug": "apotek1",
+  "front": "https://www.apotek1.no/",
+  "captured_at": "2026-12-22",
+  "subpages": [
+    {
+      "url": "https://www.apotek1.no/tilbud",
+      "label": "Se alle tilbud",
+      "base": "apotek1--tilbud",
+      "ok": true
+    },
+    {
+      "url": "https://www.apotek1.no/produktkategorier/munnhelse",
+      "label": "50% på all munnpleie Medlemstilbud 50%",
+      "base": "apotek1--produktkategorier--munnhelse",
+      "ok": true
+    },
+    {
+      "url": "https://www.apotek1.no/varemerker/eucerin-175004--101",
+      "label": "30% på Eucerin hudpleie 30%",
+      "base": "apotek1--varemerker--eucerin-175004-101",
+      "ok": true
+    },
+    {
+      "url": "https://www.apotek1.no/varemerker/metode",
+      "label": "Metode hudpleie 2 for 1 2 FOR 1",
+      "base": "apotek1--varemerker--metode",
+      "ok": true
+    }
+  ]
+}
