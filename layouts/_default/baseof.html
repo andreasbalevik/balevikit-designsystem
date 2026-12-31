@@ -11,8 +11,8 @@
   {{ partial "design/css.html" . }}
   {{ partial "utils/js.html" . }}
 
-  {{/* Theme default: handle Netlify Identity invite/recovery links that land on regular
-       pages. See docs/decap-cms.md §1. Custom login pages handle tokens themselves. */}}
+  {{/* Handle Netlify Identity invite/recovery links that land on regular pages.
+       Custom login pages handle tokens themselves. */}}
   {{ if ne .Layout "login" }}
     {{ partial "utils/identity-invite-loader.html" . }}
   {{ end }}

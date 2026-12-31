@@ -1,7 +1,7 @@
 baseURL = 'https://example.invalid/'
 title = 'Balevikit temaverksted'
 theme = 'balevikit-designsystemet'
-themesDir = '../..'
+themesDir = 'themes'
 defaultContentLanguage = 'nb'
 disableKinds = ['taxonomy', 'term']
 

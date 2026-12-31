@@ -17,7 +17,6 @@ Map: assets/css/custom.css
 Map: exampleSite/designsystemet.config.json
 Map: layouts/partials/components/section.html
 Map: layouts/partials/components/images/image.html
-Full: .impeccable/design-full.md (read a section when you need its detail)
 
 ## Establish the customer profile
 
@@ -25,7 +24,7 @@ Before choosing surfaces, identify a detail specific to this business and its vi
 
 Record the source, exact value, intended use and approval status for primary, neutral and support in the customer brief. Explain type, corners, density and image direction. Mark a proposed palette provisional when the evidence is weak. Preserve approved identities on upgrades.
 
-Use one Theme Builder profile. Compare two surface treatments with the same photograph, then change only the subject. Check contrast, focus and recognition below the opening. The living research principle P9 compares three examples in `research/content/identitet.md`. The examples describe observed use and do not prescribe customer colours.
+Use one Theme Builder profile. Compare two surface treatments with the same photograph, then change only the subject. Check contrast, focus and recognition below the opening. Principle P9 in PRINSIPPER.md describes observed colour use. It does not prescribe customer colours.
 
 ## Surfaces
 
@@ -76,7 +75,7 @@ Describe the reader's decision and the elements that must stay together. Compare
 - **Add a section composition** when readers need a different relationship. A single list becomes `lenkespalter` when each topic needs its own heading, overview action and entries with deadlines. Reuse the link components.
 - **Add a component** only when the existing parts cannot express the required behaviour or semantics.
 
-For a catalogue addition, document the closest alternative and the condition that changes the choice. Show the section in a complete page and review both transitions at narrow and wide widths. Follow [the catalogue workflow](README.md#maintaining-the-pattern-catalogue).
+For a catalogue addition, document the closest alternative and the condition that changes the choice. Show the section in a complete page and review both transitions at narrow and wide widths.
 
 ### Compose a group of links
 
@@ -96,7 +95,7 @@ Let groups grow independently when a title wraps. Stack whole groups on narrow s
 
 Compare the sections on `/fotoguide/` with the same three photographs. Choose `hovedsak` when one story deserves a larger image and its own introduction. Use `bildetema` when a photograph identifies a group of destinations. Use `bildeliste` for peers when the reader needs to scan titles. If the next decision is about availability, let a date block lead each row with `kalender`. Keep the date, time and place together at phone width. For a choice driven by activity, try `kalender` with `variant: cards`. Hold the dates, venues and links fixed. Ask which activity fits a particular date and then when a named activity takes place. Check both tasks before changing the default. Use `aktuelt` for a publication date with less visual emphasis.
 
-Check the focal point at thumbnail size, the reading order in one column and the longest heading at 200% zoom. The section examples use fictional event dates and local photographs. The research notes in `research/content/seksjonskomposisjoner.md` distinguish observations from these adaptations.
+Check the focal point at thumbnail size, the reading order in one column and the longest heading at 200% zoom. The section examples use fictional event dates and local photographs.
 
 ### Compare layouts with the same content
 
@@ -115,7 +114,7 @@ Read three neighbouring sections together. Name the decision that changes, the v
 
 At phone width, check whether the last item still belongs visually to its own group. Compare the space inside that group with the pause before the next heading. A change of surface may already mark the boundary. Adjust one cue at a time and keep the original if it reads more clearly.
 
-Research v4 examined seven selected transitions on four sites. Each showed more space after the group than between rows. The ratios varied across sites and widths. Use this as a review question. Keep the existing spacing scale. See `research/content/versjoner/v4/komposisjon.md` for the measurements and limits.
+Selected site reviews found more space after a group than between its rows. The ratios varied across sites and widths. Use this as a review question. Keep the existing spacing scale.
 
 ### Two ways to compose a journey
 
@@ -129,7 +128,7 @@ Before repeating the layout, compare two treatments of the weakest transition on
 
 Read [the current research principles](PRINSIPPER.md) before choosing the page sequence. P5 gives the check for a visible change of task, and P8 gives the check for a choice carried to its destination.
 
-Use the catalogue to compare available components. Derive the site's sequence from its content and the visitor's decisions. Full-site experiments, competing compositions and their evidence belong in the research repo. In the theme catalogue, use the smallest rendered example that makes a component's purpose, alternatives and behaviour clear.
+Use the catalogue to compare available components. Derive the site's sequence from its content and the visitor's decisions. In the theme catalogue, use the smallest rendered example that makes a component's purpose, alternatives and behaviour clear.
 
 Keep comparable choices recognisable. At a change of task, review the preceding, current and following sections together. Identify what the reader learns here, what remains familiar and what makes the change visible. Compare one change in heading, image, spacing, grouping or surface at a time when the transition is unclear.
 
