@@ -6,7 +6,7 @@ const path = require('node:path');
 const site = path.resolve(__dirname, '..');
 const repo = path.resolve(site, '..');
 const publicDir = path.join(site, 'public');
-const puppeteerModules = path.join(repo, 'research/scripts/screenshots/node_modules');
+const puppeteerModules = process.env.NODE_PATH || path.join(repo, 'exampleSite/node_modules');
 const chromium = process.env.CHROMIUM_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 if (!fs.existsSync(publicDir)) throw new Error(`Build exampleSite first; missing ${publicDir}`);

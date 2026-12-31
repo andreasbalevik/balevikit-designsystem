@@ -4,7 +4,7 @@ Compare the installed and target commits for the exact changes. This log starts 
 
 ## Unreleased
 
-- **Source checkout.** Research now lives under `research/` with its own Hugo site. The snapshot exporter keeps research files out of customer projects. The generated principles link to the new source location. No customer migration is required.
+- **Source checkout.** Research notes, agent skills and unused example data are no longer part of this repository. Customer sites that pin a theme commit are unchanged. Sites that copy the theme should keep using the files listed in README.md. No customer migration is required.
 
 - **Optional photo framing.** Set `ratio` on a secondary photo in `hovedsak` or an item in `bildeliste` to preserve a meaningful composition. Check the crop beside its text on phones. The default crops remain unchanged. No migration is required.
 

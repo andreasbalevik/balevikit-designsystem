@@ -1,0 +1,13 @@
+/node_modules/
+/public/
+/resources/
+/hugo_stats.json
+/.hugo_build.lock
+/exampleSite/node_modules/
+/exampleSite/public/
+/exampleSite/resources/
+/exampleSite/hugo_stats.json
+/exampleSite/.hugo_build.lock
+.DS_Store
+__pycache__/
+*.pyc
