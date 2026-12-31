@@ -33,9 +33,9 @@
     <div class="min-w-0 {{ if $.center }}mx-auto text-center{{ end }} {{ if $background }}max-w-xl rounded-lg bg-dominant p-6 text-on-dominant md:p-10{{ else }}max-w-3xl{{ end }}">
       {{ with .eyebrow }}<p class="bv-eyebrow">{{ . }}</p>{{ end }}
       {{ if .sectionHeading }}
-        <h2 class="ds-heading wrap-anywhere text-balance" data-size="lg">{{ $title }}</h2>
+        <h2 class="ds-heading wrap-anywhere text-balance" data-size="md">{{ $title }}</h2>
       {{ else }}
-        <h1 class="ds-heading wrap-anywhere text-balance" data-size="xl">{{ $title }}</h1>
+        <h1 class="ds-heading wrap-anywhere text-balance" data-size="lg">{{ $title }}</h1>
       {{ end }}
       {{ with .description }}<p class="ds-paragraph mt-4 max-w-2xl text-pretty {{ if $.center }}mx-auto{{ end }}" data-size="lg">{{ . }}</p>{{ end }}
       {{ with .highlights }}

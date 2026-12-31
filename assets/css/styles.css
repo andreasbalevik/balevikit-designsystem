@@ -109,19 +109,21 @@
 
   /* Bare headings carry the Digdir heading scale, so Markdown prose and
      layout headings share one source: the generated profile tokens.
-     h1=2xl, h2=xl, h3=lg, h4=md, h5=sm, h6=xs — the same scale
-     ds-heading applies with data-size. */
-  h1 { font-size: var(--ds-heading-2xl-font-size); line-height: var(--ds-heading-2xl-line-height); letter-spacing: var(--ds-heading-2xl-letter-spacing); font-weight: var(--ds-heading-2xl-font-weight); }
-  h2 { font-size: var(--ds-heading-xl-font-size); line-height: var(--ds-heading-xl-line-height); letter-spacing: var(--ds-heading-xl-letter-spacing); font-weight: var(--ds-heading-xl-font-weight); }
-  h3 { font-size: var(--ds-heading-lg-font-size); line-height: var(--ds-heading-lg-line-height); letter-spacing: var(--ds-heading-lg-letter-spacing); font-weight: var(--ds-heading-lg-font-weight); }
-  h4 { font-size: var(--ds-heading-md-font-size); line-height: var(--ds-heading-md-line-height); letter-spacing: var(--ds-heading-md-letter-spacing); font-weight: var(--ds-heading-md-font-weight); }
+     Deliberately two steps below the Digdir default mapping
+     (h1=lg, h2=md, h3=sm, h4=xs): customer marketing pages with large
+     imagery read municipal at 60/48px, and sibling sites converged on
+     36/30/24px. data-size on ds-heading still selects any level. */
+  h1 { font-size: var(--ds-heading-lg-font-size); line-height: var(--ds-heading-lg-line-height); letter-spacing: var(--ds-heading-lg-letter-spacing); font-weight: var(--ds-heading-lg-font-weight); }
+  h2 { font-size: var(--ds-heading-md-font-size); line-height: var(--ds-heading-md-line-height); letter-spacing: var(--ds-heading-md-letter-spacing); font-weight: var(--ds-heading-md-font-weight); }
+  h3 { font-size: var(--ds-heading-sm-font-size); line-height: var(--ds-heading-sm-line-height); letter-spacing: var(--ds-heading-sm-letter-spacing); font-weight: var(--ds-heading-sm-font-weight); }
+  h4 { font-size: var(--ds-heading-xs-font-size); line-height: var(--ds-heading-xs-line-height); letter-spacing: var(--ds-heading-xs-letter-spacing); font-weight: var(--ds-heading-xs-font-weight); }
   h5 { font-size: var(--ds-heading-sm-font-size); line-height: var(--ds-heading-sm-line-height); letter-spacing: var(--ds-heading-sm-letter-spacing); font-weight: var(--ds-heading-sm-font-weight); }
   h6 { font-size: var(--ds-heading-xs-font-size); line-height: var(--ds-heading-xs-line-height); letter-spacing: var(--ds-heading-xs-letter-spacing); font-weight: var(--ds-heading-xs-font-weight); }
 
   /* One token step down on narrow screens. */
   @media (max-width: 30rem) {
-    h1 { font-size: var(--ds-heading-xl-font-size); line-height: var(--ds-heading-xl-line-height); letter-spacing: var(--ds-heading-xl-letter-spacing); font-weight: var(--ds-heading-xl-font-weight); }
-    h2 { font-size: var(--ds-heading-lg-font-size); line-height: var(--ds-heading-lg-line-height); letter-spacing: var(--ds-heading-lg-letter-spacing); font-weight: var(--ds-heading-lg-font-weight); }
+    h1 { font-size: var(--ds-heading-md-font-size); line-height: var(--ds-heading-md-line-height); letter-spacing: var(--ds-heading-md-letter-spacing); font-weight: var(--ds-heading-md-font-weight); }
+    h2 { font-size: var(--ds-heading-sm-font-size); line-height: var(--ds-heading-sm-line-height); letter-spacing: var(--ds-heading-sm-letter-spacing); font-weight: var(--ds-heading-sm-font-weight); }
   }
 
   p {
